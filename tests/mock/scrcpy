@@ -47,6 +47,18 @@ if (( fail == 1 )); then
   exit 1
 fi
 
+stall=0
+stall_times="${MOCK_SCRCPY_STALL_TIMES:-0}"
+if [[ "${MOCK_SCRCPY_STALL:-0}" == "1" ]]; then
+  stall=1
+elif [[ "$stall_times" =~ ^[0-9]+$ ]] && (( count <= stall_times )); then
+  stall=1
+fi
+
+if (( stall == 0 )); then
+  printf 'INFO: Texture: 1024x600\n'
+fi
+
 # O sleep roda em segundo plano para que o sinal TERM interrompa o `wait`
 # imediatamente — assim o mock registra o encerramento feito pelo daemon.
 sleep "${MOCK_SCRCPY_DURATION:-5}" &

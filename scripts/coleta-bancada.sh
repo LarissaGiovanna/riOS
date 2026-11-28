@@ -108,7 +108,7 @@ adb_cmd() {
       # Verificar tela bloqueada (T3 §9.1 do PLAN)
       printf '**Tela bloqueada (dumpsys window)?** '
       LOCKED_OUT="$(adb_cmd -s "$SERIAL" shell dumpsys window | tr -d '\r' || true)"
-      if printf '%s' "$LOCKED_OUT" | grep -Eq 'mDreamingLockscreen=true|mShowingLockscreen=true|mKeyguardShowing=true|isStatusBarKeyguard=true'; then
+      if printf '%s' "$LOCKED_OUT" | grep -Eq 'mDreamingLockscreen=true|mShowingLockscreen=true|mKeyguardShowing=true|isKeyguardShowing=true|isStatusBarKeyguard=true'; then
         printf '🔒 **SIM — celular bloqueado**. O daemon mostrará "Desbloqueie o celular".\n\n'
       else
         printf '🔓 Não (celular desbloqueado ou resultado indisponível).\n\n'

@@ -308,6 +308,9 @@ status_write() {
 set_state() {
   STATE="$1"
   shift || true
+  if [[ "$STATE" == "RUNNING" ]]; then
+    STATUS_MESSAGE="Sessão ativa"
+  fi
   status_write
   if (( $# > 0 )); then
     log INFO "estado=$STATE — $*"
@@ -396,7 +399,7 @@ is_device_locked() {
   local out
   out="$(adb_cmd shell dumpsys window 2>/dev/null | tr -d '\r' || true)"
   [[ -n "$out" ]] || return 1
-  grep -Eq 'mDreamingLockscreen=true|mShowingLockscreen=true|mKeyguardShowing=true|isStatusBarKeyguard=true' <<<"$out"
+  grep -Eq 'mDreamingLockscreen=true|mShowingLockscreen=true|mKeyguardShowing=true|isKeyguardShowing=true|isStatusBarKeyguard=true' <<<"$out"
 }
 
 # Aplica os três settings globais que habilitam janelas livres no Android.
@@ -534,10 +537,46 @@ start_scrcpy() {
   if ! : >>"$SCRCPY_LOG" 2>/dev/null; then
     SCRCPY_LOG="/dev/null"
   fi
+  SCRCPY_LOG_OFFSET=0
+  if [[ -f "$SCRCPY_LOG" && "$SCRCPY_LOG" != "/dev/null" ]]; then
+    SCRCPY_LOG_OFFSET="$(wc -c <"$SCRCPY_LOG" 2>/dev/null || echo 0)"
+    [[ "$SCRCPY_LOG_OFFSET" =~ ^[0-9]+$ ]] || SCRCPY_LOG_OFFSET=0
+  fi
   "${cmd[@]}" >>"$SCRCPY_LOG" 2>&1 &
   SCRCPY_PID=$!
   status_write
   return 0
+}
+
+# Verifica se o scrcpy abriu uma janela no X11.
+has_scrcpy_window() {
+  local pid="$1"
+  if command -v wmctrl >/dev/null 2>&1 && [[ -n "${DISPLAY:-}" ]]; then
+    if wmctrl -l -p 2>/dev/null | awk -v p="$pid" '$3 == p { found=1; exit } END { exit !found }'; then
+      return 0
+    fi
+  fi
+  return 1
+}
+
+# Verifica se o scrcpy produziu textura de vídeo no log.
+has_scrcpy_texture() {
+  if [[ -f "$SCRCPY_LOG" && "$SCRCPY_LOG" != "/dev/null" ]]; then
+    local new_content
+    new_content="$(tail -c +"$(( SCRCPY_LOG_OFFSET + 1 ))" "$SCRCPY_LOG" 2>/dev/null || true)"
+    if grep -q -E 'Texture: [0-9]+x[0-9]+|INFO: Texture:' <<<"$new_content"; then
+      return 0
+    fi
+  fi
+  return 1
+}
+
+# Verifica se o scrcpy produziu imagem (janela X11 ou textura de vídeo).
+has_scrcpy_image() {
+  local pid="$1"
+  has_scrcpy_window "$pid" && return 0
+  has_scrcpy_texture && return 0
+  return 1
 }
 
 # Encerra o scrcpy com TERM e, se necessário, KILL.
@@ -560,16 +599,31 @@ stop_scrcpy() {
   status_write
 }
 
-# Espera BLACKOUT_TIMEOUT segundos observando o scrcpy. Devolve 1 se o
-# processo morrer antes (falha do método); 0 se a janela continuar viva.
+# Espera até BLACKOUT_TIMEOUT segundos observando o scrcpy.
+# Devolve 0 se o processo e a imagem (janela X11 ou textura) forem confirmados.
+# Devolve 1 se o processo morrer antes ou não produzir imagem no prazo
+# (evita o falso positivo de processo vivo sem janela/quadro apontado no T7).
 watchdog() {
   local pid="$1" waited=0
   while (( waited < BLACKOUT_TIMEOUT )); do
     is_process_alive "$pid" || return 1
+    if has_scrcpy_image "$pid"; then
+      return 0
+    fi
     sleep 1
     waited=$(( waited + 1 ))
   done
-  is_process_alive "$pid"
+  is_process_alive "$pid" || return 1
+  if has_scrcpy_image "$pid"; then
+    return 0
+  fi
+  # Se o ambiente não permite inspecionar nem janela X11 nem log de textura,
+  # preserva a verificação de processo vivo como fallback seguro.
+  if [[ -z "${DISPLAY:-}" || ! -x "$(command -v wmctrl 2>/dev/null || true)" ]] &&
+     [[ "$SCRCPY_LOG" == "/dev/null" || ! -f "$SCRCPY_LOG" ]]; then
+    return 0
+  fi
+  return 1
 }
 
 # Monta os argumentos comuns de espelho (fallbacks B e C).

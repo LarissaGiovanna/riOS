@@ -146,9 +146,11 @@ case "$cmd" in
         ;;
       dumpsys)
         if [[ "${MOCK_ADB_LOCKED:-0}" == "1" ]]; then
-          printf 'mDreamingLockscreen=true\nmShowingLockscreen=true\n'
+          printf 'mDreamingLockscreen=true\nmShowingLockscreen=true\nisKeyguardShowing=true\n'
+        elif [[ "${MOCK_ADB_ONEUI9_LOCKED:-0}" == "1" ]]; then
+          printf 'mDreamingLockscreen=false\nmShowingLockscreen=false\nisKeyguardShowing=true\n'
         else
-          printf 'mDreamingLockscreen=false\nmShowingLockscreen=false\n'
+          printf 'mDreamingLockscreen=false\nmShowingLockscreen=false\nisKeyguardShowing=false\n'
         fi
         ;;
       *)

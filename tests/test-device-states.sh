@@ -117,6 +117,14 @@ export MOCK_ADB_LOCKED=1
 run_case "bloqueado" "Desbloqueie o celular"
 
 # ---------------------------------------------------------------------------
+# 4b. Aparelho no One UI 9 / Android 17 (apenas isKeyguardShowing=true).
+# ---------------------------------------------------------------------------
+setup_case locked_oneui9
+export MOCK_ADB_STATE=device
+export MOCK_ADB_ONEUI9_LOCKED=1
+run_case "bloqueado One UI 9" "Desbloqueie o celular"
+
+# ---------------------------------------------------------------------------
 # 5. adb ausente do PATH (sandbox mínima, sem o mock).
 # ---------------------------------------------------------------------------
 setup_case noadb

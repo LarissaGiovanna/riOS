@@ -197,5 +197,47 @@ run_fallback_success() {
 run_fallback_success 1 B "b-assume"
 run_fallback_success 2 C "c-assume"
 
+# ---------------------------------------------------------------------------
+# Cenário 4 — watchdog detecta processo vivo sem imagem (a-stall) e cai para B.
+# ---------------------------------------------------------------------------
+setup_scenario a-stall
+export MOCK_SCRCPY_FAIL=0
+unset MOCK_SCRCPY_FAIL_TIMES
+export MOCK_SCRCPY_STALL_TIMES=1
+
+RIOS_CONFIG="$SCENARIO_DIR/config" \
+RIOS_LOG_DIR="$SCENARIO_DIR/log" \
+RIOS_STATE_DIR="$SCENARIO_DIR/run" \
+  "$DAEMON" --once >"$SCENARIO_DIR/daemon.out" 2>&1 &
+pid=$!
+
+if wait_for_running "B"; then
+  ok "a-stall: watchdog detectou ausência de imagem no A e B assumiu"
+else
+  bad "a-stall: não chegou a RUNNING/METHOD=B após stall no método A"
+  cat "$STATUS" 2>/dev/null >&2 || true
+  cat "$SCENARIO_DIR/daemon.out" >&2 || true
+fi
+
+scrcpy_pid="$(grep -m1 '^SCRCPY_PID=' "$STATUS" 2>/dev/null | cut -d= -f2- || true)"
+if [[ -n "$scrcpy_pid" ]] && kill -TERM "$scrcpy_pid" 2>/dev/null; then
+  ok "a-stall: scrcpy B encerrado"
+else
+  bad "a-stall: não foi possível encerrar o scrcpy B"
+fi
+
+if wait_for_cleanup; then
+  ok "a-stall: cleanup executado após a-stall"
+else
+  bad "a-stall: cleanup não executado após a-stall"
+fi
+
+rc=0
+wait "$pid" || rc=$?
+check_equals "0" "$rc" "a-stall: daemon encerrou com código 0"
+check_contains "$LOG" 'método A não produziu imagem' "a-stall: aviso de ausência de imagem emitido"
+check_contains "$STATUS" '^STATE=IDLE$' "a-stall: status final STATE=IDLE"
+check_contains "$STATUS" '^METHOD=$' "a-stall: método limpo no status final"
+
 printf '\n%d ok, %d falha(s)\n' "$PASS" "$FAIL"
 (( FAIL == 0 ))
