@@ -19,6 +19,98 @@ log_warn() { echo -e "${CLR_WARN}[AVISO]${CLR_RESET} $*"; }
 log_err()  { echo -e "${CLR_ERR}[ERRO]${CLR_RESET} $*" >&2; }
 log_succ() { echo -e "${CLR_SUCC}[SUCESSO]${CLR_RESET} $*"; }
 
+uso() {
+    cat <<'FIM'
+build-rios.sh — gera rios.img (GPT + ESP UEFI)
+
+Uso:
+  sudo ./build/build-rios.sh                  # build completo (debootstrap incluso)
+  ./build/build-rios.sh --stage-image DIR     # só a árvore de runtime, sem root
+
+Opções:
+  --stage-image DIR  monta em DIR apenas o que o post-install instala do
+                     repositório (runtime, config, autostart e atalhos).
+                     Não usa root nem debootstrap: serve para teste.
+  --stage-user NOME  usuário usado em --stage-image (padrão: usuário atual)
+  -h, --help         mostra esta ajuda
+FIM
+}
+
+STAGE_ONLY=0
+STAGE_DEST=""
+STAGE_USER="$(id -un)"
+
+while [ "$#" -gt 0 ]; do
+    case "$1" in
+        --stage-image)
+            [ "$#" -ge 2 ] || { log_err "--stage-image exige um diretório"; exit 2; }
+            STAGE_DEST="${2%/}"
+            STAGE_ONLY=1
+            shift 2
+            ;;
+        --stage-image=*)
+            STAGE_DEST="${1#*=}"
+            STAGE_DEST="${STAGE_DEST%/}"
+            STAGE_ONLY=1
+            shift
+            ;;
+        --stage-user)
+            [ "$#" -ge 2 ] || { log_err "--stage-user exige um nome"; exit 2; }
+            STAGE_USER="$2"
+            shift 2
+            ;;
+        --stage-user=*)
+            STAGE_USER="${1#*=}"
+            shift
+            ;;
+        -h|--help)
+            uso
+            exit 0
+            ;;
+        *)
+            log_err "opção desconhecida: $1 (use --help)"
+            exit 2
+            ;;
+    esac
+done
+
+# Diretório base do script
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+
+# ------------------------------------------------------------------------------
+# Modo de teste: monta só a parte de runtime da imagem (sem root/debootstrap)
+# ------------------------------------------------------------------------------
+# Reaproveita scripts/install-runtime.sh (binários, tela de espera e config) e
+# build/install-kiosk.sh (autostart, Alt+T e LXQt). É exatamente o que o
+# post-install executa dentro do chroot; aqui só se troca DESTDIR pelo diretório
+# temporário e o usuário pelo usuário do host.
+stage_image() {
+    local dest="$1"
+    local user="$2"
+    local exec_autostart="$dest/usr/local/bin/rios-session"
+
+    log_info "Montando árvore de runtime da imagem em $dest (usuário: $user)..."
+    "$PROJECT_ROOT/scripts/install-runtime.sh" \
+        --user "$user" --destdir "$dest" --no-enable
+    "$SCRIPT_DIR/install-kiosk.sh" \
+        --user "$user" --destdir "$dest"
+
+    # O autostart usa Exec=rios-session; se o binário não chegar na imagem a
+    # unidade sobe apontando para um caminho inexistente (lacuna P3).
+    if [ ! -x "$exec_autostart" ]; then
+        log_err "Exec=rios-session do autostart não resolve: $exec_autostart ausente"
+        exit 1
+    fi
+
+    log_succ "Árvore de runtime montada em $dest"
+}
+
+if [ "$STAGE_ONLY" -eq 1 ]; then
+    stage_image "$STAGE_DEST" "$STAGE_USER"
+    exit 0
+fi
+
 # ------------------------------------------------------------------------------
 # 0. Verificações de Ambiente e Privilégios
 # ------------------------------------------------------------------------------
@@ -32,10 +124,6 @@ if [ "$HOST_ARCH" != "x86_64" ]; then
     log_err "Arquitetura do host inválida: $HOST_ARCH. O build deve ser realizado em host x86_64."
     exit 1
 fi
-
-# Diretório base do script
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 # Carregar VERSIONS.lock se existir
 VERSIONS_FILE="$SCRIPT_DIR/VERSIONS.lock"
@@ -230,6 +318,18 @@ mkdir -p "$MOUNT_DIR/tmp/overlay"
 if [ -d "$SCRIPT_DIR/overlay" ]; then
     cp -a "$SCRIPT_DIR/overlay/." "$MOUNT_DIR/tmp/overlay/"
 fi
+
+# Runtime, config e instaladores: o post-install os instala no chroot. A
+# estrutura /tmp/rios/{runtime,etc,scripts,build} é o que scripts/install-runtime.sh
+# espera (ROOT = pai de scripts/).
+log_info "Copiando runtime, config e instaladores para o chroot..."
+install -d -m 0755 "$MOUNT_DIR/tmp/rios/scripts" "$MOUNT_DIR/tmp/rios/build"
+cp -a "$PROJECT_ROOT/runtime" "$MOUNT_DIR/tmp/rios/"
+install -d -m 0755 "$MOUNT_DIR/tmp/rios/etc"
+cp -a "$PROJECT_ROOT/etc/rios" "$MOUNT_DIR/tmp/rios/etc/"
+cp "$PROJECT_ROOT/scripts/install-runtime.sh" "$MOUNT_DIR/tmp/rios/scripts/install-runtime.sh"
+cp "$SCRIPT_DIR/install-kiosk.sh" "$MOUNT_DIR/tmp/rios/build/install-kiosk.sh"
+chmod +x "$MOUNT_DIR/tmp/rios/scripts/install-runtime.sh" "$MOUNT_DIR/tmp/rios/build/install-kiosk.sh"
 
 cp "$VERSIONS_FILE" "$MOUNT_DIR/tmp/VERSIONS.lock"
 cp "$SCRIPT_DIR/post-install.sh" "$MOUNT_DIR/tmp/post-install.sh"

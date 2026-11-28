@@ -1,0 +1,13 @@
+### RESTAURAR DESBLOQUEADO 2026-11-25T22:30:40-03:00
+  mWakefulness=Awake
+mWakefulness=1
+  mSleeping=false mAllSleepTokens=[]
+    mShowingDream=false mDreamingLockscreen=false
+### DEVICES
+List of devices attached
+RQCYA052H2X            device usb:3-1 product:e1sxxx model:SM_S921B device:e1s transport_id:1
+
+### OVERLAY
+null
+### FOCUS
+  mCurrentFocus=Window{c551721 u0 com.android.settings/com.android.settings.SubSettings}

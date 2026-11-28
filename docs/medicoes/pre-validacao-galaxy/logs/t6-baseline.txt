@@ -1,0 +1,13 @@
++ adb -s RQCYA052H2X shell getprop ro.build.version.oneui
+90000
++ adb -s RQCYA052H2X shell settings get global adb_enabled
+1
++ adb -s RQCYA052H2X shell settings get global overlay_display_devices
+null
++ adb -s RQCYA052H2X shell dumpsys power
++ grep -m1 mWakefulness=
+  mWakefulness=Awake
++ adb -s RQCYA052H2X shell dumpsys window
++ grep -m1 mCurrentFocus=
+  mCurrentFocus=Window{2756ac u0 com.android.settings/com.android.settings.SubSettings}
++ adb -s RQCYA052H2X shell 'nohup setsid sh -c "sleep 3; echo sobreviveu > /data/local/tmp/rios-bgtest" >/dev/null 2>&1 &'

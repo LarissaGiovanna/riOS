@@ -1,0 +1,7 @@
+8897
+listener stderr:
+Listening on 0.0.0.0 8897
+Connection received on localhost 49007
+listener recebeu: [GET /t9.txt HTTP/1.0
+Host: x
+]

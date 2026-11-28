@@ -1,0 +1,21 @@
+### DATA 2026-11-25T22:31:54-03:00
+Linux larissa-linux-B450 7.0.0-43-generic #43~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Sat Oct 31 06:52:47 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+### HOST
+NAME="Linux Mint"
+VERSION="22.3 (Zena)"
+ID=linuxmint
+ID_LIKE="ubuntu debian"
+### ADB
+Android Debug Bridge version 1.0.41
+Version 34.0.4-debian
+Installed as /usr/lib/android-sdk/platform-tools/adb
+Running on Linux 7.0.0-43-generic (x86_64)
+### SCRCPY
+scrcpy 5.0 <https://github.com/Genymobile/scrcpy>
+
+### XRANDR
+Screen 0: minimum 320 x 200, current 1360 x 768, maximum 16384 x 16384
+HDMI-A-0 connected primary 1360x768+0+0 (normal left inverted right x axis y axis) 344mm x 194mm
+   1360x768      60.02*+
+   1920x1080     60.00    59.94  
+   1280x720      60.00    59.94  

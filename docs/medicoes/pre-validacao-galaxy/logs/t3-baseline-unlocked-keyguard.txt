@@ -1,0 +1,13 @@
+### UNLOCKED RAW 2026-11-25T22:25:14-03:00
+  mWakefulness=Awake
+mWakefulness=1
+    mKeyguardOccluded=false mPendingKeyguardOccluded=false
+  mSleeping=false mAllSleepTokens=[]
+    mShowingDream=false mDreamingLockscreen=false
+    mKeyguardOccluded=false mPendingKeyguardOccluded=false
+      showing=false
+      occluded=false
+      dreaming=false
+      deviceHasKeyguard=true
+      interactiveState=INTERACTIVE_STATE_AWAKE
+    mDexKeyguardOccluded=false mDexKeyguardOccludedChanged=false mPendingDexKeyguardOccluded=false

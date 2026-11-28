@@ -1,0 +1,6 @@
+33 /data/local/tmp/t9req.txt
+8899
+-- nc com stdin de arquivo:
+-- http log: 127.0.0.1 - - [27/Nov/2026 23:04:53] "GET /t9.txt HTTP/1.1" 200 -
+-- nc com -q 1:
+-- http log: 127.0.0.1 - - [27/Nov/2026 23:04:53] "GET /t9.txt HTTP/1.1" 200 -

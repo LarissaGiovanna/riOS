@@ -1,0 +1,6 @@
+2026-11-25 22:24:11 [INFO] iniciando (init=systemd, config=/media/larissa/Disco Local_SSD/backup disco e/cc/3-periodo/infra hard/dex-station/etc/rios/config, pid=239163)
+2026-11-25 22:24:11 [INFO] método=auto resolução=auto dpi=160 fps=15 bitrate=4M
+2026-11-25 22:24:11 [INFO] estado=IDLE — aguardando celular
+2026-11-25 22:24:11 [INFO] tela de espera: Conecte o celular Samsung por USB
+2026-11-25 22:24:11 [INFO] tela de espera: Desbloqueie o celular
+2026-11-25 22:24:13 [INFO] daemon encerrado

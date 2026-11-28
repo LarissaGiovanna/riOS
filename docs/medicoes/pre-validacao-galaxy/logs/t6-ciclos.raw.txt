@@ -1,0 +1,50 @@
+### T6 CICLOS 2026-11-27T22:47:33-03:00
+### ADB INICIAL: RQCYA052H2X,
+### Sessao inicial OK 22:47:34.846
+=== CICLO 1 22:47:34.848
+  antes: STATE=RUNNING METHOD=A  overlay=null scrcpy=1
+  queda_detectada=1,9s scrcpy_restantes=0 retorno_sessao=1,6s
+  depois: STATE=RUNNING METHOD=A  overlay=null
+=== CICLO 2 22:47:45.879
+  antes: STATE=RUNNING METHOD=A  overlay=null scrcpy=1
+  queda_detectada=1,7s scrcpy_restantes=0 retorno_sessao=3,5s
+  depois: STATE=RUNNING METHOD=A  overlay=null
+=== CICLO 3 22:47:58.479
+  antes: STATE=RUNNING METHOD=A  overlay=null scrcpy=1
+  queda_detectada=4,5s scrcpy_restantes=0 retorno_sessao=3,0s
+  depois: STATE=RUNNING METHOD=A  overlay=null
+=== CICLO 4 22:48:12.000
+  antes: STATE=RUNNING METHOD=A  overlay=null scrcpy=1
+BLOQUEIO_FALHOU
+  queda_detectada=2,8s scrcpy_restantes=0 retorno_sessao=0,0s
+  depois: STATE=RUNNING METHOD=A  overlay=null
+=== CICLO 5 22:48:16.192
+  antes: STATE=RUNNING METHOD=A  overlay=null scrcpy=1
+  queda_detectada=2,3s scrcpy_restantes=0 retorno_sessao=3,5s
+  depois: STATE=RUNNING METHOD=A  overlay=null
+=== CICLO 6 22:48:27.971
+  antes: STATE=RUNNING METHOD=A  overlay=null scrcpy=1
+  queda_detectada=4,5s scrcpy_restantes=0 retorno_sessao=3,5s
+  depois: STATE=RUNNING METHOD=A  overlay=null
+=== CICLO 7 22:48:41.995
+  antes: STATE=RUNNING METHOD=A  overlay=null scrcpy=1
+  queda_detectada=4,5s scrcpy_restantes=0 retorno_sessao=3,5s
+  depois: STATE=RUNNING METHOD=A  overlay=null
+=== CICLO 8 22:48:56.049
+  antes: STATE=RUNNING METHOD=A  overlay=null scrcpy=1
+  queda_detectada=4,5s scrcpy_restantes=0 retorno_sessao=3,5s
+  depois: STATE=RUNNING METHOD=A  overlay=null
+=== CICLO 9 22:49:10.110
+  antes: STATE=RUNNING METHOD=A  overlay=null scrcpy=1
+  queda_detectada=4,6s scrcpy_restantes=0 retorno_sessao=3,5s
+  depois: STATE=RUNNING METHOD=A  overlay=null
+=== CICLO 10 22:49:24.135
+  antes: STATE=RUNNING METHOD=A  overlay=null scrcpy=1
+  queda_detectada=4,5s scrcpy_restantes=0 retorno_sessao=1,1s
+  depois: STATE=RUNNING METHOD=A  overlay=null
+### Encerrando daemon 22:49:35.682
+### overlay_final=null
+### scrcpy_host=0
+### displays:
+1
+### FIM 2026-11-27T22:49:38-03:00

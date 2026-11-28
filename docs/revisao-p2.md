@@ -200,7 +200,9 @@ Em cada passo: anotar data, versão do One UI, versão do scrcpy, método, e ane
 - [x] A suíte e a CLI passam dentro da VM **Debian 13** (systemd/LXQt), não só
       no host Mint.
 - [x] `rios-session --check-config` aceita o template `etc/rios/config`.
-- [x] `--once` encerra em todos os estados (inclusive sem aparelho).
+- [x] `--once` encerra em todos os estados (inclusive sem aparelho), sem ficar
+      em `monitor_session` com a sessão aberta.
+- [x] Versão mínima do `scrcpy` (3.0) checada antes do método A, com aviso cedo.
 - [x] `--max-cycles N` encerra sem aparelho depois de N detecções.
 - [x] Fallbacks A, B e C são exercitados com sucesso e com falha.
 - [x] CLI cobre start/status/logs/restart/stop/shell e ruído do `adb`.
@@ -209,8 +211,16 @@ Em cada passo: anotar data, versão do One UI, versão do scrcpy, método, e ane
 - [x] A unidade de usuário foi instalada na VM Debian 13 e subiu após reboot,
       com `Serviço: ativo (usuário)` e status `IDLE` sem aparelho.
 - [x] `OPERATOR.md` e `TROUBLESHOOTING.md` publicados.
-- [ ] T3–T7 validados no Galaxy real (P1).
-- [ ] Limitações L1/L2 reavaliadas após a bancada.
+- [ ] T3–T7 validados no Galaxy real (P1) — **pré-validação feita no Galaxy S24
+      em 25–27/11/2026** (seção 8); falta a repetição no 1015BX.
+- [x] Limitações L1/L2 reavaliadas após a bancada — **L1 confirmada no T7**
+      (watchdog aceitava processo vivo) e **L2 confirmada no T3** (heurística
+      dependia de um único campo no One UI 9). Ajustes aplicados no daemon:
+      `isKeyguardShowing` entrou no padrão de bloqueio e o watchdog passou a
+      exigir janela X11 ou textura no log do `scrcpy` (com fallback para
+      processo vivo quando o ambiente não permite inspecionar nenhum dos dois).
+      Cobertura nova em `tests/test-device-states.sh` (One UI 9) e
+      `tests/test-fallback.sh` (`a-stall`). Falta apenas repetir no 1015BX.
 
 ---
 
@@ -243,3 +253,93 @@ RIOS_INIT=direct runtime/rios-launch start
 RIOS_INIT=direct runtime/rios-launch status
 RIOS_INIT=direct runtime/rios-launch stop
 ```
+
+---
+
+## 8. Pré-validação no Galaxy S24 (25/11/2026)
+
+Primeira execução dos roteiros T3–T9 com um **Galaxy real**, feita fora da
+bancada oficial: host Linux Mint 22.3 (1360×768) + Galaxy S24 `SM-S921B`
+(`e1s`), build `CP2A.260605.016.S921BXXSIEZJ1`, patch 2026-10-05, `adb`
+34.0.4-debian e `scrcpy` 5.0. Relatórios completos, logs e prints:
+[`docs/medicoes/pre-validacao-galaxy/`](medicoes/pre-validacao-galaxy/).
+
+| Teste | Resultado na pré-validação | Pendência para o 1015BX |
+|---|---|---|
+| T3 | ✅ detecção, autorização, keyguard e mensagens de espera | unplug físico e keyguard com PIN forte |
+| T4 | ✅ DeX no display virtual (núcleo) | arrastar/redimensionar a janela do app; desempenho |
+| T6 | 🟡 10/10 ciclos com queda **lógica** (`kill-server`) | unplug/replug físico e “desligar o netbook” |
+| T7 | ✅ B e C com imagem; A→B e A→B→C rápidos | — |
+| T9 | ✅ `ping`/DNS, `adb reverse` e `adb forward` | tethering USB |
+
+**Divergência assumida em relação ao PLAN.** O PLAN fixa o alvo em **One UI 8 /
+Android 16**, mas o aparelho disponível está em **Android 17 / One UI 9**
+(`ro.build.version.oneui=90000`). A pré-validação vale como fumaça de
+comportamento: o DeX em display virtual e os fallbacks existem nas duas
+versões, mas nomes de janelas, taskbar e o texto do keyguard podem variar. O
+PLAN não foi alterado; a diferença fica registrada aqui e nos relatórios.
+
+**Achados do T3** (detalhe em [`T3.md`](medicoes/pre-validacao-galaxy/T3.md) §7):
+
+- **F1** — a heurística de bloqueio casa só por `mDreamingLockscreen=true`;
+  `mShowingLockscreen`/`mKeyguardShowing` não existem e `isKeyguardShowing`
+  (com “is”) não é coberto. Funciona, mas depende de um único campo.
+  **Corrigido:** `isKeyguardShowing=true` entrou no padrão do daemon e do
+  `scripts/coleta-bancada.sh`; o mock ganhou o estado `MOCK_ADB_ONEUI9_LOCKED`.
+- **F2** — `wm dismiss-keyguard` retorna 0 e **não** dispensa o keyguard no
+  One UI 9; o desbloqueio exigiu `input swipe`.
+  **Corrigido no fluxo de desbloqueio:** quando o aparelho está bloqueado, o
+  daemon acorda a tela (`input keyevent 224`), confirma o bloqueio, tenta
+  `wm dismiss-keyguard`, recheca, tenta `input keyevent 82`, recheca e por fim
+  `input swipe`; só libera a sessão quando o `dumpsys window` mostra o keyguard
+  dispensado. Com PIN/padrão nada disso basta e ele segue mostrando
+  “Desbloqueie o celular”. A tentativa acontece uma vez por aparelho, não a cada
+  poll, e aparelho já desbloqueado não recebe nenhum comando. A versão manual da
+  sequência continua em `docs/TROUBLESHOOTING.md` §4.
+- **F3** — `adb kill-server` derruba o aparelho para `unauthorized` por ~12 s
+  (volta sozinho); o daemon reage bem, mas não se deve reiniciar o servidor no
+  meio de uma sessão.
+- **F4** — `--once` com aparelho desbloqueado **não encerra** após abrir a
+  sessão; só termina por sinal. O limite do `--once` cobre apenas a espera.
+  **Corrigido:** `monitor_session` confere a sessão uma vez e retorna no modo
+  `--once`; o `main_loop` então executa o `cleanup` (encerra o `scrcpy` e limpa
+  o overlay) e sai. É o “executa um único ciclo e encerra” da ajuda. Coberto em
+  `tests/test-state-machine.sh` com o `scrcpy` vivo por 30 s: se o `--once`
+  ainda monitorasse a sessão, o teste cairia no timeout.
+- **F5** — durante `RUNNING`, o `status` mantém `MESSAGE` obsoleto da tela
+  inicial; é cosmético, mas o `rios-launch status` pode enganar.
+  **Corrigido:** `set_state RUNNING` grava a mensagem “Sessão ativa”.
+
+**Checagem de versão do scrcpy (pendência §3, item 5 de
+[`pendencias-p2.md`](pendencias-p2.md)).** O daemon agora lê
+`scrcpy --version` no `prepare_device`. Versão anterior a **3.0** (mínimo para
+`--new-display`) gera aviso cedo no log e, no método A, é recusada com
+mensagem clara, seguindo para B/C no modo `auto`; com `METHOD=new-display` a
+tela de espera pede a instalação de 3.0+ (ideal **5.0**). Se a versão não puder
+ser determinada, o daemon mantém o comportamento anterior (assume suporte) para
+não bloquear instalações onde `scrcpy --version` falha. Coberto por
+`tests/test-fallback.sh` com `MOCK_SCRCPY_VERSION=2.4`.
+
+**Falso positivo do watchdog (T7).** No teste `a-stall`, um `scrcpy` que apenas
+dormia 30 s sem abrir janela ficou em `RUNNING/METHOD=A` todo o tempo; o
+watchdog considera **processo vivo** como sucesso e só reagiu quando o
+processo morreu. É a limitação **L1** confirmada na prática: uma imagem preta
+ou travada pode passar por sessão saudável. Recomendação registrada no
+[`T7.md`](medicoes/pre-validacao-galaxy/T7.md) §6: detectar janela/quadro ou
+usar timeout interno do `scrcpy`.
+
+**Correção aplicada (watchdog).** O watchdog agora considera sessão aberta só
+quando encontra a janela do `scrcpy` no X11 (`wmctrl -l -p`) ou a linha de
+textura de vídeo no log do processo, com o log lido a partir do deslocamento do
+início da tentativa (para não aceitar textura de uma tentativa anterior). Se o
+ambiente não permite inspecionar janela nem log (sem `DISPLAY`/`wmctrl` e log em
+`/dev/null`), ele volta ao critério antigo de processo vivo. Continua **sem**
+detectar imagem preta com janela aberta — isso exigiria captura de pixels e
+segue como próximo passo. Cenário `a-stall` coberto em `tests/test-fallback.sh`
+(processo vivo sem imagem cai para o método B).
+
+**Limitações do host.** O Mint tem tela **1360×768** (não o painel 1024×600 do
+Eee PC 1015BX), **sem o teclado ABNT2** do 1015BX (T5 não foi executado) e
+**sem medição de energia** do netbook (T12 fora de escopo). Os tempos de CPU,
+RAM, fps e consumo do alvo continuam pendentes; a pré-validação mede reação do
+daemon e presença de imagem, não desempenho.

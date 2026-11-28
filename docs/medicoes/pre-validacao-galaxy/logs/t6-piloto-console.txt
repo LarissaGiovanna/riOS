@@ -1,0 +1,20 @@
+[22:33:15.477] INICIO PILOTO
+[22:33:16.491] status inicial:
+STATE=RUNNING
+METHOD=A
+SCRCPY_PID=24871
+MESSAGE=Conecte o celular Samsung por USB
+[22:33:16.493] acionando restore em 10s e adb_enabled=0
+[22:33:16.931] rc=0
+[22:33:16.940] +1 adb_devices=[RQCYA052H2X] status=RUNNING
+[22:33:17.951] +2 adb_devices=[] status=IDLE
+[22:33:17.953] aguardando retorno
+[22:34:18.424] adb_enabled=adb: device 'RQCYA052H2X' not found
+STATE=IDLE
+METHOD=
+SCRCPY_PID=
+MESSAGE=Conecte o celular Samsung por USB
+[22:35:18.616] encerrando daemon
+[22:35:23.352] overlay=adb: device 'RQCYA052H2X' not found
+[22:35:23.359] scrcpy host: 
+[22:35:23.387] FIM

@@ -1,0 +1,21 @@
+### T6 OVERLAY ORFAO 2026-11-27T22:51:34-03:00
+[22:51:34.965] overlay_inicial=null displays=1
+[22:51:35.185] aplicando overlay 1024x600/160
+[22:51:39.285] overlay=1024x600/160 displays=2
+[22:51:39.514] queda do adb (kill-server + bloqueio 8s)
+[22:51:51.563] apos a queda, overlay=1024x600/160 displays=2
+[22:51:51.750] rodando daemon (METHOD=new-display) para provar a limpeza no prepare
+[22:51:52.762] daemon: STATE=RUNNING METHOD=A 
+[22:51:52.765] overlay_durante_sessao=null displays=1
+[22:51:55.831] overlay_final=null displays=1
+[22:51:56.019] scrcpy_host=0 wake=mWakefulness=Awake
+[22:51:56.144] log do prepare:
+2026-11-27 22:51:51 [INFO] método=new-display resolução=1024x600 dpi=160 fps=15 bitrate=4M
+2026-11-27 22:51:52 [INFO] resolução da sessão: 1024x600 @ 160 DPI
+2026-11-27 22:51:52 [INFO] setting global aplicado: enable_freeform_support=1
+2026-11-27 22:51:52 [INFO] setting global aplicado: force_desktop_mode_on_external_displays=1
+2026-11-27 22:51:52 [INFO] setting global aplicado: enable_non_resizable_multi_window=1
+2026-11-27 22:51:52 [INFO] estado=RUNNING — método A (display virtual scrcpy --new-display)
+2026-11-27 22:51:53 [INFO] cleanup: encerrando scrcpy e removendo overlay_display_devices
+2026-11-27 22:51:53 [INFO] cleanup concluído — voltando para IDLE
+### FIM 2026-11-27T22:51:56-03:00

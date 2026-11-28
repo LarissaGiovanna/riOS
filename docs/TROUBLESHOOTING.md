@@ -67,13 +67,18 @@ rios-launch status
 RIOS_INIT=direct rios-launch stop
 ```
 
-Para testar o loop sem deixar o daemon preso, use `--once` (uma detecção) ou
-`--max-cycles N` (N detecções/sessões; cada espera sem aparelho conta um ciclo):
+Para testar o loop sem deixar o daemon preso, use `--once` (um ciclo completo:
+abre a sessão, encerra o scrcpy no cleanup e sai) ou `--max-cycles N`
+(N detecções/sessões; cada espera sem aparelho conta um ciclo):
 
 ```sh
 RIOS_LOG_DIR=/tmp/rios-log RIOS_STATE_DIR=/tmp/rios-run \
   rios-session --max-cycles 2
 ```
+
+Para **olhar o DeX na tela** (evidência do T4), rode o daemon sem `--once` e
+encerre com `Ctrl+C`/`rios-launch stop` depois; com `--once` a sessão é fechada
+no cleanup assim que o scrcpy abre.
 
 ---
 
@@ -106,7 +111,7 @@ Se `adb shell echo ok` não imprimir `ok`, o problema é **antes** do riOS.
 | Tela de espera some, mas nada aparece | Método A falhou e o B/C ainda está tentando | Espere `BLACKOUT_TIMEOUT`; veja `rios-launch logs` |
 | **Desbloqueie o celular** | Tela bloqueada | Desbloqueie; o DeX não sobe com o keyguard ativo |
 | **Atualize o Android para 15+** | Versão antiga | O display virtual do One UI 8 exige Android 15+ |
-| `scrcpy: unrecognized option '--new-display'` | scrcpy < 3.0 | Atualize para scrcpy 5.0 (mínimo 3.0) |
+| `scrcpy: unrecognized option '--new-display'` | scrcpy < 3.0 | Atualize para scrcpy 5.0 (mínimo 3.0). O daemon avisa cedo no log e pula o método A quando a versão é anterior a 3.0 |
 | `scrcpy não encontrado` | Pacote ausente | Instale o scrcpy |
 | Só o método C funciona (espelho) | O celular não aceita display virtual | Normal em alguns builds; o espelho é o plano C. Registre a versão do One UI |
 | Nenhum método funciona | Veja `scrcpy.log` | As causas mais comuns estão na seção 5 |
@@ -119,6 +124,28 @@ METHOD=mirror
 ```
 
 Depois: `rios-launch restart`.
+
+### Desbloquear o celular por adb (One UI 9)
+
+Com o aparelho bloqueado, o daemon tenta destravar sozinho, nesta ordem:
+`input keyevent 224` (acordar), `wm dismiss-keyguard`, `input keyevent 82` e
+`input swipe`. Depois de cada passo ele relê `dumpsys window`; só libera a
+sessão quando o keyguard realmente sumiu. A tentativa é feita uma vez por
+aparelho (não a cada poll) e aparelho já desbloqueado não recebe comando nenhum.
+
+No One UI 9 o `wm dismiss-keyguard` **retorna 0 sem dispensar o keyguard**
+(achado F2 do T3); por isso o swipe é o passo que costuma funcionar. Se a tela
+continuar em “Desbloqueie o celular”:
+
+```sh
+adb shell input keyevent 224              # WAKEUP: acorda a tela
+adb shell input swipe 540 2000 540 700    # arrasta para cima (sem credencial)
+```
+
+Ajuste as coordenadas do `swipe` à resolução do aparelho (o daemon usa
+`500 1600 500 500 300`). Isso só vale com `simSecure=false` (sem
+PIN/padrão/senha); com credencial forte não há desbloqueio por adb — o operador
+precisa digitar no aparelho.
 
 ---
 

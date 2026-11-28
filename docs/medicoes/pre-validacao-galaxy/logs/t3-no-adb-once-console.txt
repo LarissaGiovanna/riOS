@@ -1,0 +1,23 @@
+### TESTE SEM ADB (PATH sem adb) 2026-11-25T22:29:40-03:00
+command -v adb: nao encontrado
+2026-11-25 22:29:40 [INFO] iniciando (init=systemd, config=/media/larissa/Disco Local_SSD/backup disco e/cc/3-periodo/infra hard/dex-station/etc/rios/config, pid=245107)
+2026-11-25 22:29:40 [INFO] método=auto resolução=auto dpi=160 fps=15 bitrate=4M
+2026-11-25 22:29:40 [INFO] estado=IDLE — aguardando celular
+2026-11-25 22:29:40 [INFO] tela de espera: Conecte o celular Samsung por USB
+2026-11-25 22:29:40 [INFO] tela de espera: adb não encontrado — instale o pacote android-tools/adb
+2026-11-25 22:29:40 [INFO] daemon encerrado
+### EXIT=0 em 2026-11-25T22:29:40-03:00
+### STATUS:
+STATE=IDLE
+PID=245107
+INIT=systemd
+SERIAL=
+ANDROID=
+RESOLUTION=1024x600
+METHOD=
+SCRCPY_PID=
+STARTED_AT=2026-11-25 22:29:40
+MESSAGE=adb não encontrado — instale o pacote android-tools/adb
+UPDATED=2026-11-25 22:29:40
+### WAIT-MESSAGE:
+adb não encontrado — instale o pacote android-tools/adb

@@ -1,0 +1,6 @@
+2026-11-25 22:29:40 [INFO] iniciando (init=systemd, config=/media/larissa/Disco Local_SSD/backup disco e/cc/3-periodo/infra hard/dex-station/etc/rios/config, pid=245107)
+2026-11-25 22:29:40 [INFO] método=auto resolução=auto dpi=160 fps=15 bitrate=4M
+2026-11-25 22:29:40 [INFO] estado=IDLE — aguardando celular
+2026-11-25 22:29:40 [INFO] tela de espera: Conecte o celular Samsung por USB
+2026-11-25 22:29:40 [INFO] tela de espera: adb não encontrado — instale o pacote android-tools/adb
+2026-11-25 22:29:40 [INFO] daemon encerrado

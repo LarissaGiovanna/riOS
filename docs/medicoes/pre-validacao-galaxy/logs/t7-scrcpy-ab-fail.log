@@ -1,0 +1,12 @@
+/home/larissa/.local/share/scrcpy-5.0/scrcpy-server: 1 file pushed, 0 skipped. 483.8 MB/s (733974 bytes in 0.001s)
+[server] INFO: Device: [samsung] samsung SM-S921B (Android 17)
+[server] INFO: Device display turned off
+scrcpy 5.0 <https://github.com/Genymobile/scrcpy>
+INFO: ADB device found:
+INFO:     -->   (usb)  RQCYA052H2X                     device  SM_S921B
+INFO: Renderer: software
+INFO: VA-API not available: the renderer is not OpenGL or OpenGL ES
+INFO: VA-API interop unavailable
+INFO: Interop: software
+INFO: Video decoding: software
+INFO: Texture: 1080x2340

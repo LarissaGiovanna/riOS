@@ -1,0 +1,19 @@
+### ANTES 2026-11-25T22:26:14-03:00
+List of devices attached
+RQCYA052H2X            device usb:3-1 product:e1sxxx model:SM_S921B device:e1s transport_id:1
+
+### ACAO: adb kill-server
+rc=0
+### IMEDIATAMENTE APOS kill-server: adb devices (auto-start)
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+List of devices attached
+RQCYA052H2X            unauthorized usb:3-1 transport_id:1
+
+rc=0
+### ACAO: adb start-server (explicito)
+rc=0
+### DEPOIS 2026-11-25T22:26:19-03:00
+List of devices attached
+RQCYA052H2X            unauthorized usb:3-1 transport_id:1
+

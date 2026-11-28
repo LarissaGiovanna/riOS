@@ -1,0 +1,4 @@
+8899
+== stdin do host -> nc no device:
+== log host:
+127.0.0.1 - - [27/Nov/2026 23:04:21] "GET /t9.txt HTTP/1.1" 200 -

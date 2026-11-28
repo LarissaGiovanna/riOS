@@ -1,0 +1,51 @@
+### T6 DERRUBADA EM PREPARING 2026-11-27T22:50:30-03:00
+[22:50:30.847] PREPARING detectado: STATE=PREPARING MESSAGE=Conecte o celular Samsung por USB 
+[22:50:32.352] settings aplicados ate agora: 0
+0
+[22:50:32.388] adb derrubado durante PREPARING (kill-server + bloqueio 25s)
+[22:50:32.390] +500ms status=PREPARING scrcpy=0
+[22:50:33.422] +1000ms status=PREPARING scrcpy=0
+[22:50:34.456] +1500ms status=PREPARING scrcpy=0
+[22:50:35.491] +2000ms status=PREPARING scrcpy=0
+[22:50:36.525] +2500ms status=PREPARING scrcpy=0
+[22:50:37.561] +3000ms status=PREPARING scrcpy=0
+[22:50:38.596] +3500ms status=PREPARING scrcpy=0
+[22:50:39.630] +4000ms status=PREPARING scrcpy=0
+[22:50:40.662] +4500ms status=IDLE scrcpy=0
+[22:50:41.697] +5000ms status=IDLE scrcpy=0
+[22:50:42.734] +5500ms status=IDLE scrcpy=0
+[22:50:43.769] +6000ms status=IDLE scrcpy=0
+[22:50:44.804] +6500ms status=IDLE scrcpy=0
+[22:50:45.839] +7000ms status=IDLE scrcpy=0
+[22:50:46.872] +7500ms status=IDLE scrcpy=0
+[22:50:47.904] +8000ms status=IDLE scrcpy=0
+[22:50:48.937] +8500ms status=IDLE scrcpy=0
+[22:50:49.971] +9000ms status=IDLE scrcpy=0
+[22:50:51.003] +9500ms status=IDLE scrcpy=0
+[22:50:52.039] +10000ms status=IDLE scrcpy=0
+[22:50:53.072] +10500ms status=IDLE scrcpy=0
+[22:50:54.107] +11000ms status=IDLE scrcpy=0
+[22:50:55.142] +11500ms status=IDLE scrcpy=0
+[22:50:56.176] +12000ms status=IDLE scrcpy=0
+[22:50:57.211] +12500ms status=IDLE scrcpy=0
+[22:50:58.246] +13000ms status=IDLE scrcpy=0
+[22:50:59.280] +13500ms status=IDLE scrcpy=0
+[22:51:00.315] +14000ms status=IDLE scrcpy=0
+[22:51:01.349] +14500ms status=PREPARING scrcpy=0
+[22:51:02.382] +15000ms status=PREPARING scrcpy=0
+[22:51:03.415] +15500ms status=PREPARING scrcpy=0
+[22:51:04.449] +16000ms status=PREPARING scrcpy=0
+[22:51:05.484] +16500ms status=PREPARING scrcpy=0
+[22:51:06.520] +17000ms status=PREPARING scrcpy=0
+[22:51:07.554] +17500ms status=PREPARING scrcpy=0
+[22:51:08.588] +18000ms status=PREPARING scrcpy=0
+[22:51:09.622] +18500ms status=PREPARING scrcpy=0
+[22:51:10.658] +19000ms status=RUNNING scrcpy=1
+[22:51:11.690] +19500ms status=RUNNING scrcpy=1
+[22:51:12.726] +20000ms status=RUNNING scrcpy=1
+[22:51:13.762] liberando adb (start-server); aguardando retomada
+[22:51:13.771] NOVA SESSAO RUNNING +1s: STATE=RUNNING METHOD=A 
+[22:51:13.774] status final: STATE=RUNNING METHOD=A MESSAGE=Conecte o celular Samsung por USB 
+[22:51:16.926] overlay=null scrcpy_host=0
+[22:51:17.033] displays=1
+### FIM 2026-11-27T22:51:17-03:00

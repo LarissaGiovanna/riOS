@@ -65,7 +65,7 @@ economizar bateria. O DeX continua rodando.
 | **Conecte o celular Samsung por USB** | Nenhum aparelho autorizado foi encontrado | Conecte o cabo; verifique se ele é de dados |
 | **Autorize a depuração USB no celular** | O celular apareceu, mas a chave RSA não foi aceita | Desbloqueie e aceite o aviso no celular |
 | **Celular offline — reconecte o cabo USB** | O adb vê o aparelho, mas não consegue falar com ele | Troque o cabo/porta e reconecte |
-| **Desbloqueie o celular** | Aparelho autorizado, tela bloqueada | Desbloqueie o celular |
+| **Desbloqueie o celular** | Aparelho autorizado, tela bloqueada; o daemon já tentou acordar e arrastar | Se a mensagem persistir há PIN/padrão/senha: desbloqueie no aparelho (o adb não vence credencial forte) |
 | **Atualize o Android para a versão 15 ou superior** | O DeX em display virtual exige Android 15+ | Atualize o celular ou use outro aparelho |
 | **adb não encontrado — instale o pacote android-tools/adb** | O daemon não achou o `adb` no `PATH` | Instale o pacote (`xbps-install -S android-tools` no Void; `apt install adb` no Debian) |
 | **scrcpy não encontrado — instale o pacote scrcpy** | O daemon não achou o `scrcpy` no `PATH` | Instale o scrcpy 5.0 (mínimo 3.0) |
@@ -162,6 +162,10 @@ está na seção 7.7.
 ```sh
 sudo xbps-install -S android-tools scrcpy
 ```
+
+`wmctrl` é opcional: com ele (e `DISPLAY` definido) o daemon confirma a janela
+do `scrcpy` no X11 antes de declarar a sessão aberta. Sem ele, a confirmação cai
+para a linha de textura no log do `scrcpy`.
 
 Confira as versões:
 
@@ -372,9 +376,10 @@ O daemon já apaga a tela do celular (`--turn-screen-off`) e impede que ele durm
 
 ## 10. Limitações conhecidas
 
-- **A detecção de “sem imagem” é por processo vivo, não por pixels.** Se o
-  scrcpy continuar rodando com a janela preta, o daemon não cai sozinho para o
-  fallback. Use `rios-launch restart` ou ajuste o método no config.
+- **A detecção de “sem imagem” não vê pixels.** O daemon exige janela no X11
+  (`wmctrl`) ou textura de vídeo no log do `scrcpy`; se o scrcpy continuar
+  rodando com a janela preta, ainda não cai sozinho para o fallback. Use
+  `rios-launch restart` ou ajuste o método no config.
 - **A detecção de tela bloqueada é heurística** (`dumpsys window`). Em algumas
   versões do One UI a mensagem pode demorar ou não aparecer; o sintoma real é o
   DeX não abrir.

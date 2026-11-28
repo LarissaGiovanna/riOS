@@ -154,19 +154,26 @@ se o T11 falha sempre que o zram está ativo, isso é achado, não erro de medi�
 
 ## 7. Como executar
 
+Antes de começar (vale para C0 e C1):
+
+```sh
+sudo chronyc makestep          # relógio sincronizado — data errada invalida a rodada
+# hub USB alimentado ligado; celular na tomada do hub, nunca direto no netbook
+```
+
 Na bancada (C0), com a sessão já rodando e o celular conectado:
 
 ```sh
-# o fps do scrcpy vem do log; inicie o scrcpy com --print-fps e guarde o stderr
-scrcpy --print-fps ... 2> /tmp/scrcpy-fps.log &
+# o daemon sobe o scrcpy com --print-fps; o fps do T11 sai do log do serviço
+rios-launch start              # ou: sudo systemctl --user start rios
 
 # r1, r2, r3 — a mesma máquina, sem reiniciar entre elas
 scripts/coleta-desempenho.sh --condicao C0 --metodo A --repeticao 1 \
-    --log-scrcpy /tmp/scrcpy-fps.log --temp-ambiente 26
+    --log-scrcpy /var/log/rios/scrcpy.log --temp-ambiente 26
 scripts/coleta-desempenho.sh --condicao C0 --metodo A --repeticao 2 \
-    --log-scrcpy /tmp/scrcpy-fps.log --temp-ambiente 26
+    --log-scrcpy /var/log/rios/scrcpy.log --temp-ambiente 26
 scripts/coleta-desempenho.sh --condicao C0 --metodo A --repeticao 3 \
-    --log-scrcpy /tmp/scrcpy-fps.log --temp-ambiente 26
+    --log-scrcpy /var/log/rios/scrcpy.log --temp-ambiente 26
 ```
 
 Na imagem/VM (C1), sem celular e sem fase de carga:

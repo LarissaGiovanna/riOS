@@ -1,0 +1,21 @@
+-- nc help:
+Toybox 0.8.13-android multicall binary (see toybox --help)
+
+usage: netcat [-46ELlntUu] [-pqWw #] [-s addr] [-o FILE] {IPADDR PORTNUM|-f FILENAME|COMMAND...}
+
+Forward stdin/stdout to a file or network connection.
+
+-4	Force IPv4
+-6	Force IPv6
+-E	Forward stderr
+-f	Use FILENAME (ala /dev/ttyS0) instead of network
+-L	Listen and background each incoming connection (server mode)
+-l	Listen for one incoming connection, then exit
+-n	No DNS lookup
+-o	Hex dump to FILE (show packets, -o- writes hex only to stdout)
+-O	Hex dump to FILE (streaming mode)
+-- tools:
+fsync
+nc
+requestsync
+sync

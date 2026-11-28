@@ -1,0 +1,14 @@
+== regras antes:
+
+
+8899
+== reverse_list:
+UsbFfs tcp:8899 tcp:8899
+
+== device -> 127.0.0.1:8899 via nc:
+== http.log do host:
+== apos remover reverse (deve falhar):
+nc: connect: Connection refused
+== limpando regras:
+reverse=1 forward=1
+overlay=null scrcpy=0 wake=mWakefulness=Dozing

@@ -85,6 +85,10 @@ SERIAL=""
 LOG_MAX_BYTES="1048576"
 LOG_KEEP="5"
 
+# scrcpy 3.0 introduziu --new-display (método A); 5.0 é o alvo da imagem.
+SCRCPY_MIN_VERSION="3.0"
+SCRCPY_TARGET_VERSION="5.0"
+
 CONFIG_KEYS=(METHOD RESOLUTION DPI FPS BITRATE VIDEO_CODEC AUDIO RENDER_DRIVER
              KEYBOARD MOUSE WINDOW_MODE BLACKOUT_TIMEOUT ADB_TIMEOUT
              POLL_INTERVAL SERIAL LOG_MAX_BYTES LOG_KEEP)
@@ -106,6 +110,9 @@ CYCLES=0
 MAX_CYCLES=0
 ONCE=0
 MIRROR_ARGS=()
+SCRCPY_VERSION=""
+SCRCPY_VERSION_MAJOR=-1
+UNLOCK_ATTEMPT_SERIAL=""
 LAST_WAIT_MESSAGE=""
 STATUS_MESSAGE="Conecte o celular Samsung por USB"
 QUIET_LOG=0
@@ -308,6 +315,9 @@ status_write() {
 set_state() {
   STATE="$1"
   shift || true
+  if [[ "$STATE" == "RUNNING" ]]; then
+    STATUS_MESSAGE="Sessão ativa"
+  fi
   status_write
   if (( $# > 0 )); then
     log INFO "estado=$STATE — $*"
@@ -396,7 +406,75 @@ is_device_locked() {
   local out
   out="$(adb_cmd shell dumpsys window 2>/dev/null | tr -d '\r' || true)"
   [[ -n "$out" ]] || return 1
-  grep -Eq 'mDreamingLockscreen=true|mShowingLockscreen=true|mKeyguardShowing=true|isStatusBarKeyguard=true' <<<"$out"
+  grep -Eq 'mDreamingLockscreen=true|mShowingLockscreen=true|mKeyguardShowing=true|isKeyguardShowing=true|isStatusBarKeyguard=true' <<<"$out"
+}
+
+# Tenta dispensar o keyguard antes de desistir da espera.
+#
+# No One UI 9 (Android 17) `wm dismiss-keyguard` devolve 0 e não dispensa o
+# keyguard; só um `input swipe` desbloqueia um aparelho sem credencial forte
+# (ver docs/revisao-p2.md §8, F2). Por isso confirmamos o bloqueio depois de
+# cada tentativa e só seguimos quando `dumpsys window` diz que destravou.
+# Devolve 0 se o aparelho ficou desbloqueado, 1 caso contrário (ex.: PIN).
+try_unlock_device() {
+  log INFO "tentando desbloquear o aparelho (wakeup, dismiss-keyguard, keyevent 82, swipe)"
+  # Acorda a tela: swipe/keyevent não têm efeito com a tela apagada.
+  adb_cmd shell input keyevent 224 >/dev/null 2>&1 || true
+  sleep 0.4
+  if ! is_device_locked; then
+    log INFO "keyguard já estava dispensado após o wakeup"
+    return 0
+  fi
+  adb_cmd shell wm dismiss-keyguard >/dev/null 2>&1 || true
+  sleep 0.4
+  if ! is_device_locked; then
+    log INFO "keyguard dispensado por wm dismiss-keyguard"
+    return 0
+  fi
+  # Caminho alternativo: o menu às vezes destrava o keyguard simples.
+  adb_cmd shell input keyevent 82 >/dev/null 2>&1 || true
+  sleep 0.4
+  if ! is_device_locked; then
+    log INFO "keyguard dispensado por input keyevent 82"
+    return 0
+  fi
+  # One UI 9: o swipe é o que realmente dispensa o keyguard sem credencial.
+  adb_cmd shell input swipe 500 1600 500 500 300 >/dev/null 2>&1 || true
+  sleep 0.4
+  if ! is_device_locked; then
+    log INFO "keyguard dispensado por input swipe"
+    return 0
+  fi
+  warn "não foi possível dispensar o keyguard automaticamente (PIN/padrão?) — desbloqueie o celular"
+  return 1
+}
+
+# Lê a versão do scrcpy (ex.: "scrcpy 5.0 <https://...>").
+# Devolve 0 quando a versão foi reconhecida (SCRCPY_VERSION/MAJOR), 1 quando o
+# binário não respondeu ou o formato não foi entendido (MAJOR fica -1).
+detect_scrcpy_version() {
+  SCRCPY_VERSION=""
+  SCRCPY_VERSION_MAJOR=-1
+  command -v scrcpy >/dev/null 2>&1 || return 1
+  local out
+  out="$(run_with_timeout scrcpy --version 2>/dev/null | head -n1 || true)"
+  if [[ "$out" =~ scrcpy[[:space:]]+([0-9]+)\.([0-9]+)(\.([0-9]+))? ]]; then
+    SCRCPY_VERSION="${BASH_REMATCH[1]}.${BASH_REMATCH[2]}"
+    if [[ -n "${BASH_REMATCH[4]:-}" ]]; then
+      SCRCPY_VERSION="${SCRCPY_VERSION}.${BASH_REMATCH[4]}"
+    fi
+    SCRCPY_VERSION_MAJOR=$(( 10#${BASH_REMATCH[1]} ))
+    return 0
+  fi
+  return 1
+}
+
+# O método A (--new-display) exige scrcpy 3.0+. Se a versão não pôde ser
+# determinada, assume compatibilidade (comportamento anterior) para não
+# bloquear instalações onde `scrcpy --version` falha.
+scrcpy_supports_new_display() {
+  (( SCRCPY_VERSION_MAJOR < 0 )) && return 0
+  (( SCRCPY_VERSION_MAJOR >= 3 ))
 }
 
 # Aplica os três settings globais que habilitam janelas livres no Android.
@@ -481,6 +559,20 @@ prepare_device() {
     show_wait_screen "scrcpy não encontrado — instale o pacote scrcpy"
     return 1
   fi
+  # Aviso cedo: o método A exige scrcpy 3.0+; sem isto o daemon só descobria
+  # a incompatibilidade no meio da cadeia de fallback.
+  if detect_scrcpy_version; then
+    log INFO "scrcpy ${SCRCPY_VERSION} (mínimo ${SCRCPY_MIN_VERSION}, alvo ${SCRCPY_TARGET_VERSION})"
+    if ! scrcpy_supports_new_display; then
+      warn "scrcpy ${SCRCPY_VERSION} é anterior ao ${SCRCPY_MIN_VERSION}: o método A (--new-display) não funciona; instale scrcpy ${SCRCPY_TARGET_VERSION} (ou >= ${SCRCPY_MIN_VERSION})"
+      if [[ "$METHOD" == "new-display" ]]; then
+        show_wait_screen "scrcpy ${SCRCPY_VERSION} é antigo — instale ${SCRCPY_MIN_VERSION} ou superior (ideal ${SCRCPY_TARGET_VERSION})"
+        return 1
+      fi
+    fi
+  else
+    warn "não foi possível determinar a versão do scrcpy; assumindo compatibilidade com --new-display"
+  fi
   get_android_version
   log INFO "aparelho $DEVICE_SERIAL — Android ${ANDROID_RELEASE:-desconhecido} (SDK ${ANDROID_SDK:-desconhecido})"
   if ! android_is_supported; then
@@ -529,15 +621,54 @@ start_scrcpy() {
   elif [[ -n "$DEVICE_SERIAL" ]]; then
     cmd+=(-s "$DEVICE_SERIAL")
   fi
-  cmd+=("$@")
+  # --print-fps faz o scrcpy publicar a taxa de quadros no log a cada segundo —
+  # é daí que o coletor (scripts/coleta-desempenho.sh --log-scrcpy) tira a
+  # coluna fps_scrcpy do T11. Ajuda também a diagnosticar queda de fluidez.
+  cmd+=(--print-fps "$@")
   log INFO "executando: ${cmd[*]}"
   if ! : >>"$SCRCPY_LOG" 2>/dev/null; then
     SCRCPY_LOG="/dev/null"
+  fi
+  SCRCPY_LOG_OFFSET=0
+  if [[ -f "$SCRCPY_LOG" && "$SCRCPY_LOG" != "/dev/null" ]]; then
+    SCRCPY_LOG_OFFSET="$(wc -c <"$SCRCPY_LOG" 2>/dev/null || echo 0)"
+    [[ "$SCRCPY_LOG_OFFSET" =~ ^[0-9]+$ ]] || SCRCPY_LOG_OFFSET=0
   fi
   "${cmd[@]}" >>"$SCRCPY_LOG" 2>&1 &
   SCRCPY_PID=$!
   status_write
   return 0
+}
+
+# Verifica se o scrcpy abriu uma janela no X11.
+has_scrcpy_window() {
+  local pid="$1"
+  if command -v wmctrl >/dev/null 2>&1 && [[ -n "${DISPLAY:-}" ]]; then
+    if wmctrl -l -p 2>/dev/null | awk -v p="$pid" '$3 == p { found=1; exit } END { exit !found }'; then
+      return 0
+    fi
+  fi
+  return 1
+}
+
+# Verifica se o scrcpy produziu textura de vídeo no log.
+has_scrcpy_texture() {
+  if [[ -f "$SCRCPY_LOG" && "$SCRCPY_LOG" != "/dev/null" ]]; then
+    local new_content
+    new_content="$(tail -c +"$(( SCRCPY_LOG_OFFSET + 1 ))" "$SCRCPY_LOG" 2>/dev/null || true)"
+    if grep -q -E 'Texture: [0-9]+x[0-9]+|INFO: Texture:' <<<"$new_content"; then
+      return 0
+    fi
+  fi
+  return 1
+}
+
+# Verifica se o scrcpy produziu imagem (janela X11 ou textura de vídeo).
+has_scrcpy_image() {
+  local pid="$1"
+  has_scrcpy_window "$pid" && return 0
+  has_scrcpy_texture && return 0
+  return 1
 }
 
 # Encerra o scrcpy com TERM e, se necessário, KILL.
@@ -560,16 +691,31 @@ stop_scrcpy() {
   status_write
 }
 
-# Espera BLACKOUT_TIMEOUT segundos observando o scrcpy. Devolve 1 se o
-# processo morrer antes (falha do método); 0 se a janela continuar viva.
+# Espera até BLACKOUT_TIMEOUT segundos observando o scrcpy.
+# Devolve 0 se o processo e a imagem (janela X11 ou textura) forem confirmados.
+# Devolve 1 se o processo morrer antes ou não produzir imagem no prazo
+# (evita o falso positivo de processo vivo sem janela/quadro apontado no T7).
 watchdog() {
   local pid="$1" waited=0
   while (( waited < BLACKOUT_TIMEOUT )); do
     is_process_alive "$pid" || return 1
+    if has_scrcpy_image "$pid"; then
+      return 0
+    fi
     sleep 1
     waited=$(( waited + 1 ))
   done
-  is_process_alive "$pid"
+  is_process_alive "$pid" || return 1
+  if has_scrcpy_image "$pid"; then
+    return 0
+  fi
+  # Se o ambiente não permite inspecionar nem janela X11 nem log de textura,
+  # preserva a verificação de processo vivo como fallback seguro.
+  if [[ -z "${DISPLAY:-}" || ! -x "$(command -v wmctrl 2>/dev/null || true)" ]] &&
+     [[ "$SCRCPY_LOG" == "/dev/null" || ! -f "$SCRCPY_LOG" ]]; then
+    return 0
+  fi
+  return 1
 }
 
 # Monta os argumentos comuns de espelho (fallbacks B e C).
@@ -588,6 +734,8 @@ build_mirror_args() {
 
 # Vigia a sessão já estabelecida: termina quando o celular desconecta ou o
 # scrcpy encerra. Enquanto o celular estiver bloqueado, insiste na mensagem.
+# Com --once, confere a sessão uma vez e retorna: o ciclo termina com o
+# cleanup, como diz a ajuda (antes ficava aqui para sempre).
 monitor_session() {
   local pid="$1"
   while is_process_alive "$pid"; do
@@ -600,6 +748,10 @@ monitor_session() {
       log WARN "celular bloqueado — desbloqueie o celular"
       show_wait_screen "Desbloqueie o celular"
     fi
+    if (( ONCE == 1 )); then
+      log INFO "--once: ciclo concluído com a sessão aberta; encerrando"
+      return 0
+    fi
     sleep "$POLL_INTERVAL"
   done
   log INFO "scrcpy encerrou (PID $pid)"
@@ -608,6 +760,10 @@ monitor_session() {
 
 # Método A: display virtual via scrcpy --new-display.
 run_method_a() {
+  if ! scrcpy_supports_new_display; then
+    warn "método A exige scrcpy >= ${SCRCPY_MIN_VERSION} (encontrado ${SCRCPY_VERSION:-versão desconhecida}); usando fallback"
+    return 1
+  fi
   METHOD_USED="A"
   resolve_resolution
   set_state RUNNING "método A (display virtual scrcpy --new-display)"
@@ -715,6 +871,7 @@ cleanup() {
   ANDROID_RELEASE=""
   ANDROID_SDK=""
   CURRENT_RESOLUTION="1024x600"
+  UNLOCK_ATTEMPT_SERIAL=""
   LAST_WAIT_MESSAGE=""
   STATUS_MESSAGE="Conecte o celular Samsung por USB"
   status_write
@@ -732,11 +889,19 @@ wait_for_device() {
     detect_device
     case "$DEVICE_STATE" in
       device)
-        if is_device_locked; then
-          msg="Desbloqueie o celular"
-        else
+        if ! is_device_locked; then
+          UNLOCK_ATTEMPT_SERIAL=""
           return 0
         fi
+        # Tenta destravar uma vez por aparelho (não a cada poll) e confirma
+        # pelo dumpsys antes de liberar a sessão.
+        if [[ "$DEVICE_SERIAL" != "$UNLOCK_ATTEMPT_SERIAL" ]]; then
+          UNLOCK_ATTEMPT_SERIAL="$DEVICE_SERIAL"
+          if try_unlock_device && ! is_device_locked; then
+            return 0
+          fi
+        fi
+        msg="Desbloqueie o celular"
         ;;
       unauthorized)
         msg="Autorize a depuração USB no celular"
@@ -788,6 +953,14 @@ main_loop() {
       sleep "$POLL_INTERVAL"
     fi
     CYCLES=$(( CYCLES + 1 ))
+    # --once encerra depois do primeiro ciclo completo: monitor_session volta
+    # assim que confirma a sessão, o cleanup acima encerra o scrcpy e o loop
+    # para aqui. Antes o limite valia apenas para wait_for_device e o daemon
+    # ficava em RUNNING até receber sinal (achado F4).
+    if (( ONCE == 1 )); then
+      log INFO "modo --once: ciclo concluído, encerrando"
+      break
+    fi
   done
 }
 
@@ -807,7 +980,8 @@ Opções:
   -c, --config ARQUIVO   arquivo KEY=VALUE (padrão: /etc/rios/config)
       --log-dir DIR      diretório de logs (padrão: /var/log/rios)
       --state-dir DIR    diretório de estado (padrão: /run/rios)
-      --once             executa um único ciclo e encerra (mesmo sem aparelho)
+      --once             executa um ciclo completo e encerra: não espera um
+                         novo aparelho nem reabre a sessão depois do cleanup
       --max-cycles N     encerra após N ciclos — sessões ou esperas sem
                          aparelho (0 = infinito, padrão)
       --dump-config      imprime a configuração efetiva e encerra
