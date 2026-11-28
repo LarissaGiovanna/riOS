@@ -2,7 +2,7 @@
 
 Resumo curto das lacunas depois da revisão do daemon/CLI (ver
 [`revisao-p2.md`](revisao-p2.md)). A suíte passa com adb/scrcpy simulados
-(237 casos), inclusive na VM Debian 13, mas isso **não** equivale a validar no
+(252 casos), inclusive na VM Debian 13, mas isso **não** equivale a validar no
 aparelho real.
 
 ---
@@ -62,7 +62,8 @@ Roteiro detalhado em [`revisao-p2.md`](revisao-p2.md) §5 e matriz em
    flags, mas falta validar a versão mínima antes de tentar o método e avisar
    cedo (o Mint original não exercitava o binário do alvo).
 6. **Detecção de imagem preta.**
-   O watchdog vê processo vivo, não pixels (limitação L1). Se a bancada mostrar
+   O watchdog agora exige janela X11 ou textura no log do `scrcpy`, mas ainda
+   não vê pixels (limitação L1). Se a bancada mostrar
    travamento com processo de pé, será preciso capturar a janela (`xdotool`).
 7. **Testes faltantes.**
    Sem cobertura para preset `PROFILE`, checagem de versão do scrcpy e

@@ -163,6 +163,10 @@ está na seção 7.7.
 sudo xbps-install -S android-tools scrcpy
 ```
 
+`wmctrl` é opcional: com ele (e `DISPLAY` definido) o daemon confirma a janela
+do `scrcpy` no X11 antes de declarar a sessão aberta. Sem ele, a confirmação cai
+para a linha de textura no log do `scrcpy`.
+
 Confira as versões:
 
 ```sh
@@ -372,9 +376,10 @@ O daemon já apaga a tela do celular (`--turn-screen-off`) e impede que ele durm
 
 ## 10. Limitações conhecidas
 
-- **A detecção de “sem imagem” é por processo vivo, não por pixels.** Se o
-  scrcpy continuar rodando com a janela preta, o daemon não cai sozinho para o
-  fallback. Use `rios-launch restart` ou ajuste o método no config.
+- **A detecção de “sem imagem” não vê pixels.** O daemon exige janela no X11
+  (`wmctrl`) ou textura de vídeo no log do `scrcpy`; se o scrcpy continuar
+  rodando com a janela preta, ainda não cai sozinho para o fallback. Use
+  `rios-launch restart` ou ajuste o método no config.
 - **A detecção de tela bloqueada é heurística** (`dumpsys window`). Em algumas
   versões do One UI a mensagem pode demorar ou não aparecer; o sintoma real é o
   DeX não abrir.

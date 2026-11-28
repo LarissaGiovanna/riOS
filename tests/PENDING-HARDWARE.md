@@ -46,14 +46,14 @@ tests/test-cli.sh           # start/status/logs/restart/stop/shell, resolução 
 tests/test-coleta-desempenho.sh # contrato do coletor (CSV, .meta.md e índice)
 ```
 
-A suíte completa tem **179 casos em 6 arquivos** e foi projetada para rodar sem
+A suíte completa tem **252 casos em 7 arquivos** e foi projetada para rodar sem
 root, celular ou rede. Ela foi executada no host original (Mint) e repetida na
 **VM Debian 13**; o detalhe da revisão e o roteiro de bancada estão em
-[`docs/revisao-p2.md`](../docs/revisao-p2.md). Na execução desta rodada no Mint
-(27/11/2026), **178 casos passaram e 1 falhou** em
-`tests/test-coleta-desempenho.sh` (campo `cel_pct` do CSV recebeu vírgulas do
-`dumpsys battery` do Galaxy conectado). É um caso do coletor de desempenho
-(M6-01), fora do escopo da pré-validação T3–T9.
+[`docs/revisao-p2.md`](../docs/revisao-p2.md). A falha apontada em 27/11/2026 em
+`tests/test-coleta-desempenho.sh` (campo `cel_pct` do CSV recebendo vírgulas do
+histórico do `dumpsys battery` do Galaxy conectado) foi corrigida: o parser agora
+ancora em `level:`/`temperature:` no início da linha e o teste traz uma regressão
+com `adb` falso no formato do Android 17. A suíte passa inteira.
 
 Os testes que dependem do celular real (T3–T6, T9, T11, T12, T14) devem ser
 executados na bancada, com o aparelho desbloqueado e a depuração USB autorizada.

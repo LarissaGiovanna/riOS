@@ -211,9 +211,14 @@ Em cada passo: anotar data, versão do One UI, versão do scrcpy, método, e ane
 - [x] `OPERATOR.md` e `TROUBLESHOOTING.md` publicados.
 - [ ] T3–T7 validados no Galaxy real (P1) — **pré-validação feita no Galaxy S24
       em 25–27/11/2026** (seção 8); falta a repetição no 1015BX.
-- [ ] Limitações L1/L2 reavaliadas após a bancada — **L1 confirmada no T7**
-      (watchdog aceita processo vivo) e **L2 confirmada no T3** (heurística
-      depende de um único campo no One UI 9); ajustes ainda pendentes.
+- [x] Limitações L1/L2 reavaliadas após a bancada — **L1 confirmada no T7**
+      (watchdog aceitava processo vivo) e **L2 confirmada no T3** (heurística
+      dependia de um único campo no One UI 9). Ajustes aplicados no daemon:
+      `isKeyguardShowing` entrou no padrão de bloqueio e o watchdog passou a
+      exigir janela X11 ou textura no log do `scrcpy` (com fallback para
+      processo vivo quando o ambiente não permite inspecionar nenhum dos dois).
+      Cobertura nova em `tests/test-device-states.sh` (One UI 9) e
+      `tests/test-fallback.sh` (`a-stall`). Falta apenas repetir no 1015BX.
 
 ---
 
@@ -277,6 +282,8 @@ PLAN não foi alterado; a diferença fica registrada aqui e nos relatórios.
 - **F1** — a heurística de bloqueio casa só por `mDreamingLockscreen=true`;
   `mShowingLockscreen`/`mKeyguardShowing` não existem e `isKeyguardShowing`
   (com “is”) não é coberto. Funciona, mas depende de um único campo.
+  **Corrigido:** `isKeyguardShowing=true` entrou no padrão do daemon e do
+  `scripts/coleta-bancada.sh`; o mock ganhou o estado `MOCK_ADB_ONEUI9_LOCKED`.
 - **F2** — `wm dismiss-keyguard` retorna 0 e **não** dispensa o keyguard no
   One UI 9; o desbloqueio exigiu `input swipe`.
 - **F3** — `adb kill-server` derruba o aparelho para `unauthorized` por ~12 s
@@ -286,6 +293,7 @@ PLAN não foi alterado; a diferença fica registrada aqui e nos relatórios.
   sessão; só termina por sinal. O limite do `--once` cobre apenas a espera.
 - **F5** — durante `RUNNING`, o `status` mantém `MESSAGE` obsoleto da tela
   inicial; é cosmético, mas o `rios-launch status` pode enganar.
+  **Corrigido:** `set_state RUNNING` grava a mensagem “Sessão ativa”.
 
 **Falso positivo do watchdog (T7).** No teste `a-stall`, um `scrcpy` que apenas
 dormia 30 s sem abrir janela ficou em `RUNNING/METHOD=A` todo o tempo; o
@@ -294,6 +302,16 @@ processo morreu. É a limitação **L1** confirmada na prática: uma imagem pret
 ou travada pode passar por sessão saudável. Recomendação registrada no
 [`T7.md`](medicoes/pre-validacao-galaxy/T7.md) §6: detectar janela/quadro ou
 usar timeout interno do `scrcpy`.
+
+**Correção aplicada (watchdog).** O watchdog agora considera sessão aberta só
+quando encontra a janela do `scrcpy` no X11 (`wmctrl -l -p`) ou a linha de
+textura de vídeo no log do processo, com o log lido a partir do deslocamento do
+início da tentativa (para não aceitar textura de uma tentativa anterior). Se o
+ambiente não permite inspecionar janela nem log (sem `DISPLAY`/`wmctrl` e log em
+`/dev/null`), ele volta ao critério antigo de processo vivo. Continua **sem**
+detectar imagem preta com janela aberta — isso exigiria captura de pixels e
+segue como próximo passo. Cenário `a-stall` coberto em `tests/test-fallback.sh`
+(processo vivo sem imagem cai para o método B).
 
 **Limitações do host.** O Mint tem tela **1360×768** (não o painel 1024×600 do
 Eee PC 1015BX), **sem o teclado ABNT2** do 1015BX (T5 não foi executado) e
