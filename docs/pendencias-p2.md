@@ -2,7 +2,7 @@
 
 Resumo curto das lacunas depois da revisão do daemon/CLI (ver
 [`revisao-p2.md`](revisao-p2.md)). A suíte passa com adb/scrcpy simulados
-(252 casos), inclusive na VM Debian 13, mas isso **não** equivale a validar no
+(286 casos), inclusive na VM Debian 13, mas isso **não** equivale a validar no
 aparelho real.
 
 ---

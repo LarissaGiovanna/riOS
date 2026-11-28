@@ -532,7 +532,10 @@ start_scrcpy() {
   elif [[ -n "$DEVICE_SERIAL" ]]; then
     cmd+=(-s "$DEVICE_SERIAL")
   fi
-  cmd+=("$@")
+  # --print-fps faz o scrcpy publicar a taxa de quadros no log a cada segundo —
+  # é daí que o coletor (scripts/coleta-desempenho.sh --log-scrcpy) tira a
+  # coluna fps_scrcpy do T11. Ajuda também a diagnosticar queda de fluidez.
+  cmd+=(--print-fps "$@")
   log INFO "executando: ${cmd[*]}"
   if ! : >>"$SCRCPY_LOG" 2>/dev/null; then
     SCRCPY_LOG="/dev/null"
