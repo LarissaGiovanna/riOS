@@ -209,8 +209,11 @@ Em cada passo: anotar data, versão do One UI, versão do scrcpy, método, e ane
 - [x] A unidade de usuário foi instalada na VM Debian 13 e subiu após reboot,
       com `Serviço: ativo (usuário)` e status `IDLE` sem aparelho.
 - [x] `OPERATOR.md` e `TROUBLESHOOTING.md` publicados.
-- [ ] T3–T7 validados no Galaxy real (P1).
-- [ ] Limitações L1/L2 reavaliadas após a bancada.
+- [ ] T3–T7 validados no Galaxy real (P1) — **pré-validação feita no Galaxy S24
+      em 25–27/11/2026** (seção 8); falta a repetição no 1015BX.
+- [ ] Limitações L1/L2 reavaliadas após a bancada — **L1 confirmada no T7**
+      (watchdog aceita processo vivo) e **L2 confirmada no T3** (heurística
+      depende de um único campo no One UI 9); ajustes ainda pendentes.
 
 ---
 
@@ -243,3 +246,57 @@ RIOS_INIT=direct runtime/rios-launch start
 RIOS_INIT=direct runtime/rios-launch status
 RIOS_INIT=direct runtime/rios-launch stop
 ```
+
+---
+
+## 8. Pré-validação no Galaxy S24 (25/11/2026)
+
+Primeira execução dos roteiros T3–T9 com um **Galaxy real**, feita fora da
+bancada oficial: host Linux Mint 22.3 (1360×768) + Galaxy S24 `SM-S921B`
+(`e1s`), build `CP2A.260605.016.S921BXXSIEZJ1`, patch 2026-10-05, `adb`
+34.0.4-debian e `scrcpy` 5.0. Relatórios completos, logs e prints:
+[`docs/medicoes/pre-validacao-galaxy/`](medicoes/pre-validacao-galaxy/).
+
+| Teste | Resultado na pré-validação | Pendência para o 1015BX |
+|---|---|---|
+| T3 | ✅ detecção, autorização, keyguard e mensagens de espera | unplug físico e keyguard com PIN forte |
+| T4 | ✅ DeX no display virtual (núcleo) | arrastar/redimensionar a janela do app; desempenho |
+| T6 | 🟡 10/10 ciclos com queda **lógica** (`kill-server`) | unplug/replug físico e “desligar o netbook” |
+| T7 | ✅ B e C com imagem; A→B e A→B→C rápidos | — |
+| T9 | ✅ `ping`/DNS, `adb reverse` e `adb forward` | tethering USB |
+
+**Divergência assumida em relação ao PLAN.** O PLAN fixa o alvo em **One UI 8 /
+Android 16**, mas o aparelho disponível está em **Android 17 / One UI 9**
+(`ro.build.version.oneui=90000`). A pré-validação vale como fumaça de
+comportamento: o DeX em display virtual e os fallbacks existem nas duas
+versões, mas nomes de janelas, taskbar e o texto do keyguard podem variar. O
+PLAN não foi alterado; a diferença fica registrada aqui e nos relatórios.
+
+**Achados do T3** (detalhe em [`T3.md`](medicoes/pre-validacao-galaxy/T3.md) §7):
+
+- **F1** — a heurística de bloqueio casa só por `mDreamingLockscreen=true`;
+  `mShowingLockscreen`/`mKeyguardShowing` não existem e `isKeyguardShowing`
+  (com “is”) não é coberto. Funciona, mas depende de um único campo.
+- **F2** — `wm dismiss-keyguard` retorna 0 e **não** dispensa o keyguard no
+  One UI 9; o desbloqueio exigiu `input swipe`.
+- **F3** — `adb kill-server` derruba o aparelho para `unauthorized` por ~12 s
+  (volta sozinho); o daemon reage bem, mas não se deve reiniciar o servidor no
+  meio de uma sessão.
+- **F4** — `--once` com aparelho desbloqueado **não encerra** após abrir a
+  sessão; só termina por sinal. O limite do `--once` cobre apenas a espera.
+- **F5** — durante `RUNNING`, o `status` mantém `MESSAGE` obsoleto da tela
+  inicial; é cosmético, mas o `rios-launch status` pode enganar.
+
+**Falso positivo do watchdog (T7).** No teste `a-stall`, um `scrcpy` que apenas
+dormia 30 s sem abrir janela ficou em `RUNNING/METHOD=A` todo o tempo; o
+watchdog considera **processo vivo** como sucesso e só reagiu quando o
+processo morreu. É a limitação **L1** confirmada na prática: uma imagem preta
+ou travada pode passar por sessão saudável. Recomendação registrada no
+[`T7.md`](medicoes/pre-validacao-galaxy/T7.md) §6: detectar janela/quadro ou
+usar timeout interno do `scrcpy`.
+
+**Limitações do host.** O Mint tem tela **1360×768** (não o painel 1024×600 do
+Eee PC 1015BX), **sem o teclado ABNT2** do 1015BX (T5 não foi executado) e
+**sem medição de energia** do netbook (T12 fora de escopo). Os tempos de CPU,
+RAM, fps e consumo do alvo continuam pendentes; a pré-validação mede reação do
+daemon e presença de imagem, não desempenho.

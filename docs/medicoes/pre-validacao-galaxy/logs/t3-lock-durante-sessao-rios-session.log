@@ -1,0 +1,20 @@
+2026-11-25 22:29:59 [INFO] iniciando (init=systemd, config=/tmp/rios-t3-unlocked.config, pid=245376)
+2026-11-25 22:29:59 [INFO] método=auto resolução=auto dpi=160 fps=15 bitrate=4M
+2026-11-25 22:29:59 [INFO] estado=IDLE — aguardando celular
+2026-11-25 22:29:59 [INFO] tela de espera: Conecte o celular Samsung por USB
+2026-11-25 22:29:59 [INFO] estado=PREPARING — validando o aparelho e aplicando settings
+2026-11-25 22:29:59 [INFO] aparelho RQCYA052H2X — Android 17 (SDK 37)
+2026-11-25 22:29:59 [INFO] resolução da sessão: 1360x768 @ 160 DPI
+2026-11-25 22:29:59 [INFO] setting global aplicado: enable_freeform_support=1
+2026-11-25 22:29:59 [INFO] setting global aplicado: force_desktop_mode_on_external_displays=1
+2026-11-25 22:29:59 [INFO] setting global aplicado: enable_non_resizable_multi_window=1
+2026-11-25 22:29:59 [INFO] estado=RUNNING — método A (display virtual scrcpy --new-display)
+2026-11-25 22:29:59 [INFO] executando: scrcpy -s RQCYA052H2X --new-display=1360x768/160 --video-codec=h264 --video-bit-rate=4M --max-fps=15 --render-driver=software --turn-screen-off --keep-active --mouse=sdk --keyboard=sdk --no-audio
+2026-11-25 22:30:21 [WARN] celular bloqueado — desbloqueie o celular
+2026-11-25 22:30:21 [INFO] tela de espera: Desbloqueie o celular
+2026-11-25 22:30:23 [WARN] celular bloqueado — desbloqueie o celular
+2026-11-25 22:30:25 [WARN] celular bloqueado — desbloqueie o celular
+2026-11-25 22:30:27 [WARN] celular bloqueado — desbloqueie o celular
+2026-11-25 22:30:30 [INFO] cleanup: encerrando scrcpy e removendo overlay_display_devices
+2026-11-25 22:30:30 [INFO] cleanup concluído — voltando para IDLE
+2026-11-25 22:30:30 [INFO] daemon encerrado

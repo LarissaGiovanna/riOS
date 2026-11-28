@@ -1,0 +1,3900 @@
+
+WINDOW MANAGER LAST ANR (dumpsys window lastanr)
+  <no ANR has occurred since boot>
+
+WINDOW MANAGER POLICY STATE (dumpsys window policy)
+    mSafeMode=false mSystemReady=true mSystemBooted=true
+    mCameraLensCoverState=CAMERA_LENS_COVER_ABSENT
+    mWakeGestureEnabledSetting=true
+    mUiMode=UI_MODE_TYPE_NORMALmEnableCarDockHomeCapture=false
+    mLidKeyboardAccessibility=0 mLidNavigationAccessibility=0 getLidBehavior=LID_BEHAVIOR_NONE
+    mLongPressOnBackBehavior=LONG_PRESS_BACK_NOTHING
+    mLongPressOnHomeBehavior=LONG_PRESS_HOME_SEARCLE
+    mDoubleTapOnHomeBehavior=DOUBLE_TAP_HOME_NOTHING
+    mShortPressOnPowerBehavior=SHORT_PRESS_POWER_GO_TO_SLEEP
+    mLongPressOnPowerBehavior=LONG_PRESS_POWER_GLOBAL_ACTIONS
+    mLongPressOnPowerAssistantTimeoutMs=500
+    mVeryLongPressOnPowerBehavior=VERY_LONG_PRESS_POWER_NOTHING
+    mDoublePressOnPowerBehavior=MULTI_PRESS_POWER_SIDE_KEY_BEHAVIOR
+    mTriplePressOnPowerBehavior=MULTI_PRESS_POWER_NOTHING
+    mSupportShortPressPowerWhenDefaultDisplayOn=false
+        mShortPressOnSleepBehavior=SHORT_PRESS_SLEEP_GO_TO_SLEEP
+    mShortPressOnWindowBehavior=SHORT_PRESS_WINDOW_PICTURE_IN_PICTURE
+    mShortPressOnStemPrimaryBehavior=SHORT_PRESS_PRIMARY_NOTHING
+    mDoublePressOnStemPrimaryBehavior=DOUBLE_PRESS_PRIMARY_NOTHING
+    mTriplePressOnStemPrimaryBehavior=TRIPLE_PRESS_PRIMARY_NOTHING
+    mLongPressOnStemPrimaryBehavior=LONG_PRESS_PRIMARY_NOTHING
+    mAllowStartActivityForLongPressOnPowerDuringSetup=false
+    mHasSoftInput=true
+    mDismissImeOnBackKeyPressed=false mIncallPowerBehavior=sleep
+    mIncallBackBehavior=<nothing> mEndcallBehavior=sleep
+    mDisplayHomeButtonHandlers=
+    mKeyguardOccluded=false mPendingKeyguardOccluded=false
+    mAllowLockscreenWhenOnDisplays=false mLockScreenTimeout=300000 mLockScreenTimerActive=false
+    mKidsModeEnabled=false
+    mKeyMapping.size=0
+    SingleKey rules:
+      KeyCode=KEYCODE_POWER, LongPress=true, VeryLongPress=false, MaxMultiPressCount=5
+      KeyCode=KEYCODE_STYLUS_BUTTON_TAIL, LongPress=false, VeryLongPress=false, MaxMultiPressCount=2
+    Deferred key action executor:
+      empty
+    WakeGestureListener
+      mTriggerRequested=false
+      mSensor=null
+    KeyguardServiceDelegate
+      showing=true
+      inputRestricted=true
+      occluded=false
+      trusted=false
+      simSecure=false
+      dreaming=true
+      systemReady=true
+      deviceHasKeyguard=true
+      enabled=true
+      userId=0
+      bootCompleted=true
+      screenState=SCREEN_STATE_ON
+      interactiveState=INTERACTIVE_STATE_SLEEP
+    Looper state:
+      Looper (android.ui, tid 23) {390ba9d}
+        (MessageQueue is using DeliQueue implementation)
+        (Total messages: 0, polling=true, quitting=false)
+
+    --- PhoneWindowManagerExt ---
+
+    KeyCustomization info state: 6.0
+    All KeyCustomizationInfo
+    KEY_PRESS_LONG ---
+        KEY_CODE(26) :
+          ID_SETTING_UI_SIDE_KEY, keyCode: 26, 0, dispatching: -1, Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=globalAction/globalAction }, callingPackageName=com.android.settings, timestamp=2026-09-08_12.03.11
+    KEY_PRESS_DOUBLE ---
+        KEY_CODE(26) :
+          ID_SETTING_UI_SIDE_KEY, keyCode: 26, ACTION_START_ACTIVITY, dispatching: -1, Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.sec.android.app.camera/.Camera }, callingPackageName=com.android.settings, timestamp=2026-09-08_12.03.11
+
+    Last KeyCustomizationInfo
+    KEY_PRESS_LONG ---
+          ID_SETTING_UI_SIDE_KEY, keyCode: 26, 0, dispatching: -1, Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=globalAction/globalAction }, callingPackageName=com.android.settings, timestamp=2026-09-08_12.03.11
+    KEY_PRESS_DOUBLE ---
+          ID_SETTING_UI_SIDE_KEY, keyCode: 26, ACTION_START_ACTIVITY, dispatching: -1, Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.sec.android.app.camera/.Camera }, callingPackageName=com.android.settings, timestamp=2026-09-08_12.03.11
+    UserId:0
+    XmlFileErrorCode=SUCCESS
+
+    maxMultiPressPowerCount=5
+    mQuadruplePressOnPowerBehavior=MULTI_PRESS_POWER_NOTHING
+    mFocusedWindow=NotificationShade
+    SystemKeyInfo=
+          keyCode=26 press=KEY_PRESS_SINGLE componentName=ComponentInfo{com.samsung.android.calendar/com.samsung.android.app.calendarnotification.view.AlertPopupActivity}
+          keyCode=3 press=KEY_PRESS_SINGLE componentName=ComponentInfo{com.samsung.android.calendar/com.samsung.android.app.calendarnotification.view.AlertPopupActivity}
+          keyCode=187 press=KEY_PRESS_SINGLE componentName=ComponentInfo{com.samsung.android.calendar/com.samsung.android.app.calendarnotification.view.AlertPopupActivity}
+    bixbyComponentName=ComponentInfo{com.samsung.android.bixby.agent/com.samsung.android.bixby.WinkService}
+    mQuintuplePressOnPowerBehavior=MULTI_PRESS_POWER_EMERGENCY_SOS
+     mNavBarVirtualKeyHapticFeedbackEnabled=false
+    cameraSensorToggleSupported=true    micSensorToggleSupported=true
+    mIsInteractionControlEnabled=false mIsPowerKeyBlocked=true mIsVolumeKeyBlocked=true
+    mIsDoubleTapToWakeUpSupported=true mIsDoubleTapToWakeUp=true
+    mLockTaskModeState=0
+    mDexKeyguardOccluded=false mDexKeyguardOccludedChanged=false mPendingDexKeyguardOccluded=false
+    mIsPogoKeyboardConnected=false
+    mIsCallOpenDictation=false mIsAvailableDictation=true
+    mWakingUpReason=tap
+    mIsAiKeyDisabled=false
+    focusedDisplayId=0
+
+
+WINDOW MANAGER ANIMATOR STATE (dumpsys window animator)
+    Display{#0 state=DOZE_SUSPEND size=1080x2340 ROTATION_0}:
+      Window #0: WindowStateAnimator{9dc7af9 com.android.systemui.wallpapers.ImageWallpaper}
+      Window #1: WindowStateAnimator{5ee6a3e com.android.systemui.wallpapers.ImageWallpaper}
+      Window #2: WindowStateAnimator{4d6509f com.android.vending/com.android.vending.AssetBrowserActivity}
+      Window #3: WindowStateAnimator{5caf5ec com.samsung.android.app.notes/com.samsung.android.support.senl.nt.composer.main.pdfwriter.PdfWriterActivity}
+      Window #4: WindowStateAnimator{ee0cdb5 com.sec.android.app.launcher/com.android.quickstep.RecentsActivity}
+      Window #5: WindowStateAnimator{362ec4a com.sec.android.app.sbrowser/com.sec.android.app.sbrowser.SBrowserMainActivity}
+      Window #6: WindowStateAnimator{5957bb com.duolingo/com.duolingo.splash.LaunchActivity}
+      Window #7: WindowStateAnimator{46784d8 com.whatsapp/com.whatsapp.home.ui.HomeActivity}
+      Window #8: WindowStateAnimator{19d9031 com.github.android/com.github.android.main.MainActivity}
+      Window #9: WindowStateAnimator{8eb8316 com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity}
+      Window #10: WindowStateAnimator{73bb497 com.android.settings/com.android.settings.homepage.SettingsHomepageActivity}
+      Window #11: WindowStateAnimator{93c1684 com.android.settings/com.android.settings.SubSettings}
+      Window #12: WindowStateAnimator{a94baa2 RecentsTransitionOverlay}
+      Window #13: WindowStateAnimator{b89fe6d InputMethod}
+      Window #14: WindowStateAnimator{d7d0333 StatusBar}
+      Window #15: WindowStateAnimator{1a616f0 NotificationShade}
+      Window #16: WindowStateAnimator{c551469 LockscreenShortcutBlur}
+      Window #17: WindowStateAnimator{ea7deee com.sec.android.app.launcher/com.samsung.app.honeyspace.edge.edgepanel.app.CocktailBarService}
+      Window #18: WindowStateAnimator{d7a9f8f Bouncer}
+      Window #19: WindowStateAnimator{16db21c NavigationBar0}
+      Window #20: WindowStateAnimator{5a18e25 BackPanelController}
+      Window #21: WindowStateAnimator{4b6fbfa SecondaryHomeHandle0}
+      Window #22: WindowStateAnimator{ba5ab com.samsung.android.spay.pay.HintService}
+      Window #23: WindowStateAnimator{eb1d408 ShellDropTarget}
+      Window #24: WindowStateAnimator{285731b FP Iconview}
+
+
+
+WINDOW MANAGER SESSIONS (dumpsys window sessions)
+  Session Session{21c60d1 2909:u0a10166}:
+    numWindow=4 mCanAddInternalSystemWindow=true mAlertWindows={} mClientDead=false    mPackageName=com.sec.android.app.launcher
+    mWinSurfaceVisibleCount=0
+  Session Session{3d4bf2b 6442:u0a10281}:
+    numWindow=1 mCanAddInternalSystemWindow=false mAlertWindows={} mClientDead=false    mPackageName=com.android.vending
+    mWinSurfaceVisibleCount=0
+  Session Session{42a1b42 3743:u0a10139}:
+    numWindow=0 mCanAddInternalSystemWindow=true mAlertWindows={} mClientDead=false    mPackageName=com.samsung.android.smartsuggestions
+    mWinSurfaceVisibleCount=0
+  Session Session{5b10f83 17957:u0a10371}:
+    numWindow=1 mCanAddInternalSystemWindow=false mAlertWindows={} mClientDead=false    mPackageName=com.whatsapp
+    mWinSurfaceVisibleCount=0
+  Session Session{5c6c1df 13015:u0a10358}:
+    numWindow=1 mCanAddInternalSystemWindow=true mAlertWindows={} mClientDead=false    mPackageName=com.samsung.android.spay
+    mWinSurfaceVisibleCount=0
+  Session Session{642d148 8762:u0a10356}:
+    numWindow=1 mCanAddInternalSystemWindow=true mAlertWindows={} mClientDead=false    mPackageName=com.samsung.android.app.notes
+    mWinSurfaceVisibleCount=0
+  Session Session{771e091 26598:u0a10381}:
+    numWindow=1 mCanAddInternalSystemWindow=false mAlertWindows={} mClientDead=false    mPackageName=com.github.android
+    mWinSurfaceVisibleCount=0
+  Session Session{8754108 24992:u0a10377}:
+    numWindow=1 mCanAddInternalSystemWindow=false mAlertWindows={} mClientDead=false    mPackageName=com.duolingo
+    mWinSurfaceVisibleCount=0
+  Session Session{b25e6e8 15505:u0a10217}:
+    numWindow=1 mCanAddInternalSystemWindow=true mAlertWindows={} mClientDead=false    mPackageName=com.samsung.android.honeyboard
+    mWinSurfaceVisibleCount=0
+  Session Session{bc26789 29802:1000}:
+    numWindow=2 mCanAddInternalSystemWindow=true mAlertWindows={} mClientDead=false    mPackageName=com.android.settings
+    mWinSurfaceVisibleCount=0
+  Session Session{d72d629 2387:u0a10055}:
+    numWindow=10 mCanAddInternalSystemWindow=true mAlertWindows={} mClientDead=false    mPackageName=com.android.systemui
+    mWinSurfaceVisibleCount=4
+  Session Session{e0ce572 5608:1000}:
+    numWindow=1 mCanAddInternalSystemWindow=true mAlertWindows={} mClientDead=false    mPackageName=com.samsung.android.biometrics.app.setting
+    mWinSurfaceVisibleCount=0
+  Session Session{f446e05 2305:u0a10337}:
+    numWindow=1 mCanAddInternalSystemWindow=false mAlertWindows={} mClientDead=false    mPackageName=com.sec.android.app.sbrowser
+    mWinSurfaceVisibleCount=0
+
+WINDOW MANAGER DISPLAY CONTENTS (dumpsys window displays)
+  Display: mDisplayId=0 (organized)
+    init=1080x2340 480dpi mMinSizeOfResizeableTaskDp=220 mMinSizeOfDesktopTaskDp=304 cur=1080x2340 app=1080x2340 rng=1080x1080-2340x2340
+    deferred=false mLayoutNeeded=false
+    initCutout=DisplayCutout{insets=Rect(0, 103 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(511, 0 - 569, 103), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2340 physicalDisplayWidth=1080 physicalDisplayHeight=2340 density={3.0} cutoutSpec={M 0,0 H -9.666666666666667 V 34.33333333333333 H 9.666666666666667 V 0 H 0 Z @dp} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}
+    baseCutout=DisplayCutout{insets=Rect(0, 103 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(511, 0 - 569, 103), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2340 physicalDisplayWidth=1080 physicalDisplayHeight=2340 density={3.0} cutoutSpec={M 0,0 H -9.666666666666667 V 34.33333333333333 H 9.666666666666667 V 0 H 0 Z @dp} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}
+
+    initRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=108, center=Point(108, 108)}, RoundedCorner{position=TopRight, radius=108, center=Point(972, 108)}, RoundedCorner{position=BottomRight, radius=108, center=Point(972, 2232)}, RoundedCorner{position=BottomLeft, radius=108, center=Point(108, 2232)}]}
+    baseRoundedCorners=null
+
+  mLastOrientationSource=WindowedMagnification:0:31@190809401
+  deepestLastOrientationSource=Window{c9cbb80 u0 NotificationShade}
+  overrideConfig={1.0 724mcc11mnc [pt_BR] ldltr sw360dp w360dp h780dp 480dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mStageConfig=undefined mEmbedActivityMode=undefined mPopOver=undefined mOverlappingWithCutout=false} s.5024 fontWeightAdjustment=0 fv=0 bf=-1 bts=0 cst=1.0 nightDim=0 themeSeq=0}
+  mHasSetIgnoreOrientationRequest=false ignoreOrientationRequest=false
+  mSleeping=true mAllSleepTokens=[{"keyguard", acquire at 422653468 (22842 ms ago)}]
+  mLayoutSeq=17377
+  mImeWindow=Window{2d58c32 u0 InputMethod}
+  mImeLayeringTarget=null
+  mImeInputTarget=Window{c551721 u0 com.android.settings/com.android.settings.SubSettings}
+  mImeControlTarget=Window{c551721 u0 com.android.settings/com.android.settings.SubSettings}
+  ImeContainer
+    mNeedsLayer=false
+    mImeWindowToken=null
+  mImeParent=ActivityRecord{188915885 u0 com.android.settings/.SubSettings t6513}
+  mRemoteInsetsControlTarget=RemoteInsetsControlTarget{2d798b8 displayId=0 requestedVisibleTypes=503 animatingTypes=0}
+  mCurrentFocus=Window{c9cbb80 u0 NotificationShade}
+  mFocusedApp=ActivityRecord{188915885 u0 com.android.settings/.SubSettings t6513}
+  mFixedRotationLaunchingApp=null
+
+  mHoldScreenWindow=null
+  mObscuringWindow=Window{2270bd0 u0 com.android.systemui.wallpapers.ImageWallpaper}
+  mLastWakeLockHoldingWindow=null
+  mLastWakeLockObscuringWindow=Window{c551721 u0 com.android.settings/com.android.settings.SubSettings}
+
+  mIsHardwareRendererOutputDisabled=false
+  mAreClientRenderingLimitationsEnabled=false
+
+  displayId=0
+  mWallpaperTarget=Window{c9cbb80 u0 NotificationShade}
+  mLastWallpaperZoomOut=0.0
+  mFindResults
+    mTopHideWhenLockedWallpaper=Window{25b0494 u0 com.android.systemui.wallpapers.ImageWallpaper}
+      mTopHideWhenLockedWallpaper.Token=WallpaperWindowToken{4d33c5e showWhenLocked=false}_<system>
+    mTopShowWhenLockedWallpaper=Window{2270bd0 u0 com.android.systemui.wallpapers.ImageWallpaper}
+      mTopShowWhenLockedWallpaper.Token=WallpaperWindowToken{e18695b showWhenLocked=true}_<lock>
+  token WallpaperWindowToken{4d33c5e showWhenLocked=false}_<system>:
+    isClientVisible=false
+    isVisibleRequested=false
+    mWallpaperX=0.5
+    mWallpaperY=0.5
+    mWallpaperXStep=NA
+    mWallpaperYStep=NA
+    mWallpaperDisplayOffsetX=NA
+    mWallpaperDisplayOffsetY=NA
+  token WallpaperWindowToken{e18695b showWhenLocked=true}_<lock>:
+    isClientVisible=true
+    isVisibleRequested=true
+    mWallpaperX=0.5
+    mWallpaperY=0.5
+    mWallpaperXStep=NA
+    mWallpaperYStep=NA
+    mWallpaperDisplayOffsetX=NA
+    mWallpaperDisplayOffsetY=NA
+
+  mSystemGestureExclusion=SkRegion()
+
+  Display areas in top down Z order:
+    * Leaf:36:36
+    * OneHanded:34:35
+      * Leaf:34:35
+    * Leaf:33:33
+    * OneHanded:32:32
+      * Leaf:32:32
+    * WindowedMagnification:0:31 (organized)
+      * OneHanded:26:31
+        * Leaf:26:31
+      * Leaf:24:25
+      * OneHanded:0:23
+        * Leaf:23:23
+        * AppZoomOut:20:22 (organized)
+          * Leaf:20:22
+        * Leaf:17:19
+        * AppZoomOut:16:16 (organized)
+          * Leaf:16:16
+        * Leaf:15:15
+        * AppZoomOut:2:14 (organized)
+          * ImePlaceholder:13:14
+            * ImeContainer
+          * Leaf:3:12
+          * DefaultTaskDisplayArea_d0 (organized)
+        * RemoteWallpaperAnim:1:1
+          * Leaf:1:1
+        * AppZoomOut:0:0 (organized)
+          * Leaf:0:0
+
+  Task display areas in top down Z order:
+    TaskDisplayArea DefaultTaskDisplayArea_d0
+      overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?round ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined mStageConfig=undefined mEmbedActivityMode=undefined mPopOver=undefined mOverlappingWithCutout=false} ?fontWeightAdjustment fv=0 bf=-1 bts=-1 cst=0.0 nightDim=-1 themeSeq=0}
+      mLastFocusedRootTask=Task{7bc34e #6513 type=standard A=1000:com.android.settings.root}
+      Application tokens in top down Z order:
+      * Task{7bc34e #6513 type=standard A=1000:com.android.settings.root U=0 visible=true visibleRequested=false mode=fullscreen translucent=false sz=2}
+        bounds=[0,0][1080,2340]
+        * TaskFragment{243912c mode=fullscreen organizerUid=1000 organizerProc=com.android.settings}
+          bounds=[0,0][1080,2340]
+          * ActivityRecord{188915885 u0 com.android.settings/.SubSettings t6513}
+        * TaskFragment{309c2db mode=fullscreen organizerUid=1000 organizerProc=com.android.settings}
+          bounds=[0,0][1080,2340]
+          * ActivityRecord{257922246 u0 com.android.settings/.homepage.SettingsHomepageActivity t6513}
+      * Task{2dfe48d #1 type=home U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+        bounds=[0,0][1080,2340]
+        * Task{9dd1c60 #6455 type=home I=com.sec.android.app.launcher/.activities.LauncherActivity U=0 rootTaskId=1 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+          bounds=[0,0][1080,2340]
+          * ActivityRecord{161266262 u0 com.sec.android.app.launcher/.activities.LauncherActivity t6455}
+      * Task{5be1891 #6472 type=standard A=10381:com.github.android U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+        bounds=[0,0][1080,2340]
+        * ActivityRecord{265122488 u0 com.github.android/.main.MainActivity t6472}
+      * Task{6b65d7a #6466 type=standard A=10371:com.whatsapp U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+        bounds=[0,0][1080,2340]
+        * ActivityRecord{99805967 u0 com.whatsapp/.home.ui.HomeActivity t6466}
+      * Task{e01b2d5 #6509 type=standard A=10377:com.duolingo U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+        bounds=[0,0][1080,2340]
+        * ActivityRecord{70892428 u0 com.duolingo/.splash.LaunchActivity t6509}
+      * Task{ff9c0cf #6468 type=standard A=10337:com.sec.android.app.sbrowser U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+        bounds=[0,0][1080,2340]
+        * ActivityRecord{93699374 u0 com.sec.android.app.sbrowser/.SBrowserMainActivity t6468}
+      * Task{28226a4 #6496 type=standard A=10301:com.google.android.gm U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+        bounds=[0,0][1080,2340]
+        * ActivityRecord{85972634 u0 com.google.android.gm/com.google.android.apps.gmail.libraries.mailactivity.MailActivityGmail t6496}
+      * Task{bc97114 #6462 type=recents A=10166:com.sec.android.app.launcher.task.recents U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+        bounds=[0,0][1080,2340]
+        * ActivityRecord{133216170 u0 com.sec.android.app.launcher/com.android.quickstep.RecentsActivity t6462}
+      * Task{3d7e9ce #6503 type=standard A=10322:org.localsend.localsend_app U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+        bounds=[0,0][1080,2340]
+        * ActivityRecord{258834616 u0 org.localsend.localsend_app/.MainActivity t6503}
+      * Task{7aaa366 #6502 type=standard I=com.sec.android.app.myfiles/.ui.MainActivity U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+        bounds=[0,0][1080,2340]
+        * ActivityRecord{259964865 u0 com.sec.android.app.myfiles/.ui.MainActivity t6502}
+      * Task{6f7c362 #6490 type=standard A=10393:br.com.cittabus U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+        bounds=[0,0][1080,2340]
+        * ActivityRecord{174371373 u0 br.com.cittabus/br.com.cittati.cittamobi_flutter.MainActivity t6490}
+      * Task{352115 #6486 type=standard A=10356:com.samsung.android.app.notes U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+        bounds=[0,0][1080,2340]
+        * ActivityRecord{83425996 u0 com.samsung.android.app.notes/com.samsung.android.support.senl.nt.composer.main.pdfwriter.PdfWriterActivity t6486}
+      * Task{caa6c2f #6471 type=standard A=10339:com.samsung.android.calendar U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+        bounds=[0,0][1080,2340]
+        * ActivityRecord{24291337 u0 com.samsung.android.calendar/com.samsung.android.app.calendar.activity.MainActivity t6471}
+      * Task{9a002de #6473 type=standard I=com.google.android.apps.classroom/.classroomflutter.MainActivity U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+        bounds=[0,0][1080,2340]
+        * ActivityRecord{27824665 u0 com.google.android.apps.classroom/.classroomflutter.MainActivity t6473}
+      * Task{4031e69 #6474 type=standard A=10281:com.android.vending U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+        bounds=[0,0][1080,2340]
+        * ActivityRecord{108923120 u0 com.android.vending/.AssetBrowserActivity t6474}
+      * Task{67f7379 #6469 type=standard A=10341:com.linkedin.android U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+        bounds=[0,0][1080,2340]
+        * ActivityRecord{188298305 u0 com.linkedin.android/.infra.navigation.MainActivity t6469}
+      * Task{dea8085 #6463 type=standard A=10390:com.bestweatherfor.bibleoffline_pt_ra U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+        bounds=[0,0][1080,2340]
+        * ActivityRecord{228663761 u0 com.bestweatherfor.bibleoffline_pt_ra/.bibleoffline.homedrawer.YourAppMainActivityDrawer t6463}
+      * Task{7bd37bb #3 name=Bubbles type=undefined U=0 visible=false visibleRequested=false mode=multi-window translucent=true sz=1}
+        bounds=[0,0][1080,2340]
+        * Task{bd1e3ce #0 name=Bubbles-visibility-barrier type=undefined U=0 rootTaskId=3 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+          bounds=[0,0][1080,2340]
+      * Task{cda4744 #4 name=SplitRoot type=undefined U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
+        bounds=[0,0][1080,2340]
+        * Task{6253057 #6 name=side type=undefined U=0 rootTaskId=4 visible=false visibleRequested=false mode=multi-window stage=side/bottom translucent=true sz=0}
+          bounds=[0,1233][1080,2340]
+        * Task{d6295d6 #5 name=main type=undefined U=0 rootTaskId=4 visible=false visibleRequested=false mode=multi-window stage=main/top translucent=true sz=0}
+          bounds=[0,0][1080,1209]
+
+  rootHomeTask=Task=1
+  rootRecentsTask=Task=6462
+
+  PinnedTaskController
+    mIsImeShowing=false
+    mImeHeight=0
+    mMinAspectRatio=0.41841003
+    mMaxAspectRatio=2.39
+  rootMainStageTask=Task=5(main)
+  rootSideStageTask=Task=6(side)
+
+  DisplayFrames w=1080 h=2340 r=0
+
+  DisplayPolicy
+    mCarDockEnablesAccelerometer=true mDeskDockEnablesAccelerometer=true
+    mDockMode=EXTRA_DOCK_STATE_UNDOCKED mLidState=LID_ABSENT
+    mAwake=false mScreenOnEarly=true mScreenOnFully=true
+    mKeyguardDrawComplete=true mWindowManagerDrawComplete=true
+    mHdmiPlugged=false
+    mLastBehavior=SHOW_TRANSIENT_BARS_BY_SWIPE
+    mShowingDream=false mDreamingLockscreen=true
+    mStatusBar=Window{e32b6d u0 StatusBar}
+    mExpandedPanel=Window{c9cbb80 u0 NotificationShade}
+    isKeyguardShowing=true
+    mNavigationBar=Window{9121dde u0 NavigationBar0}
+    mNavBarOpacityMode=2
+    mNavigationBarCanMove=false
+    mHasBottomNavigationBar=true
+    mLeftGestureHost=Window{9121dde u0 NavigationBar0}
+    mTopGestureHost=Window{e32b6d u0 StatusBar}
+    mRightGestureHost=Window{9121dde u0 NavigationBar0}
+    mBottomGestureHost=Window{9121dde u0 NavigationBar0}
+    mFocusedWindow=Window{c9cbb80 u0 NotificationShade}
+    mSystemUiControllingWindow=Window{c9cbb80 u0 NotificationShade}
+    mLastStatusBarAppearanceRegions=
+    mLastLetterboxDetails=
+    mImeInsetsConsumed=false
+    mForceShowNavigationBarEnabled=false mAllowLockscreenWhenOn=false
+    mAllowsSystemBarRemoteInsetsController=false
+    mDecorInsetsInfo:
+      ROTATION_0={overrideNonDecorInsets=[0,103][0,45], overrideConfigInsets=[0,103][0,45], overrideNonDecorFrame=[0,103][1080,2295], overrideConfigFrame=[0,103][1080,2295]}
+      ROTATION_90={overrideNonDecorInsets=[103,0][0,45], overrideConfigInsets=[103,90][0,45], overrideNonDecorFrame=[103,0][2340,1035], overrideConfigFrame=[103,90][2340,1035]}
+      ROTATION_180={overrideNonDecorInsets=[0,0][0,148], overrideConfigInsets=[0,102][0,148], overrideNonDecorFrame=[0,0][1080,2192], overrideConfigFrame=[0,102][1080,2192]}
+      ROTATION_270={overrideNonDecorInsets=[0,0][103,45], overrideConfigInsets=[0,90][103,45], overrideNonDecorFrame=[0,0][2237,1035], overrideConfigFrame=[0,90][2237,1035]}
+    SystemGestures:
+      mDisplayCutoutTouchableRegionSize=36
+      mSwipeStartThreshold=Rect(72, 139 - 72, 72)
+      mSwipeDistanceThreshold=72
+    UiContextResourcesConfig=
+    {1.0 724mcc11mnc [pt_BR] ldltr sw360dp w360dp h780dp 480dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mStageConfig=undefined mEmbedActivityMode=undefined mPopOver=undefined mOverlappingWithCutout=false} as.1 s.4039 fontWeightAdjustment=0 fv=0 bf=-1 bts=0 cst=1.0 nightDim=0 themeSeq=0}
+    UiContextResourcesMetrics=
+    DisplayMetrics{density=3.0, width=1080, height=2340, scaledDensity=3.0, xdpi=415.636, ydpi=418.563}
+
+    DisplayPolicyExt
+      mPayHandlerWin=Window{58ec92f u0 com.samsung.android.spay.pay.HintService} mLastPayHandlerVisible=false mLastPayHandlerFrame=Rect(357, 2268 - 723, 2340)
+mNavigationMode=2
+      mIsOneHandOpEnabled=true
+      mHasOneHandOpSpec=false
+      mReasonToStart=SYSTEM_BOOTED
+      mOneHandOpController=null
+      mOneHandOpHandler=null
+      CoverPolicy
+        mLastCoverAppCovered=false
+
+    RefreshRatePolicy
+      mLowRefreshRateMode={id=3, parentModeId=-1, sfModeId=2, flags=, width=1080, height=2340, fps=60.0, vsync=60.0, alternativeRefreshRates=[10.0, 24.0, 30.0, 48.0, 80.0, 120.00001], supportedHdrTypes=[2, 3, 4]}
+      mNonHighRefreshRatePackages:
+      RefreshRatePolicy History
+      << PreferredModeHistory_ModeId >>
+      #2 11-25 19:48:30.155  Requested ( modeId=3 w=Window{61c2b5e u0 com.samsung.android.incallui/com.android.incallui.call.InCallActivity})
+      #1 11-25 19:30:29.971  Requested ( modeId=1 w=Window{6357f66 u0 org.localsend.localsend_app/org.localsend.localsend_app.MainActivity})
+      << PreferredModeHistory_Min >>
+      #8 11-25 15:07:04.666  Requested ( refreshRate=60.0 w=Window{2d58c32 u0 InputMethod})
+      #7 11-25 15:05:10.129  Requested ( refreshRate=60.0 w=Window{f7de1df u0 com.google.android.gm/com.google.android.libraries.communications.conference.ui.greenroom.GreenroomActivity})
+      #6 11-25 15:02:55.876  Requested ( refreshRate=60.0 w=Window{3482111 u0 com.google.android.gm/com.google.android.libraries.communications.conference.ui.greenroom.GreenroomActivity})
+      #5 11-25 15:02:37.338  Requested ( refreshRate=60.0 w=Window{6f594f9 u0 com.google.android.gm/com.google.android.libraries.communications.conference.ui.greenroom.GreenroomActivity})
+      #4 11-25 15:00:21.264  Requested ( refreshRate=60.0 w=Window{4c15481 u0 com.google.android.gm/com.google.android.libraries.communications.conference.ui.greenroom.GreenroomActivity})
+      #3 11-25 14:58:10.971  Requested ( refreshRate=60.0 w=Window{2d58c32 u0 InputMethod})
+      #2 11-25 14:52:40.743  Requested ( refreshRate=60.0 w=Window{c0afb69 u0 com.whatsapp/com.whatsapp.camera.ui.CameraActivity})
+      #1 11-25 08:17:50.022  Requested ( refreshRate=60.0 w=Window{2d58c32 u0 InputMethod})
+      << PreferredModeHistory_Max >>
+      #5 11-25 15:05:10.129  Requested ( refreshRate=60.0 w=Window{f7de1df u0 com.google.android.gm/com.google.android.libraries.communications.conference.ui.greenroom.GreenroomActivity})
+      #4 11-25 15:02:55.876  Requested ( refreshRate=60.0 w=Window{3482111 u0 com.google.android.gm/com.google.android.libraries.communications.conference.ui.greenroom.GreenroomActivity})
+      #3 11-25 15:02:37.339  Requested ( refreshRate=60.0 w=Window{6f594f9 u0 com.google.android.gm/com.google.android.libraries.communications.conference.ui.greenroom.GreenroomActivity})
+      #2 11-25 15:00:21.265  Requested ( refreshRate=60.0 w=Window{4c15481 u0 com.google.android.gm/com.google.android.libraries.communications.conference.ui.greenroom.GreenroomActivity})
+      #1 11-25 14:52:40.743  Requested ( refreshRate=60.0 w=Window{c0afb69 u0 com.whatsapp/com.whatsapp.camera.ui.CameraActivity})
+
+  DisplayRotation
+    mCurrentAppOrientation=SCREEN_ORIENTATION_NOSENSOR
+    mLastOrientation=5
+    mRotation=0 mDeferredRotationPauseCount=0
+    mLandscapeRotation=ROTATION_90 mSeascapeRotation=ROTATION_270
+    mPortraitRotation=ROTATION_0 mUpsideDownRotation=ROTATION_180
+    mSupportAutoRotation=true
+    WindowOrientationListener
+      mEnabled=false
+      mCurrentRotation=ROTATION_0
+      mSensorType=null
+      mSensor={Sensor name="Device Orientataion", vendor="Samsung Inc.", version=16, type=27, maxRange=3.0, resolution=1.0, power=0.16, minDelay=0}
+      mRate=1
+      OrientationSensorJudge
+        mDesiredRotation=-1
+        mProposedRotation=-1
+        mTouching=false
+        mTouchEndedTimestampNanos=844465755601601
+        mLastRotationResolution=-1
+
+    mCarDockRotation=-1 mDeskDockRotation=-1
+    mUserRotationMode=USER_ROTATION_FREE mUserRotation=ROTATION_0 mCameraRotationMode=0 mAllowAllRotations=false
+    mDemoHdmiRotation=ROTATION_90 mDemoHdmiRotationLock=false mUndockedHdmiRotation=-1
+    mLidOpenRotation=-1
+    mFixedToUserRotation=false
+
+    RotationHistory
+      11-25 11:20:08.363 ROTATION_0 to ROTATION_90
+        source=ActivityRecord{83425996 u0 com.samsung.android.app.notes/com.samsung.android.support.senl.nt.composer.main.pdfwriter.PdfWriterActivity t6486} SCREEN_ORIENTATION_UNSPECIFIED
+        mode=USER_ROTATION_FREE user=ROTATION_0 sensor=ROTATION_90
+      11-25 11:24:38.594 ROTATION_90 to ROTATION_0
+        source=ActivityRecord{97939356 u0 com.whatsapp/.Conversation t6466} SCREEN_ORIENTATION_UNSPECIFIED
+        mode=USER_ROTATION_FREE user=ROTATION_0 sensor=ROTATION_0
+      11-25 11:26:36.515 ROTATION_0 to ROTATION_90
+        source=ActivityRecord{83425996 u0 com.samsung.android.app.notes/com.samsung.android.support.senl.nt.composer.main.pdfwriter.PdfWriterActivity t6486} SCREEN_ORIENTATION_UNSPECIFIED
+        mode=USER_ROTATION_FREE user=ROTATION_0 sensor=ROTATION_90
+      11-25 11:33:23.630 ROTATION_90 to ROTATION_0
+        source=Window{c9cbb80 u0 NotificationShade} SCREEN_ORIENTATION_NOSENSOR
+        mode=USER_ROTATION_FREE user=ROTATION_0 sensor=-2
+      11-25 11:36:24.137 ROTATION_0 to ROTATION_90
+        source=ActivityRecord{83425996 u0 com.samsung.android.app.notes/com.samsung.android.support.senl.nt.composer.main.pdfwriter.PdfWriterActivity t6486} SCREEN_ORIENTATION_UNSPECIFIED
+        mode=USER_ROTATION_FREE user=ROTATION_0 sensor=ROTATION_90
+      11-25 12:06:14.748 ROTATION_90 to ROTATION_0
+        source=ActivityRecord{256578019 u0 com.sec.android.app.sbrowser/.search_widget.SearchActivity t6489} SCREEN_ORIENTATION_UNSPECIFIED
+        mode=USER_ROTATION_FREE user=ROTATION_0 sensor=ROTATION_0
+      11-25 12:07:27.975 ROTATION_0 to ROTATION_90
+        source=ActivityRecord{83425996 u0 com.samsung.android.app.notes/com.samsung.android.support.senl.nt.composer.main.pdfwriter.PdfWriterActivity t6486} SCREEN_ORIENTATION_UNSPECIFIED
+        mode=USER_ROTATION_FREE user=ROTATION_0 sensor=ROTATION_90
+      11-25 12:14:15.165 ROTATION_90 to ROTATION_0
+        source=Window{c9cbb80 u0 NotificationShade} SCREEN_ORIENTATION_NOSENSOR
+        mode=USER_ROTATION_FREE user=ROTATION_0 sensor=-2
+      11-25 14:55:10.826 ROTATION_0 to ROTATION_90
+        source=ActivityRecord{27987000 u0 com.whatsapp/.Conversation t6466} SCREEN_ORIENTATION_UNSPECIFIED
+        mode=USER_ROTATION_FREE user=ROTATION_0 sensor=ROTATION_90
+      11-25 14:55:11.877 ROTATION_90 to ROTATION_0
+        source=ActivityRecord{27987000 u0 com.whatsapp/.Conversation t6466} SCREEN_ORIENTATION_UNSPECIFIED
+        mode=USER_ROTATION_FREE user=ROTATION_0 sensor=ROTATION_0
+      11-25 15:45:53.032 ROTATION_0 to ROTATION_90
+        source=ActivityRecord{31060781 u0 com.google.android.gm/com.google.android.libraries.communications.conference.ui.callui.SingleCallActivity t6500} SCREEN_ORIENTATION_FULL_USER
+        mode=USER_ROTATION_FREE user=ROTATION_0 sensor=ROTATION_90
+      11-25 15:45:53.986 ROTATION_90 to ROTATION_0
+        source=ActivityRecord{31060781 u0 com.google.android.gm/com.google.android.libraries.communications.conference.ui.callui.SingleCallActivity t6500} SCREEN_ORIENTATION_FULL_USER
+        mode=USER_ROTATION_FREE user=ROTATION_0 sensor=ROTATION_0
+      11-25 22:07:49.264 ROTATION_0 to ROTATION_270
+        source=ActivityRecord{265122488 u0 com.github.android/.main.MainActivity t6472} SCREEN_ORIENTATION_UNSPECIFIED
+        mode=USER_ROTATION_FREE user=ROTATION_0 sensor=ROTATION_270
+      11-25 22:09:31.260 ROTATION_270 to ROTATION_0
+        source=ActivityRecord{265122488 u0 com.github.android/.main.MainActivity t6472} SCREEN_ORIENTATION_UNSPECIFIED
+        mode=USER_ROTATION_FREE user=ROTATION_0 sensor=ROTATION_0
+      11-25 22:12:56.332 ROTATION_0 to ROTATION_90
+        source=ActivityRecord{188915885 u0 com.android.settings/.SubSettings t6513} SCREEN_ORIENTATION_UNSPECIFIED
+        mode=USER_ROTATION_FREE user=ROTATION_0 sensor=ROTATION_90
+      11-25 22:23:32.159 ROTATION_90 to ROTATION_0
+        source=Window{c9cbb80 u0 NotificationShade} SCREEN_ORIENTATION_NOSENSOR
+        mode=USER_ROTATION_FREE user=ROTATION_0 sensor=-2
+
+        RotationLockHistory
+          11-25 02:55:34.782: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=NavigationBar#onViewAttached
+          11-25 02:55:34.915: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=RotationButtonController#onRotationWatcherChanged@Navbar
+          11-25 09:22:17.208: mode=USER_ROTATION_FREE, rotation=ROTATION_0, caller=RotationLockTile#handleClick
+
+  InputConsumers:
+    name=recents_animation_input_consumer pid=2909 user=UserHandle{0}
+
+  WindowInsetsStateController
+    InsetsState
+      mDisplayFrame=Rect(0, 0 - 1080, 2340)
+      mDisplayCutout=DisplayCutout{insets=Rect(0, 103 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(511, 0 - 569, 103), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2340 physicalDisplayWidth=1080 physicalDisplayHeight=2340 density={3.0} cutoutSpec={M 0,0 H -9.666666666666667 V 34.33333333333333 H 9.666666666666667 V 0 H 0 Z @dp} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}
+      mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=108, center=Point(108, 108)}, RoundedCorner{position=TopRight, radius=108, center=Point(972, 108)}, RoundedCorner{position=BottomRight, radius=108, center=Point(972, 2232)}, RoundedCorner{position=BottomLeft, radius=108, center=Point(108, 2232)}]}
+      mRoundedCornerFrame=Rect(0, 0 - 0, 0)
+      mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(948, 0 - 1080, 103) rotation=0}
+      mDisplayShape=DisplayShape{type=2, displayWidth=1080, displayHeight=2340, physicalPixelDisplaySizeRatio=1.0, rotation=0, offsetX=0, offsetY=0, scale=1.0}
+        InsetsSource id=aaea0001 type=navigationBars frame=[0,2295][1080,2340] visible=false flags=SUPPRESS_SCRIM sideHint=BOTTOM
+        InsetsSource id=aaea0004 type=systemGestures frame=[0,0][90,2340] visible=true flags= sideHint=LEFT
+        InsetsSource id=aaea0005 type=mandatorySystemGestures frame=[0,2244][1080,2340] visible=true flags= sideHint=BOTTOM
+        InsetsSource id=aaea0006 type=tappableElement frame=[0,0][0,0] visible=true flags= sideHint=NONE
+        InsetsSource id=aaea0024 type=systemGestures frame=[990,0][1080,2340] visible=true flags= sideHint=RIGHT
+        InsetsSource id=3 type=ime frame=[0,0][0,0] visibleFrame=[0,2196][1080,2340] visible=false flags=INVALID sideHint=NONE
+        InsetsSource id=27 type=displayCutout frame=[0,0][1080,103] visible=true flags= sideHint=TOP
+        InsetsSource id=29a10000 type=statusBars frame=[0,0][1080,103] visible=true flags= sideHint=TOP
+        InsetsSource id=29a10005 type=mandatorySystemGestures frame=[0,0][1080,139] visible=true flags= sideHint=TOP
+        InsetsSource id=29a10006 type=tappableElement frame=[0,0][1080,103] visible=true flags= sideHint=TOP
+    Control map:
+      Window{c9cbb80 u0 NotificationShade}:
+        InsetsSourceControl: {aaea0001 mType=navigationBars initiallyVisible mSurfacePosition=Point(0, 2196) mInsetsHint=Insets{left=0, top=0, right=0, bottom=45} mLeash=Surface(name=Surface(name=9121dde NavigationBar0#74114)/@0xa5c1808 - animation-leash of insets_animation#84351)/@0xcc9853c}
+        InsetsSourceControl: {29a10000 mType=statusBars mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=103, right=0, bottom=0} mLeash=Surface(name=Surface(name=e32b6d StatusBar#74119)/@0x63bdea2 - animation-leash of insets_animation#84350)/@0x5a34b2f}
+      Window{c551721 u0 com.android.settings/com.android.settings.SubSettings}:
+        InsetsSourceControl: {3 mType=ime mSurfacePosition=Point(0, 103) mInsetsHint=Insets{left=0, top=0, right=0, bottom=1026} mLeash=null}
+    InsetsSourceProviders:
+      InsetsSourceProvider
+        mSource=InsetsSource id=29a10006 type=tappableElement frame=[0,0][1080,103] visible=true flags= sideHint=TOP
+        mSourceFrame=Rect(0, 0 - 1080, 103)
+        mIsLeashInitialized=false mHasPendingPosition=false
+        mWin=Window{e32b6d u0 StatusBar}
+      InsetsSourceProvider
+        mSource=InsetsSource id=29a10005 type=mandatorySystemGestures frame=[0,0][1080,139] visible=true flags= sideHint=TOP
+        mSourceFrame=Rect(0, 0 - 1080, 139)
+        mIsLeashInitialized=false mHasPendingPosition=false
+        mWin=Window{e32b6d u0 StatusBar}
+      InsetsSourceProvider
+        mSource=InsetsSource id=29a10000 type=statusBars frame=[0,0][1080,103] visible=true flags= sideHint=TOP
+        mSourceFrame=Rect(0, 0 - 1080, 103)
+        mControl=InsetsSourceControl mId=29a10000 mType=statusBars mLeash=Surface(name=Surface(name=e32b6d StatusBar#74119)/@0x63bdea2 - animation-leash of insets_animation#84350)/@0x5a34b2f mInitiallyVisible=false mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=103, right=0, bottom=0} mSkipAnimationOnce=false mImeStatsToken=null mControlledByPolicy=false
+        mInsetsHint=Insets{left=0, top=103, right=0, bottom=0}
+        mIsLeashInitialized=true mHasPendingPosition=false
+        mWin=Window{e32b6d u0 StatusBar}
+        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=e32b6d StatusBar#74119)/@0x63bdea2 - animation-leash of insets_animation#84350)/@0x5a34b2f
+        mControlTarget=Window{c9cbb80 u0 NotificationShade}
+      ImeInsetsSourceProvider
+        mSource=InsetsSource id=3 type=ime frame=[0,0][0,0] visibleFrame=[0,2196][1080,2340] visible=false flags=INVALID sideHint=NONE
+        mSourceFrame=Rect(0, 2196 - 1080, 2340)
+        mControl=InsetsSourceControl mId=3 mType=ime mLeash=Surface(name=Surface(name=2d58c32 InputMethod#74271)/@0xf5eff39 - animation-leash of insets_animation#84314)/@0x82ab6d6 mInitiallyVisible=false mSurfacePosition=Point(0, 103) mInsetsHint=Insets{left=0, top=0, right=0, bottom=1026} mSkipAnimationOnce=false mImeStatsToken=null mControlledByPolicy=false
+        mInsetsHint=Insets{left=0, top=0, right=0, bottom=1026} stale
+        mIsLeashInitialized=true mHasPendingPosition=false
+        mWin=Window{2d58c32 u0 InputMethod}
+        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=2d58c32 InputMethod#74271)/@0xf5eff39 - animation-leash of insets_animation#84314)/@0x82ab6d6
+        mControlTarget=Window{c551721 u0 com.android.settings/com.android.settings.SubSettings}
+        mImeShowing=false mLastDrawn=false
+      InsetsSourceProvider
+        mSource=InsetsSource id=aaea0024 type=systemGestures frame=[990,0][1080,2340] visible=true flags= sideHint=RIGHT
+        mSourceFrame=Rect(990, 0 - 1080, 2340)
+        mIsLeashInitialized=false mHasPendingPosition=false
+        mWin=Window{9121dde u0 NavigationBar0}
+      InsetsSourceProvider
+        mSource=InsetsSource id=aaea0006 type=tappableElement frame=[0,0][0,0] visible=true flags= sideHint=NONE
+        mSourceFrame=Rect(0, 0 - 0, 0)
+        mIsLeashInitialized=false mHasPendingPosition=false
+        mWin=Window{9121dde u0 NavigationBar0}
+      InsetsSourceProvider
+        mSource=InsetsSource id=aaea0005 type=mandatorySystemGestures frame=[0,2244][1080,2340] visible=true flags= sideHint=BOTTOM
+        mSourceFrame=Rect(0, 2244 - 1080, 2340)
+        mIsLeashInitialized=false mHasPendingPosition=false
+        mWin=Window{9121dde u0 NavigationBar0}
+      InsetsSourceProvider
+        mSource=InsetsSource id=aaea0004 type=systemGestures frame=[0,0][90,2340] visible=true flags= sideHint=LEFT
+        mSourceFrame=Rect(0, 0 - 90, 2340)
+        mIsLeashInitialized=false mHasPendingPosition=false
+        mWin=Window{9121dde u0 NavigationBar0}
+      InsetsSourceProvider
+        mSource=InsetsSource id=aaea0001 type=navigationBars frame=[0,2295][1080,2340] visible=false flags=SUPPRESS_SCRIM sideHint=BOTTOM
+        mSourceFrame=Rect(0, 2295 - 1080, 2340)
+        mOverrideFrames={2011=Rect(0, 2295 - 1080, 2340)}
+        mControl=InsetsSourceControl mId=aaea0001 mType=navigationBars mLeash=Surface(name=Surface(name=9121dde NavigationBar0#74114)/@0xa5c1808 - animation-leash of insets_animation#84351)/@0xcc9853c mInitiallyVisible=true mSurfacePosition=Point(0, 2196) mInsetsHint=Insets{left=0, top=0, right=0, bottom=45} mSkipAnimationOnce=false mImeStatsToken=null mControlledByPolicy=false
+        mInsetsHint=Insets{left=0, top=0, right=0, bottom=45}
+        mIsLeashInitialized=true mHasPendingPosition=false
+        mWin=Window{9121dde u0 NavigationBar0}
+        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=9121dde NavigationBar0#74114)/@0xa5c1808 - animation-leash of insets_animation#84351)/@0xcc9853c
+        mControlTarget=Window{c9cbb80 u0 NotificationShade}
+  InsetsPolicy
+    status: WINDOW_STATE_SHOWING
+    nav: WINDOW_STATE_HIDDEN
+
+  DisplayWindowSettingsProvider
+    SettingsEntry{mWindowingMode=0, mUserRotationMode=null, mUserRotation=nullnull, mForcedWidth=0, mForcedHeight=0, mForcedDensity=0, mForcedDensityRatio=0.0, mForcedScalingMode=null, mRemoveContentMode=0, mShouldShowWithInsecureKeyguard=null, mShouldShowSystemDecors=null, mIsHomeSupported=null, mShouldShowIme=null, mFixedToUserRotation=null, mIgnoreOrientationRequest=null, mIgnoreDisplayCutout=null, mDontMoveToTop=null, mForceAppsUniversalResizable=null, mCanStealTopFocus=null}
+
+
+WINDOW MANAGER TOKENS (dumpsys window tokens)
+  All tokens:
+  Display #0
+    mInTouchMode=true
+  WindowToken{a760239 type=2619 android.os.BinderProxy@a41da00}
+  ActivityRecord{188915885 u0 com.android.settings/.SubSettings t6513}
+  WindowToken{de83a49 type=2011 android.os.Binder@358a850}
+  ActivityRecord{99805967 u0 com.whatsapp/.home.ui.HomeActivity t6466}
+  ActivityRecord{27824665 u0 com.google.android.apps.classroom/.classroomflutter.MainActivity t6473}
+  WindowToken{94e75d6 type=2038 android.os.BinderProxy@a3d95f1}
+  ActivityRecord{257922246 u0 com.android.settings/.homepage.SettingsHomepageActivity t6513}
+  ActivityRecord{258834616 u0 org.localsend.localsend_app/.MainActivity t6503}
+  ActivityRecord{85972634 u0 com.google.android.gm/com.google.android.apps.gmail.libraries.mailactivity.MailActivityGmail t6496}
+  ActivityRecord{161266262 u0 com.sec.android.app.launcher/.activities.LauncherActivity t6455}
+  WindowToken{fa8095e type=2226 android.os.BinderProxy@34aa299}
+  WindowToken{b706b13 type=2024 android.os.BinderProxy@cd75602}
+  WindowToken{35edc6c type=2032 android.os.Binder@747c11f}
+  ActivityRecord{83425996 u0 com.samsung.android.app.notes/com.samsung.android.support.senl.nt.composer.main.pdfwriter.PdfWriterActivity t6486}
+  WindowToken{906b95f type=2040 android.os.BinderProxy@2e08b2}
+  ActivityRecord{24291337 u0 com.samsung.android.calendar/com.samsung.android.app.calendar.activity.MainActivity t6471}
+  ActivityRecord{70892428 u0 com.duolingo/.splash.LaunchActivity t6509}
+  ActivityRecord{108923120 u0 com.android.vending/.AssetBrowserActivity t6474}
+  ActivityRecord{174371373 u0 br.com.cittabus/br.com.cittati.cittamobi_flutter.MainActivity t6490}
+  ActivityRecord{265122488 u0 com.github.android/.main.MainActivity t6472}
+  WindowToken{6fdb7aa type=2016 android.os.BinderProxy@1126eb7}
+  WallpaperWindowToken{4d33c5e showWhenLocked=false}_<system>
+  WindowToken{3ee766 type=2032 android.os.Binder@6993c1}
+  TransientLaunchOverlayToken{deeb0c0 token=android.os.BinderProxy@b78d551}
+  WindowToken{47610e1 type=2032 android.os.Binder@123da48}
+  ActivityRecord{188298305 u0 com.linkedin.android/.infra.navigation.MainActivity t6469}
+  ActivityRecord{93699374 u0 com.sec.android.app.sbrowser/.SBrowserMainActivity t6468}
+  WindowToken{5722b0e type=2634 android.os.BinderProxy@1267d09}
+  WindowToken{9972060 type=2019 android.os.BinderProxy@ba3ea92}
+  ActivityRecord{259964865 u0 com.sec.android.app.myfiles/.ui.MainActivity t6502}
+  WallpaperWindowToken{e18695b showWhenLocked=true}_<lock>
+  WindowToken{b6b9379 type=2009 android.os.BinderProxy@eb9e840}
+  WindowToken{1a178a7 type=2024 android.os.BinderProxy@d9c8d66}
+  ActivityRecord{228663761 u0 com.bestweatherfor.bibleoffline_pt_ra/.bibleoffline.homedrawer.YourAppMainActivityDrawer t6463}
+  WindowToken{303d997 type=2000 android.os.BinderProxy@7cded31}
+  ActivityRecord{133216170 u0 com.sec.android.app.launcher/com.android.quickstep.RecentsActivity t6462}
+
+WINDOW MANAGER WINDOWS (dumpsys window windows)
+  Window #0 Window{a02807e u0 FP Iconview}:
+    mDisplayId=0 mSession=Session{e0ce572 5608:1000} mClient=android.os.BinderProxy@a41da00
+    mOwnerUid=1000 showForAllUsers=true package=com.samsung.android.biometrics.app.setting appop=NONE
+    mAttrs={(0,0)(1080x2340) sim={adjust=pan} layoutInDisplayCutoutMode=always ty=2619 fmt=TRANSLUCENT surfaceInsets=Rect(9, 9 - 9, 9)
+      fl=1000018
+      pfl=30102050
+      bhv=1
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true naviIconColor=0
+      sfl=60008
+      surfaceType=FP_ICON_VIEW}
+    Requested w=1080 h=2340 mLayoutSeq=17349
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false
+    WindowStateAnimator{285731b FP Iconview}:
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    mBufferSeqId=0
+    mHiddenWhileProfileLockedState=false
+  Window #1 Window{c413f9e u0 ShellDropTarget}:
+    mDisplayId=0 mSession=Session{d72d629 2387:u0a10055} mClient=android.os.BinderProxy@144ff23
+    mOwnerUid=10055 showForAllUsers=true package=com.android.systemui appop=NONE
+    mAttrs={(0,0)(fillxfill) sim={adjust=pan} layoutInDisplayCutoutMode=always ty=DRAG fmt=TRANSLUCENT
+      fl=1000208
+      pfl=90000050
+      bhv=1
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true naviIconColor=0 mwfl=10}
+    Requested w=1080 h=2340 mLayoutSeq=11
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false
+    WindowStateAnimator{eb1d408 ShellDropTarget}:
+      mShownAlpha=0.0 mAlpha=1.0 mLastAlpha=0.0
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    mBufferSeqId=0
+    mHiddenWhileProfileLockedState=false
+  Window #2 Window{58ec92f u0 com.samsung.android.spay.pay.HintService}:
+    mDisplayId=0 mSession=Session{5c6c1df 13015:u0a10358} mClient=android.os.BinderProxy@1267d09
+    mOwnerUid=10358 showForAllUsers=false package=com.samsung.android.spay appop=NONE
+    mAttrs={(0,0)(366x72) gr=BOTTOM CENTER sim={adjust=pan} layoutInDisplayCutoutMode=shortEdges ty=2634 fmt=TRANSLUCENT
+      fl=1800308
+      pfl=10000000
+      bhv=1
+      fitTypes=2
+      fitSides=5
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true naviIconColor=0
+      sfl=20000}
+    Requested w=-1 h=-1 mLayoutSeq=16961
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false
+    WindowStateAnimator{ba5ab com.samsung.android.spay.pay.HintService}:
+      mShownAlpha=0.0 mAlpha=1.0 mLastAlpha=0.0
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    mBufferSeqId=0
+    mHiddenWhileProfileLockedState=false
+  Window #3 Window{32f9150 u0 SecondaryHomeHandle0}:
+    mDisplayId=0 mSession=Session{d72d629 2387:u0a10055} mClient=android.os.BinderProxy@cd75602
+    mOwnerUid=10055 showForAllUsers=true package=com.android.systemui appop=NONE
+    mAttrs={(0,0)(0x0) sim={adjust=pan} ty=NAVIGATION_BAR_PANEL fmt=TRANSLUCENT
+      fl=21000138
+      pfl=1040
+      bhv=1
+      fitTypes=106
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true naviIconColor=0}
+    Requested w=-1 h=-1 mLayoutSeq=37
+    mPolicyVisibility=false mLegacyPolicyVisibilityAfterAnim=false mAppOpVisibility=true parentHidden=false mPermanentlyHidden=false mHiddenWhileSuspended=false mHiddenWhileLockedByAppLock=false mIsForceHiddenNonSystemOverlayWindow=false
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false
+    WindowStateAnimator{4b6fbfa SecondaryHomeHandle0}:
+      mShownAlpha=0.0 mAlpha=1.0 mLastAlpha=0.0
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    mBufferSeqId=0
+    mHiddenWhileProfileLockedState=false
+  Window #4 Window{95908fd u0 BackPanelController}:
+    mDisplayId=0 mSession=Session{d72d629 2387:u0a10055} mClient=android.os.BinderProxy@d9c8d66
+    mOwnerUid=10055 showForAllUsers=true package=com.android.systemui appop=NONE
+    mAttrs={(0,0)(315x804) gr=TOP RIGHT CENTER sim={adjust=pan} ty=NAVIGATION_BAR_PANEL fmt=TRANSLUCENT
+      fl=1000118
+      pfl=30200010
+      bhv=1
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true naviIconColor=0}
+    Requested w=315 h=804 mLayoutSeq=17311
+    mPolicyVisibility=false mLegacyPolicyVisibilityAfterAnim=false mAppOpVisibility=true parentHidden=false mPermanentlyHidden=false mHiddenWhileSuspended=false mHiddenWhileLockedByAppLock=false mIsForceHiddenNonSystemOverlayWindow=false
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false
+    WindowStateAnimator{5a18e25 BackPanelController}:
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    mBufferSeqId=0
+    mHiddenWhileProfileLockedState=false
+  Window #5 Window{9121dde u0 NavigationBar0}:
+    mDisplayId=0 mSession=Session{d72d629 2387:u0a10055} mClient=android.os.BinderProxy@52f8c63
+    mOwnerUid=10055 showForAllUsers=true package=com.android.systemui appop=NONE
+    mAttrs={(0,0)(fillx144) gr=BOTTOM CENTER_VERTICAL sim={adjust=pan} layoutInDisplayCutoutMode=always ty=NAVIGATION_BAR fmt=TRANSLUCENT
+      fl=20040028
+      pfl=31001000
+      bhv=1
+      providedInsets:
+        InsetsFrameProvider: {id=#aaea0001, index=0, type=navigationBars, source=FRAME, flags=[SUPPRESS_SCRIM], insetsSize=Insets{left=0, top=0, right=0, bottom=45}, insetsSizeOverrides=[TypedInsetsSize: {windowType=INPUT_METHOD, insetsSize=Insets{left=0, top=0, right=0, bottom=45}}]}
+        InsetsFrameProvider: {id=#aaea0006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=0, right=0, bottom=0}}
+        InsetsFrameProvider: {id=#aaea0005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=0, right=0, bottom=96}}
+        InsetsFrameProvider: {id=#aaea0004, index=0, type=systemGestures, source=DISPLAY, flags=[], insetsSize=Insets{left=90, top=0, right=0, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=90, top=0, right=0, bottom=0}}
+        InsetsFrameProvider: {id=#aaea0024, index=1, type=systemGestures, source=DISPLAY, flags=[], insetsSize=Insets{left=0, top=0, right=90, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=0, right=90, bottom=0}}
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true
+      paramsForRotation:
+        ROTATION_0={(0,0)(fillx144) gr=BOTTOM CENTER_VERTICAL layoutInDisplayCutoutMode=always ty=NAVIGATION_BAR fmt=TRANSLUCENT
+          fl=20040028
+          pfl=31001000
+          bhv=1
+          providedInsets:
+            InsetsFrameProvider: {id=#aaea0001, index=0, type=navigationBars, source=FRAME, flags=[SUPPRESS_SCRIM], insetsSize=Insets{left=0, top=0, right=0, bottom=45}, insetsSizeOverrides=[TypedInsetsSize: {windowType=INPUT_METHOD, insetsSize=Insets{left=0, top=0, right=0, bottom=45}}]}
+            InsetsFrameProvider: {id=#aaea0006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=0, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#aaea0005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=0, right=0, bottom=96}}
+            InsetsFrameProvider: {id=#aaea0004, index=0, type=systemGestures, source=DISPLAY, flags=[], insetsSize=Insets{left=90, top=0, right=0, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=90, top=0, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#aaea0024, index=1, type=systemGestures, source=DISPLAY, flags=[], insetsSize=Insets{left=0, top=0, right=90, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=0, right=90, bottom=0}}
+          frameRateBoostOnTouch=true
+          dvrrWindowFrameRateHint=true naviIconColor=0}
+        ROTATION_90={(0,0)(fillx144) gr=BOTTOM CENTER_VERTICAL layoutInDisplayCutoutMode=always ty=NAVIGATION_BAR fmt=TRANSLUCENT
+          fl=20040028
+          pfl=31001000
+          bhv=1
+          providedInsets:
+            InsetsFrameProvider: {id=#aaea0001, index=0, type=navigationBars, source=FRAME, flags=[SUPPRESS_SCRIM], insetsSize=Insets{left=0, top=0, right=0, bottom=45}, insetsSizeOverrides=[TypedInsetsSize: {windowType=INPUT_METHOD, insetsSize=Insets{left=0, top=0, right=0, bottom=45}}]}
+            InsetsFrameProvider: {id=#aaea0006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=0, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#aaea0005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=0, right=0, bottom=96}}
+            InsetsFrameProvider: {id=#aaea0004, index=0, type=systemGestures, source=DISPLAY, flags=[], insetsSize=Insets{left=90, top=0, right=0, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=90, top=0, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#aaea0024, index=1, type=systemGestures, source=DISPLAY, flags=[], insetsSize=Insets{left=0, top=0, right=90, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=0, right=90, bottom=0}}
+          frameRateBoostOnTouch=true
+          dvrrWindowFrameRateHint=true naviIconColor=0}
+        ROTATION_180={(0,0)(fillx144) gr=BOTTOM CENTER_VERTICAL layoutInDisplayCutoutMode=always ty=NAVIGATION_BAR fmt=TRANSLUCENT
+          fl=20040028
+          pfl=31001000
+          bhv=1
+          providedInsets:
+            InsetsFrameProvider: {id=#aaea0001, index=0, type=navigationBars, source=FRAME, flags=[SUPPRESS_SCRIM], insetsSize=Insets{left=0, top=0, right=0, bottom=45}, insetsSizeOverrides=[TypedInsetsSize: {windowType=INPUT_METHOD, insetsSize=Insets{left=0, top=0, right=0, bottom=45}}]}
+            InsetsFrameProvider: {id=#aaea0006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=0, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#aaea0005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=0, right=0, bottom=96}}
+            InsetsFrameProvider: {id=#aaea0004, index=0, type=systemGestures, source=DISPLAY, flags=[], insetsSize=Insets{left=90, top=0, right=0, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=90, top=0, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#aaea0024, index=1, type=systemGestures, source=DISPLAY, flags=[], insetsSize=Insets{left=0, top=0, right=90, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=0, right=90, bottom=0}}
+          frameRateBoostOnTouch=true
+          dvrrWindowFrameRateHint=true naviIconColor=0}
+        ROTATION_270={(0,0)(fillx144) gr=BOTTOM CENTER_VERTICAL layoutInDisplayCutoutMode=always ty=NAVIGATION_BAR fmt=TRANSLUCENT
+          fl=20040028
+          pfl=31001000
+          bhv=1
+          providedInsets:
+            InsetsFrameProvider: {id=#aaea0001, index=0, type=navigationBars, source=FRAME, flags=[SUPPRESS_SCRIM], insetsSize=Insets{left=0, top=0, right=0, bottom=45}, insetsSizeOverrides=[TypedInsetsSize: {windowType=INPUT_METHOD, insetsSize=Insets{left=0, top=0, right=0, bottom=45}}]}
+            InsetsFrameProvider: {id=#aaea0006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=0, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#aaea0005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=0, right=0, bottom=96}}
+            InsetsFrameProvider: {id=#aaea0004, index=0, type=systemGestures, source=DISPLAY, flags=[], insetsSize=Insets{left=90, top=0, right=0, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=90, top=0, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#aaea0024, index=1, type=systemGestures, source=DISPLAY, flags=[], insetsSize=Insets{left=0, top=0, right=90, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=0, right=90, bottom=0}}
+          frameRateBoostOnTouch=true
+          dvrrWindowFrameRateHint=true naviIconColor=0} naviIconColor=0}
+    Requested w=1080 h=144 mLayoutSeq=17377
+    mHasSurface=true isReadyForDisplay()=false mWindowRemovalAllowed=false
+    ContainerAnimator:
+      mLeash=Surface(name=Surface(name=9121dde NavigationBar0#74114)/@0xa5c1808 - animation-leash of insets_animation#84351)/@0xcc9853c mAnimationType=insets_animation
+      Animation: com.android.server.wm.InsetsSourceProvider$ControlAdapter@4155df6
+        ControlAdapter mCapturedLeash=Surface(name=Surface(name=9121dde NavigationBar0#74114)/@0xa5c1808 - animation-leash of insets_animation#84351)/@0xcc9853c
+    WindowStateAnimator{16db21c NavigationBar0}:
+      Surface: shown=true    isOnScreen=true
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    mBufferSeqId=127
+    mHiddenWhileProfileLockedState=false
+  Window #6 Window{c52d8be u0 Bouncer}:
+    mDisplayId=0 mSession=Session{d72d629 2387:u0a10055} mClient=android.os.BinderProxy@eb9e840
+    mOwnerUid=10055 showForAllUsers=true package=com.android.systemui appop=NONE
+    mAttrs={(0,0)(fillxfill) gr=TOP CENTER_VERTICAL sim={adjust=resize} layoutInDisplayCutoutMode=shortEdges ty=KEYGUARD_DIALOG fmt=TRANSLUCENT if=INPUT_FEATURE_DISABLE_USER_ACTIVITY userActivityTimeout=10000 userActivityTimeoutPriority=false
+      fl=85000548
+      pfl=10000000
+      vsysui=500
+      bhv=2
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true screenDimDuration=0 naviIconColor=0
+      sfl=40000}
+    Requested w=1080 h=0 mLayoutSeq=17377
+    mPolicyVisibility=false mLegacyPolicyVisibilityAfterAnim=false mAppOpVisibility=true parentHidden=false mPermanentlyHidden=false mHiddenWhileSuspended=false mHiddenWhileLockedByAppLock=false mIsForceHiddenNonSystemOverlayWindow=false
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false
+    WindowStateAnimator{d7a9f8f Bouncer}:
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    mBufferSeqId=0
+    mHiddenWhileProfileLockedState=false
+  Window #7 Window{cd841a3 u0 com.sec.android.app.launcher/com.samsung.app.honeyspace.edge.edgepanel.app.CocktailBarService}:
+    mDisplayId=0 mSession=Session{21c60d1 2909:u0a10166} mClient=android.os.BinderProxy@34aa299
+    mOwnerUid=10166 showForAllUsers=true package=com.sec.android.app.launcher appop=NONE
+    mAttrs={(0,90)(0x0) gr=TOP RIGHT CENTER sim={adjust=nothing forwardNavigation} layoutInDisplayCutoutMode=always ty=2226 fmt=TRANSPARENT
+      fl=81840108
+      pfl=10000070
+      apr=10
+      bhv=1
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true
+ dimAmount=0.0 dimDuration=0 naviIconColor=0
+      sfl=20000}
+    Requested w=80 h=201 mLayoutSeq=17360
+    mPolicyVisibility=false mLegacyPolicyVisibilityAfterAnim=false mAppOpVisibility=true parentHidden=false mPermanentlyHidden=false mHiddenWhileSuspended=false mHiddenWhileLockedByAppLock=false mIsForceHiddenNonSystemOverlayWindow=false
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false
+    WindowStateAnimator{ea7deee com.sec.android.app.launcher/com.samsung.app.honeyspace.edge.edgepanel.app.CocktailBarService}:
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    mBufferSeqId=150
+    mHiddenWhileProfileLockedState=false
+  Window #8 Window{91403ea u0 LockscreenShortcutBlur}:
+    mDisplayId=0 mSession=Session{d72d629 2387:u0a10055} mClient=android.os.BinderProxy@10effd5
+    mOwnerUid=10055 showForAllUsers=true package=com.android.systemui appop=NONE
+    mAttrs={(0,0)(fillxfill) gr=TOP CENTER_VERTICAL sim={adjust=pan} layoutInDisplayCutoutMode=always ty=NOTIFICATION_SHADE_WIDGET fmt=TRANSLUCENT
+      fl=1000538
+      pfl=10000010
+      bhv=2
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true naviIconColor=0
+      sfl=8}
+    Requested w=1080 h=2340 mLayoutSeq=16901
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false
+    WindowStateAnimator{c551469 LockscreenShortcutBlur}:
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    mBufferSeqId=0
+    mHiddenWhileProfileLockedState=false
+  Window #9 Window{c9cbb80 u0 NotificationShade}:
+    mDisplayId=0 mSession=Session{d72d629 2387:u0a10055} mClient=android.os.BinderProxy@5ec2003
+    mOwnerUid=10055 showForAllUsers=true package=com.android.systemui appop=NONE
+    mAttrs={(0,0)(fillxfill) gr=TOP CENTER_VERTICAL sim={adjust=nothing} layoutInDisplayCutoutMode=always ty=NOTIFICATION_SHADE fmt=TRANSLUCENT or=SCREEN_ORIENTATION_NOSENSOR if=INPUT_FEATURE_DISABLE_USER_ACTIVITY userActivityTimeout=5000 userActivityTimeoutPriority=false
+      fl=81160040
+      pfl=10080200
+      bhv=2
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true screenDimDuration=0 naviIconColor=0
+      sfl=40000}
+    Requested w=1080 h=2340 mLayoutSeq=17377
+    mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false
+    WindowStateAnimator{1a616f0 NotificationShade}:
+      Surface: shown=true    mWallpaperX=0.5 mWallpaperY=0.5
+    isOnScreen=true
+    isVisible=true
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    mBufferSeqId=0
+    mHiddenWhileProfileLockedState=false
+  Window #10 Window{e32b6d u0 StatusBar}:
+    mDisplayId=0 mSession=Session{d72d629 2387:u0a10055} mClient=android.os.BinderProxy@5d91c16
+    mOwnerUid=10055 showForAllUsers=true package=com.android.systemui appop=NONE
+    mAttrs={(0,0)(fillx1) gr=TOP CENTER_VERTICAL sim={adjust=pan} layoutInDisplayCutoutMode=always ty=STATUS_BAR fmt=TRANSLUCENT
+      fl=81000008
+      pfl=11000000
+      bhv=1
+      providedInsets:
+        InsetsFrameProvider: {id=#29a10000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=103, right=0, bottom=0}}
+        InsetsFrameProvider: {id=#29a10006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=103, right=0, bottom=0}}
+        InsetsFrameProvider: {id=#29a10005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=36, right=0, bottom=0}}
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true
+      paramsForRotation:
+        ROTATION_0={(0,0)(fillx103) gr=TOP CENTER_VERTICAL layoutInDisplayCutoutMode=always ty=STATUS_BAR fmt=TRANSLUCENT
+          fl=80000008
+          pfl=11000000
+          bhv=1
+          providedInsets:
+            InsetsFrameProvider: {id=#29a10000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=103, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#29a10006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=103, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#29a10005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=103, right=0, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=36, right=0, bottom=0}}
+          frameRateBoostOnTouch=true
+          dvrrWindowFrameRateHint=true naviIconColor=0}
+        ROTATION_90={(0,0)(fillx90) gr=TOP CENTER_VERTICAL layoutInDisplayCutoutMode=always ty=STATUS_BAR fmt=TRANSLUCENT
+          fl=80000008
+          pfl=11000000
+          bhv=1
+          providedInsets:
+            InsetsFrameProvider: {id=#29a10000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=90, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#29a10006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=90, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#29a10005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=90, right=0, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=36, right=0, bottom=0}}
+          frameRateBoostOnTouch=true
+          dvrrWindowFrameRateHint=true naviIconColor=0}
+        ROTATION_180={(0,0)(fillx103) gr=TOP CENTER_VERTICAL layoutInDisplayCutoutMode=always ty=STATUS_BAR fmt=TRANSLUCENT
+          fl=80000008
+          pfl=11000000
+          bhv=1
+          providedInsets:
+            InsetsFrameProvider: {id=#29a10000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=103, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#29a10006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=103, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#29a10005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=103, right=0, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=36, right=0, bottom=0}}
+          frameRateBoostOnTouch=true
+          dvrrWindowFrameRateHint=true naviIconColor=0}
+        ROTATION_270={(0,0)(fillx90) gr=TOP CENTER_VERTICAL layoutInDisplayCutoutMode=always ty=STATUS_BAR fmt=TRANSLUCENT
+          fl=80000008
+          pfl=11000000
+          bhv=1
+          providedInsets:
+            InsetsFrameProvider: {id=#29a10000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=90, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#29a10006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=90, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#29a10005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=90, right=0, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=36, right=0, bottom=0}}
+          frameRateBoostOnTouch=true
+          dvrrWindowFrameRateHint=true naviIconColor=0} naviIconColor=0
+      sfl=40000}
+    Requested w=1080 h=1 mLayoutSeq=17377
+    mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false
+    ContainerAnimator:
+      mLeash=Surface(name=Surface(name=e32b6d StatusBar#74119)/@0x63bdea2 - animation-leash of insets_animation#84350)/@0x5a34b2f mAnimationType=insets_animation
+      Animation: com.android.server.wm.InsetsSourceProvider$ControlAdapter@1fe25f7
+        ControlAdapter mCapturedLeash=Surface(name=Surface(name=e32b6d StatusBar#74119)/@0x63bdea2 - animation-leash of insets_animation#84350)/@0x5a34b2f
+    WindowStateAnimator{d7d0333 StatusBar}:
+      Surface: shown=true    isOnScreen=true
+    isVisible=true
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    mBufferSeqId=0
+    mHiddenWhileProfileLockedState=false
+  Window #11 Window{2d58c32 u0 InputMethod}:
+    mDisplayId=0 mSession=Session{b25e6e8 15505:u0a10217} mClient=android.os.BinderProxy@e8bdc3d
+    mOwnerUid=10217 showForAllUsers=false package=com.samsung.android.honeyboard appop=NONE
+    mAttrs={(0,0)(fillxfill) gr=BOTTOM CENTER_VERTICAL sim={adjust=pan} ty=INPUT_METHOD fmt=TRANSPARENT wanim=0x7f140214 preferredMinDisplayRefreshRate=60.0 receive insets ignoring z-order
+      fl=81800108
+      pfl=10000800
+      bhv=1
+      fitTypes=3
+      fitSides=7
+      fitIgnoreVis
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true
+ dimAmount=0.18 dimDuration=150 naviIconColor=0}
+    Requested w=1080 h=2237 mLayoutSeq=16662
+    mIsImWindow=true mIsWallpaper=false mIsFloatingLayer=true
+    mPolicyVisibility=false mLegacyPolicyVisibilityAfterAnim=false mAppOpVisibility=true parentHidden=false mPermanentlyHidden=false mHiddenWhileSuspended=false mHiddenWhileLockedByAppLock=false mIsForceHiddenNonSystemOverlayWindow=false
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false
+    ContainerAnimator:
+      mLeash=Surface(name=Surface(name=2d58c32 InputMethod#74271)/@0xf5eff39 - animation-leash of insets_animation#84314)/@0x82ab6d6 mAnimationType=insets_animation
+      Animation: com.android.server.wm.InsetsSourceProvider$ControlAdapter@a5cf187
+        ControlAdapter mCapturedLeash=Surface(name=Surface(name=2d58c32 InputMethod#74271)/@0xf5eff39 - animation-leash of insets_animation#84314)/@0x82ab6d6
+    WindowStateAnimator{b89fe6d InputMethod}:
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    mBufferSeqId=0
+    mHiddenWhileProfileLockedState=false
+  Window #12 Window{a96153e u0 RecentsTransitionOverlay}:
+    mDisplayId=0 mSession=Session{21c60d1 2909:u0a10166} mClient=android.os.BinderProxy@9652bf2
+    mOwnerUid=10166 showForAllUsers=false package=com.sec.android.app.launcher appop=NONE
+    mAttrs={(0,0)(1x1) gr=BOTTOM CENTER_VERTICAL sim={adjust=pan} layoutInDisplayCutoutMode=always ty=TRANSIENT_LAUNCH_OVERLAY fmt=TRANSLUCENT if=INPUT_FEATURE_NO_INPUT_CHANNEL
+      fl=1000118
+      pfl=10000040
+      bhv=1
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true naviIconColor=0
+      sfl=4020000}
+    Requested w=1 h=1 mLayoutSeq=17098
+    mPolicyVisibility=false mLegacyPolicyVisibilityAfterAnim=false mAppOpVisibility=true parentHidden=false mPermanentlyHidden=false mHiddenWhileSuspended=false mHiddenWhileLockedByAppLock=false mIsForceHiddenNonSystemOverlayWindow=false
+    mHasSurface=true isReadyForDisplay()=false mWindowRemovalAllowed=false
+    WindowStateAnimator{a94baa2 RecentsTransitionOverlay}:
+      Surface: shown=false    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    mBufferSeqId=52
+    mHiddenWhileProfileLockedState=false
+  Window #13 Window{c551721 u0 com.android.settings/com.android.settings.SubSettings}:
+    mDisplayId=0 taskId=6513 mSession=Session{bc26789 29802:1000} mClient=android.os.BinderProxy@b1e1188
+    mOwnerUid=1000 showForAllUsers=false package=com.android.settings appop=NONE
+    mAttrs={(0,0)(fillxfill) sim={adjust=pan} layoutInDisplayCutoutMode=always ty=BASE_APPLICATION wanim=0x1030309
+      fl=81810700
+      pfl=10000840
+      rh=4
+      bhv=2
+      fitSides=0
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true naviIconColor=0
+      sfl=1}
+    Requested w=2340 h=1080 mLayoutSeq=17347
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false
+    WindowStateAnimator{93c1684 com.android.settings/com.android.settings.SubSettings}:
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    mBufferSeqId=0
+    mHiddenWhileProfileLockedState=false
+  Window #14 Window{964f7bc u0 com.android.settings/com.android.settings.homepage.SettingsHomepageActivity}:
+    mDisplayId=0 taskId=6513 mSession=Session{bc26789 29802:1000} mClient=android.os.BinderProxy@f92f7af
+    mOwnerUid=1000 showForAllUsers=false package=com.android.settings appop=NONE
+    mAttrs={(0,0)(fillxfill) sim={adjust=nothing} layoutInDisplayCutoutMode=always ty=BASE_APPLICATION wanim=0x1030309
+      fl=81810300
+      pfl=10000840
+      rh=4
+      bhv=1
+      fitSides=0
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true naviIconColor=0
+      sfl=1}
+    Requested w=1080 h=2340 mLayoutSeq=17222
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false
+    WindowStateAnimator{73bb497 com.android.settings/com.android.settings.homepage.SettingsHomepageActivity}:
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    mBufferSeqId=0
+    mHiddenWhileProfileLockedState=false
+  Window #15 Window{1c08fa5 u0 com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity}:
+    mDisplayId=0 taskId=6455 mSession=Session{21c60d1 2909:u0a10166} mClient=android.os.BinderProxy@589c99c
+    mOwnerUid=10166 showForAllUsers=false package=com.sec.android.app.launcher appop=NONE
+    mAttrs={(0,0)(fillxfill) sim={adjust=nothing forwardNavigation} layoutInDisplayCutoutMode=always ty=BASE_APPLICATION fmt=TRANSPARENT wanim=0x1030309
+      fl=81910100
+      pfl=10000840
+      rh=4
+      bhv=2
+      fitSides=0
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true screenDimDuration=100000 naviIconColor=0}
+    Requested w=1080 h=2340 mLayoutSeq=17110
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false
+    WindowStateAnimator{8eb8316 com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity}:
+    mWallpaperX=0.5 mWallpaperY=0.5
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    mBufferSeqId=0
+    mHiddenWhileProfileLockedState=false
+  Window #16 Window{5aa52f3 u0 com.github.android/com.github.android.main.MainActivity}:
+    mDisplayId=0 taskId=6472 mSession=Session{771e091 26598:u0a10381} mClient=android.os.BinderProxy@e6a7162
+    mOwnerUid=10381 showForAllUsers=false package=com.github.android appop=NONE
+    mAttrs={(0,0)(fillxfill) sim={adjust=resize} layoutInDisplayCutoutMode=always ty=BASE_APPLICATION wanim=0x103031a
+      fl=81810100
+      pfl=10000840
+      rh=4
+      bhv=1
+      fitSides=0
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true naviIconColor=0}
+    Requested w=1080 h=2340 mLayoutSeq=17027
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false
+    WindowStateAnimator{19d9031 com.github.android/com.github.android.main.MainActivity}:
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    mBufferSeqId=0
+    mHiddenWhileProfileLockedState=false
+  Window #17 Window{5726253 u0 com.whatsapp/com.whatsapp.home.ui.HomeActivity}:
+    mDisplayId=0 taskId=6466 mSession=Session{5b10f83 17957:u0a10371} mClient=android.os.BinderProxy@c65408d
+    mOwnerUid=10371 showForAllUsers=false package=com.whatsapp appop=NONE
+    mAttrs={(0,0)(fillxfill) sim={adjust=pan} layoutInDisplayCutoutMode=always ty=BASE_APPLICATION fmt=TRANSPARENT wanim=0x103031a
+      fl=81810100
+      pfl=10000040
+      rh=4
+      vsysui=400
+      bhv=1
+      fitSides=0
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true naviIconColor=0}
+    Requested w=1080 h=2340 mLayoutSeq=16845
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false
+    WindowStateAnimator{46784d8 com.whatsapp/com.whatsapp.home.ui.HomeActivity}:
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    mBufferSeqId=0
+    mHiddenWhileProfileLockedState=false
+  Window #18 Window{e44c449 u0 com.duolingo/com.duolingo.splash.LaunchActivity}:
+    mDisplayId=0 taskId=6509 mSession=Session{8754108 24992:u0a10377} mClient=android.os.BinderProxy@4891a50
+    mOwnerUid=10377 showForAllUsers=false package=com.duolingo appop=NONE
+    mAttrs={(0,0)(fillxfill) sim={state=hidden adjust=pan} layoutInDisplayCutoutMode=always ty=BASE_APPLICATION wanim=0x103031a
+      fl=81810100
+      pfl=100008c0
+      rh=4
+      bhv=1
+      fitSides=0
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true naviIconColor=0}
+    Requested w=1080 h=2340 mLayoutSeq=15627
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false
+    WindowStateAnimator{5957bb com.duolingo/com.duolingo.splash.LaunchActivity}:
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    mBufferSeqId=0
+    mHiddenWhileProfileLockedState=false
+  Window #19 Window{ba29d68 u0 com.sec.android.app.sbrowser/com.sec.android.app.sbrowser.SBrowserMainActivity}:
+    mDisplayId=0 taskId=6468 mSession=Session{f446e05 2305:u0a10337} mClient=android.os.BinderProxy@a46388b
+    mOwnerUid=10337 showForAllUsers=false package=com.sec.android.app.sbrowser appop=NONE
+    mAttrs={(0,0)(fillxfill) sim={adjust=nothing} layoutInDisplayCutoutMode=always ty=BASE_APPLICATION fmt=TRANSLUCENT wanim=0x1030309 sysuil=true colorMode=COLOR_MODE_WIDE_COLOR_GAMUT
+      fl=81810100
+      pfl=10000840
+      rh=4
+      bhv=1
+      fitSides=0
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true naviIconColor=0}
+    Requested w=1080 h=2340 mLayoutSeq=15054
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false
+    WindowStateAnimator{362ec4a com.sec.android.app.sbrowser/com.sec.android.app.sbrowser.SBrowserMainActivity}:
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    mBufferSeqId=0
+    mHiddenWhileProfileLockedState=false
+  Window #20 Window{515002c u0 com.sec.android.app.launcher/com.android.quickstep.RecentsActivity}:
+    mDisplayId=0 taskId=6462 mSession=Session{21c60d1 2909:u0a10166} mClient=android.os.BinderProxy@cb51bdf
+    mOwnerUid=10166 showForAllUsers=false package=com.sec.android.app.launcher appop=NONE
+    mAttrs={(0,0)(fillxfill) sim={adjust=pan} layoutInDisplayCutoutMode=always ty=BASE_APPLICATION fmt=TRANSPARENT wanim=0x1030309
+      fl=81910100
+      pfl=10000840
+      rh=4
+      bhv=2
+      fitSides=0
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true naviIconColor=0
+      sfl=4000000}
+    Requested w=1080 h=2340 mLayoutSeq=14869
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false
+    WindowStateAnimator{ee0cdb5 com.sec.android.app.launcher/com.android.quickstep.RecentsActivity}:
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    mBufferSeqId=0
+    mHiddenWhileProfileLockedState=false
+  Window #21 Window{61affc7 u0 com.samsung.android.app.notes/com.samsung.android.support.senl.nt.composer.main.pdfwriter.PdfWriterActivity}:
+    mDisplayId=0 taskId=6486 mSession=Session{642d148 8762:u0a10356} mClient=android.os.BinderProxy@6b93d06
+    mOwnerUid=10356 showForAllUsers=false package=com.samsung.android.app.notes appop=NONE
+    mAttrs={(0,0)(fillxfill) sim={state=hidden adjust=pan} layoutInDisplayCutoutMode=always ty=BASE_APPLICATION wanim=0x1030309
+      fl=81810100
+      pfl=10000840
+      rh=4
+      vsysui=2010
+      apr=18
+      bhv=1
+      fitSides=0
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true naviIconColor=0
+      sfl=1}
+    Requested w=1080 h=2340 mLayoutSeq=8796
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false
+    WindowStateAnimator{5caf5ec com.samsung.android.app.notes/com.samsung.android.support.senl.nt.composer.main.pdfwriter.PdfWriterActivity}:
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    mBufferSeqId=0
+    mHiddenWhileProfileLockedState=false
+  Window #22 Window{2b3c34 u0 com.android.vending/com.android.vending.AssetBrowserActivity}:
+    mDisplayId=0 taskId=6474 mSession=Session{3d4bf2b 6442:u0a10281} mClient=android.os.BinderProxy@75e2307
+    mOwnerUid=10281 showForAllUsers=false package=com.android.vending appop=NONE
+    mAttrs={(0,0)(fillxfill) sim={adjust=pan forwardNavigation} layoutInDisplayCutoutMode=always ty=BASE_APPLICATION wanim=0x103031a
+      fl=81810100
+      pfl=100008c0
+      rh=4
+      vsysui=10
+      apr=10
+      bhv=1
+      fitSides=0
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true naviIconColor=0}
+    Requested w=1080 h=2340 mLayoutSeq=5426
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false
+    WindowStateAnimator{4d6509f com.android.vending/com.android.vending.AssetBrowserActivity}:
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    mBufferSeqId=0
+    mHiddenWhileProfileLockedState=false
+  Window #23 Window{25b0494 u0 com.android.systemui.wallpapers.ImageWallpaper}:
+    mDisplayId=0 mSession=Session{d72d629 2387:u0a10055} mClient=android.os.BinderProxy@e8850e7
+    mOwnerUid=10055 showForAllUsers=true package=com.android.systemui appop=NONE
+    mAttrs={(0,0)(fillxfill) gr=TOP START CENTER layoutInDisplayCutoutMode=always ty=WALLPAPER fmt=RGBX_8888 wanim=0x103032b
+      fl=10318
+      pfl=14
+      bhv=1
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true naviIconColor=0}
+    Requested w=-1 h=-1 mLayoutSeq=17116
+    mIsImWindow=false mIsWallpaper=true mIsFloatingLayer=true
+    mHasSurface=true isReadyForDisplay()=false mWindowRemovalAllowed=false
+    WindowStateAnimator{5ee6a3e com.android.systemui.wallpapers.ImageWallpaper}:
+      Surface: shown=false    mWallpaperX=0.5 mWallpaperY=0.5
+    mWallpaperZoomOut=0.0
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    mBufferSeqId=0
+    mHiddenWhileProfileLockedState=false
+  Window #24 Window{2270bd0 u0 com.android.systemui.wallpapers.ImageWallpaper}:
+    mDisplayId=0 mSession=Session{d72d629 2387:u0a10055} mClient=android.os.BinderProxy@4eaac82
+    mOwnerUid=10055 showForAllUsers=true package=com.android.systemui appop=NONE
+    mAttrs={(0,0)(fillxfill) gr=TOP START CENTER layoutInDisplayCutoutMode=always ty=WALLPAPER fmt=RGBX_8888 wanim=0x103032b
+      fl=10318
+      pfl=14
+      bhv=1
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true naviIconColor=0}
+    Requested w=-1 h=-1 mLayoutSeq=17377
+    mIsImWindow=false mIsWallpaper=true mIsFloatingLayer=true
+    mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false
+    WindowStateAnimator{9dc7af9 com.android.systemui.wallpapers.ImageWallpaper}:
+      Surface: shown=true    mWallpaperX=0.5 mWallpaperY=0.5
+    mWallpaperZoomOut=0.0
+    isOnScreen=true
+    isVisible=true
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    mBufferSeqId=0
+    mHiddenWhileProfileLockedState=false
+
+  Hiding System Alert Windows:
+  #0 Window{c9cbb80 u0 NotificationShade}
+
+  mGlobalConfiguration={1.0 724mcc11mnc [pt_BR] ldltr sw360dp w360dp h780dp 480dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mStageConfig=undefined mEmbedActivityMode=undefined mPopOver=undefined mOverlappingWithCutout=false} s.5024 fontWeightAdjustment=0 fv=0 bf=-1 bts=0 cst=1.0 nightDim=0 themeSeq=0}
+  mHasPermanentDpad=false
+  mTopFocusedDisplayId=0
+  imeSurfaceParent in display# 0 Surface(name=ActivityRecord{188915885 u0 com.android.settings/.SubSettings t6513}#84241)/@0x8b3bcf2  Minimum task size of display#0 220
+  mBlurEnabled=false
+  mDisableSecureWindows=false
+ mHighResSnapshotScale=1.0
+ mSnapshotEnabled=true
+ SnapshotCache Task
+   Entry token=6513
+     topApp=ActivityRecord{188915885 u0 com.android.settings/.SubSettings t6513}
+     snapshot=TaskSnapshot{ mId=1795656211568 mCaptureTime=844766294512734 mTopActivityComponent=com.android.settings/.SubSettings mSnapshot=android.hardware.HardwareBuffer@cd19c64 (2340x1080) mColorSpace=sRGB IEC61966-2.1 (id=0, model=RGB) mOrientation=2 mRotation=1 mTaskSize=Point(2340, 1080) mContentInsets=[0,0][0,45] mLetterboxInsets=[0,0][0,0] mIsLowResolution=false mIsRealSnapshot=true mWindowingMode=1 mAppearance=0 mIsTranslucent=false mHasImeSurface=false mInternalReferences=2 mWriteToParcelCount=0 mUiMode=21 mDensityDpi=480
+   Entry token=6509
+     topApp=ActivityRecord{70892428 u0 com.duolingo/.splash.LaunchActivity t6509}
+     snapshot=TaskSnapshot{ mId=1795650073489 mCaptureTime=838627865777060 mTopActivityComponent=com.duolingo/.splash.LaunchActivity mSnapshot=android.hardware.HardwareBuffer@9428b4 (1080x2340) mColorSpace=sRGB IEC61966-2.1 (id=0, model=RGB) mOrientation=1 mRotation=0 mTaskSize=Point(1080, 2340) mContentInsets=[0,103][0,45] mLetterboxInsets=[0,0][0,0] mIsLowResolution=false mIsRealSnapshot=true mWindowingMode=1 mAppearance=0 mIsTranslucent=false mHasImeSurface=false mInternalReferences=2 mWriteToParcelCount=0 mUiMode=21 mDensityDpi=480
+   Entry token=6486
+     topApp=ActivityRecord{83425996 u0 com.samsung.android.app.notes/com.samsung.android.support.senl.nt.composer.main.pdfwriter.PdfWriterActivity t6486}
+     snapshot=TaskSnapshot{ mId=1795619984218 mCaptureTime=808538595194443 mTopActivityComponent=com.samsung.android.app.notes/com.samsung.android.support.senl.nt.composer.main.pdfwriter.PdfWriterActivity mSnapshot=android.hardware.HardwareBuffer@2b45cdd (1080x2340) mColorSpace=sRGB IEC61966-2.1 (id=0, model=RGB) mOrientation=1 mRotation=0 mTaskSize=Point(1080, 2340) mContentInsets=[0,103][0,45] mLetterboxInsets=[0,0][0,0] mIsLowResolution=false mIsRealSnapshot=true mWindowingMode=1 mAppearance=24 mIsTranslucent=false mHasImeSurface=false mInternalReferences=2 mWriteToParcelCount=0 mUiMode=21 mDensityDpi=480
+   Entry token=6472
+     topApp=ActivityRecord{265122488 u0 com.github.android/.main.MainActivity t6472}
+     snapshot=TaskSnapshot{ mId=1795655424643 mCaptureTime=843979372582421 mTopActivityComponent=com.github.android/.main.MainActivity mSnapshot=android.hardware.HardwareBuffer@b051052 (1080x2340) mColorSpace=sRGB IEC61966-2.1 (id=0, model=RGB) mOrientation=1 mRotation=0 mTaskSize=Point(1080, 2340) mContentInsets=[0,103][0,45] mLetterboxInsets=[0,0][0,0] mIsLowResolution=false mIsRealSnapshot=true mWindowingMode=1 mAppearance=0 mIsTranslucent=false mHasImeSurface=false mInternalReferences=2 mWriteToParcelCount=0 mUiMode=21 mDensityDpi=480
+   Entry token=6468
+     topApp=ActivityRecord{93699374 u0 com.sec.android.app.sbrowser/.SBrowserMainActivity t6468}
+     snapshot=TaskSnapshot{ mId=1795647949678 mCaptureTime=836504060896225 mTopActivityComponent=com.sec.android.app.sbrowser/.SBrowserMainActivity mSnapshot=android.hardware.HardwareBuffer@d8d1f23 (1080x2340) mColorSpace=Display P3 (id=7, model=RGB) mOrientation=1 mRotation=0 mTaskSize=Point(1080, 2340) mContentInsets=[0,103][0,45] mLetterboxInsets=[0,0][0,0] mIsLowResolution=false mIsRealSnapshot=true mWindowingMode=1 mAppearance=0 mIsTranslucent=true mHasImeSurface=false mInternalReferences=2 mWriteToParcelCount=0 mUiMode=21 mDensityDpi=480
+   Entry token=6466
+     topApp=ActivityRecord{99805967 u0 com.whatsapp/.home.ui.HomeActivity t6466}
+     snapshot=TaskSnapshot{ mId=1795654702126 mCaptureTime=843256849723407 mTopActivityComponent=com.whatsapp/.home.ui.HomeActivity mSnapshot=android.hardware.HardwareBuffer@ca51c20 (1080x2340) mColorSpace=sRGB IEC61966-2.1 (id=0, model=RGB) mOrientation=1 mRotation=0 mTaskSize=Point(1080, 2340) mContentInsets=[0,103][0,45] mLetterboxInsets=[0,0][0,0] mIsLowResolution=false mIsRealSnapshot=true mWindowingMode=1 mAppearance=0 mIsTranslucent=true mHasImeSurface=false mInternalReferences=2 mWriteToParcelCount=0 mUiMode=21 mDensityDpi=480
+ MaxSnapshotCache=8
+ mHighResSnapshotScale=0.6
+ mSnapshotEnabled=true
+ SnapshotCache Activity
+ MaxSnapshotCache=8
+   UserSavedFile userId=0
+     SavedFile=UserSavedFile{cb1b2db fileId=f5f94c6, activityIds=[f5f94c6]}
+AccessibilityController:
+  1 windows for accessibility observer(s):
+    WindowsForAccessibilityObserver{mDisplayId=0, mInitialized=true}
+  AccessibilityWindowsPopulator
+    mWindowsNotificationEnabled: true
+    2 visible windows: [c9cbb80 NotificationShade, frame=[Rect(0, 0 - 1080, 2340)], touchableRegion=SkRegion((-1080,-2340,2160,4680)), scaleFactor=1.0, transform=Matrix{[1.0, 0.0, -0.0][0.0, 1.0, -0.0][0.0, 0.0, 1.0]}, windowToken=android.os.BinderProxy@5ec2003, displayId=0, isClone=false, contentSize=2340x1080, alpha=1.0, canOccludePresentation=false, e32b6d StatusBar, frame=[Rect(0, 0 - 1080, 1)], touchableRegion=SkRegion((0,0,1080,1)), scaleFactor=1.0, transform=Matrix{[1.0, 0.0, -0.0][0.0, 1.0, -0.0][0.0, 0.0, 1.0]}, windowToken=android.os.BinderProxy@5d91c16, displayId=0, isClone=false, contentSize=1x1080, alpha=1.0, canOccludePresentation=false]
+    1 display info(s):
+displayId=0, mLogicalSize=1080x2340, mTransform=Matrix{[1.0, 0.0, -0.0][0.0, 1.0, -0.0][0.0, 0.0, 1.0]}
+    1 window handles on display(s):
+  Display #0: [c9cbb80 NotificationShade, frame=[Rect(0, 0 - 1080, 2340)], touchableRegion=SkRegion((-1080,-2340,2160,4680)), scaleFactor=1.0, transform=Matrix{[1.0, 0.0, -0.0][0.0, 1.0, -0.0][0.0, 0.0, 1.0]}, windowToken=android.os.BinderProxy@5ec2003, displayId=0, isClone=false, contentSize=2340x1080, alpha=1.0, canOccludePresentation=false, e32b6d StatusBar, frame=[Rect(0, 0 - 1080, 1)], touchableRegion=SkRegion((0,0,1080,1)), scaleFactor=1.0, transform=Matrix{[1.0, 0.0, -0.0][0.0, 1.0, -0.0][0.0, 0.0, 1.0]}, windowToken=android.os.BinderProxy@5d91c16, displayId=0, isClone=false, contentSize=1x1080, alpha=1.0, canOccludePresentation=false]
+    No magnification spec matrixs
+    No current magnification specs
+    No previous magnification specs
+
+WINDOW MANAGER EXTENSION (dumpsys window extension)
+  dumpCriticalInfo
+    2026-04-18 02:58:26.683: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-18 13:30:23.822: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-18 18:53:12.419: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-18 22:18:02.823: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-19 02:58:55.224: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-19 07:30:36.023: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-19 12:49:26.226: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-19 16:22:21.962: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-20 03:00:36.272: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-20 12:07:36.735: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-20 17:15:37.420: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-20 20:21:18.666: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-21 03:01:25.042: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-21 03:11:41.665: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-21 14:23:38.091: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-21 22:24:25.989: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-22 03:04:51.701: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-22 08:52:21.311: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-22 12:55:33.032: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-22 18:44:09.951: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-22 20:45:59.394: Pid=27742, ProcessName=com.samsung.android.smartmirroring:smartview, displayId=0, caller=com.android.server.wm.WindowManagerService.clearForcedDisplaySizeDensity:80 android.view.IWindowManager$Stub.onTransact:4224 com.android.server.wm.WindowManagerService.onTransact:1 android.os.Binder.execTransactInternal:1457 android.os.Binder.execTransact:1401  [S921BXXUDCZC2]
+    2026-04-22 21:09:32.578: Pid=27742, ProcessName=com.samsung.android.smartmirroring:smartview, displayId=0, Size=1080x1920, Density=480, caller=com.android.server.wm.WindowManagerService.setForcedDisplaySizeDensityWithInfo:57 android.view.IWindowManager$Stub.onTransact:4252 com.android.server.wm.WindowManagerService.onTransact:1 android.os.Binder.execTransactInternal:1457 android.os.Binder.execTransact:1401  [S921BXXUDCZC2]
+    2026-04-22 21:09:32.631: Pid=27742, ProcessName=com.samsung.android.smartmirroring:smartview, displayId=0, Size=1080x1920, Density=480, caller=com.android.server.wm.WindowManagerService.setForcedDisplaySizeDensityWithInfo:57 android.view.IWindowManager$Stub.onTransact:4252 com.android.server.wm.WindowManagerService.onTransact:1 android.os.Binder.execTransactInternal:1457 android.os.Binder.execTransact:1401  [S921BXXUDCZC2]
+    2026-04-22 21:09:36.652: Pid=27742, ProcessName=com.samsung.android.smartmirroring:smartview, displayId=0, caller=com.android.server.wm.WindowManagerService.clearForcedDisplaySizeDensity:80 android.view.IWindowManager$Stub.onTransact:4224 com.android.server.wm.WindowManagerService.onTransact:1 android.os.Binder.execTransactInternal:1457 android.os.Binder.execTransact:1401  [S921BXXUDCZC2]
+    2026-04-23 03:00:38.877: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-23 03:20:19.096: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-23 10:40:21.536: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-23 15:14:28.471: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-24 02:59:48.749: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-24 08:27:41.938: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-24 14:49:18.407: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-24 20:15:43.629: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-25 03:06:57.027: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-25 18:17:53.240: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-26 03:07:05.147: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-26 15:43:45.285: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-27 03:00:09.187: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-27 09:53:11.348: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-27 15:24:12.704: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-27 20:50:03.387: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-28 03:01:16.394: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-28 09:10:06.075: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-28 15:28:56.321: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-28 19:05:49.664: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-29 03:00:20.271: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-29 09:53:33.535: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-29 15:14:25.249: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-29 19:14:52.510: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-30 02:59:58.136: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-30 09:50:00.146: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-30 14:46:31.922: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-04-30 22:27:40.983: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-01 02:59:53.103: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-01 11:29:16.039: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-01 16:09:17.286: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-01 19:34:49.225: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-02 03:06:32.580: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-02 18:42:22.813: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-02 22:03:57.507: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-03 01:20:51.668: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-03 02:59:11.078: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-03 10:09:43.701: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-03 13:36:55.759: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-03 19:03:50.583: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-04 03:06:58.026: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-04 09:35:59.523: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-04 15:13:05.698: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-04 18:53:13.707: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-05 03:01:00.317: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-05 11:03:47.368: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-05 16:29:02.254: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-05 21:23:31.342: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-06 03:00:02.248: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-06 09:17:32.187: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-06 15:06:16.810: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-06 21:01:06.628: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-07 03:04:40.502: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-07 08:48:01.324: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-07 17:47:12.239: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-07 23:07:48.366: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-08 03:06:25.634: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-08 10:31:05.859: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-08 18:19:01.986: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-09 09:42:52.631: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-09 14:01:56.124: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-09 20:09:03.014: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-10 03:02:01.623: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-10 11:41:49.000: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-10 21:14:45.314: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-11 00:40:02.635: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-11 02:57:47.846: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-11 08:22:15.833: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-11 13:57:18.619: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-11 17:53:15.038: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-12 02:57:45.805: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-12 09:59:29.805: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-12 16:41:21.421: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-13 00:10:45.335: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-13 02:58:30.593: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-13 08:59:24.391: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-13 15:07:21.761: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-13 20:42:38.885: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-14 02:58:05.000: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-14 03:22:36.744: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-14 17:07:55.407: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-14 23:12:32.559: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-15 02:59:04.841: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-15 03:09:30.161: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-15 12:14:59.135: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-15 18:27:09.314: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-16 03:00:25.146: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-16 12:42:56.681: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-16 16:28:28.587: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-16 22:05:56.175: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-17 02:59:40.989: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-17 12:38:49.857: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-17 20:44:18.833: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-18 02:59:56.649: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-18 10:31:27.946: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-18 17:32:17.548: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-19 00:02:33.669: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-19 02:58:47.498: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-19 11:21:20.520: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-19 16:17:16.512: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-19 22:42:43.291: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-20 03:04:28.552: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-20 09:26:42.620: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-20 14:20:33.155: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-20 20:24:11.670: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-21 02:59:44.062: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-21 08:43:00.171: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-21 11:43:04.848: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-21 16:16:59.442: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-22 03:02:33.481: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-22 11:40:27.500: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-22 18:58:03.553: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-22 23:23:43.663: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-23 03:01:43.338: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-23 12:23:04.273: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-23 20:12:07.667: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-24 02:59:02.339: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-24 10:45:16.141: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-24 16:38:33.867: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-25 02:57:45.118: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-25 09:23:30.728: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-25 15:15:39.321: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-25 18:38:20.548: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-26 02:57:52.497: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-26 08:42:28.755: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-26 14:53:41.268: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-26 14:58:16.414: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-27 05:56:28.230: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-27 09:57:29.401: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-27 14:56:01.050: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-27 20:02:29.805: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-28 02:59:31.240: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-28 06:49:52.108: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-28 13:05:18.303: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-29 03:03:09.591: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-29 11:55:33.183: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-29 15:23:26.716: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-29 19:55:54.664: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-30 03:02:25.243: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-30 13:31:49.159: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-30 17:51:40.346: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-30 23:39:45.925: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-31 03:00:37.233: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-31 12:38:58.373: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-05-31 18:53:42.495: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-01 02:59:14.153: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-01 08:07:05.091: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-01 12:27:19.097: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-01 17:23:49.196: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-02 02:58:07.336: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-02 09:45:53.504: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-02 17:30:07.800: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-02 20:30:07.926: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-03 02:58:24.297: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-03 08:51:16.496: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-03 14:46:00.099: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-03 19:35:20.653: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-04 03:02:53.742: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-04 03:25:18.793: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-04 12:16:59.161: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-04 19:12:11.644: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-05 02:59:49.686: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-05 10:49:40.359: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-05 13:54:59.204: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-05 15:09:27.182: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-06 02:58:10.187: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-06 11:59:15.852: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-06 18:44:42.074: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-06 22:08:25.838: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-07 03:03:37.895: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-07 12:16:04.940: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-07 16:32:47.740: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-07 23:31:18.687: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-08 02:57:56.475: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-08 11:06:40.315: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-08 14:41:29.812: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-08 14:58:57.481: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-09 03:02:50.112: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-09 08:53:08.093: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-09 13:19:29.017: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-09 15:06:32.377: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-10 03:06:16.087: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-10 12:47:20.817: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-10 15:47:20.942: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-10 16:49:47.121: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-10 19:49:47.385: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-10 22:57:50.089: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-11 03:04:25.562: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-11 03:16:16.337: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-11 12:42:17.085: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-11 15:42:17.167: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-12 03:00:52.019: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-12 09:34:53.229: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-12 13:05:39.225: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-12 18:00:10.510: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-12 20:21:26.294: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-13 00:57:32.531: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-13 02:58:03.735: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-13 11:59:43.728: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-13 15:22:36.844: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-13 18:22:37.079: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-14 03:07:19.136: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-14 12:51:51.109: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-14 16:24:02.500: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-14 22:32:39.113: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-15 02:59:44.969: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-15 07:34:38.563: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-15 13:26:23.995: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-15 18:07:49.673: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-16 02:58:25.038: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-16 07:59:29.967: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-16 16:04:07.947: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-16 19:21:28.059: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-17 02:58:22.050: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-17 09:52:22.778: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-17 15:39:57.775: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-17 19:42:04.593: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-18 02:59:26.038: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-18 12:28:12.579: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-18 16:46:26.850: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-18 22:52:22.963: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-19 02:58:57.517: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-19 06:06:41.096: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-19 12:30:36.068: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-19 16:25:32.025: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-20 03:03:06.270: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-20 14:30:35.858: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-20 20:09:17.882: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-20 23:14:09.788: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-21 03:01:23.227: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-21 11:48:08.164: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-21 21:48:32.471: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-22 01:37:03.843: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-22 03:00:13.888: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-22 11:50:59.222: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-22 15:00:38.935: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-22 21:25:14.924: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-23 03:02:01.207: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-23 11:00:08.919: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-23 15:08:14.926: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-23 21:34:25.291: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-24 02:59:07.665: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-24 14:56:57.596: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-24 21:05:54.317: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-25 01:18:32.039: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-25 03:01:04.946: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-25 12:46:38.911: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-25 18:51:41.339: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-25 23:45:06.223: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-26 03:02:11.461: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-26 11:08:02.199: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-26 14:08:04.016: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-26 18:20:19.802: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-27 02:59:54.046: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-27 13:42:05.035: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-27 22:41:53.578: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-28 02:58:26.257: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-28 11:57:00.463: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-28 17:08:44.241: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-28 22:09:09.630: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-29 02:59:14.340: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-29 12:53:51.871: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-29 18:30:10.842: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-29 23:10:01.353: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-30 02:59:05.570: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-30 11:31:08.269: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-30 14:31:08.629: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-06-30 18:26:48.438: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-01 03:06:51.254: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-01 12:11:32.225: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-01 17:45:52.532: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-01 21:49:49.761: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-02 02:58:05.131: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-02 12:44:45.143: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-02 16:13:37.819: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-02 19:47:56.272: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-03 02:58:32.343: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-03 09:04:13.305: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-03 14:55:04.074: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-03 21:01:55.252: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-04 02:58:13.754: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-04 08:39:25.800: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-04 16:13:00.163: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-04 21:35:10.100: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-05 03:26:19.580: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-05 13:40:08.465: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-05 17:24:18.601: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-05 23:13:16.077: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-06 11:48:08.226: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-06 14:52:30.567: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-06 18:15:00.092: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-06 23:06:52.086: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-07 02:59:24.627: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-07 10:59:55.772: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-07 13:59:55.938: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-07 19:07:26.730: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-08 03:00:06.013: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-08 12:28:09.572: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-08 15:28:09.736: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-08 20:01:55.224: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-09 02:58:18.874: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-09 13:09:26.140: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-09 16:42:43.884: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-09 23:52:51.109: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-10 02:57:57.324: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-10 03:08:47.947: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-10 11:00:49.844: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-10 14:39:10.410: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-11 02:59:15.510: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-11 12:43:32.347: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-11 20:22:58.296: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-11 23:52:32.488: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-12 02:59:26.706: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-12 08:50:58.004: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-12 15:55:37.151: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-12 21:00:46.091: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-13 02:59:08.091: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-13 09:46:44.019: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-13 13:02:37.927: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-13 17:05:58.730: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-14 03:00:03.885: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-14 10:47:45.417: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-14 15:00:39.196: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-14 19:55:01.427: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-15 02:57:48.799: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-15 11:36:21.255: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-15 14:58:20.375: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-15 19:01:19.845: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-16 02:59:06.581: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-16 13:04:05.588: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-16 18:34:32.205: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-17 00:54:16.366: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-17 02:58:05.900: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-17 11:54:27.842: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-17 16:40:56.256: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-17 22:50:44.142: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-18 02:58:08.820: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-18 11:54:33.928: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-18 15:40:57.673: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-18 22:58:18.917: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-19 02:58:05.546: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-19 11:49:34.018: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-19 15:30:02.549: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-19 20:37:41.072: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-20 02:58:38.979: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-20 11:32:19.196: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-20 14:47:02.040: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-20 19:27:47.990: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-21 02:59:01.958: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-21 12:21:35.578: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-21 17:05:30.218: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-21 21:34:47.735: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-22 00:17:29.862: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-22 02:58:50.522: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-22 11:15:35.344: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-22 14:15:35.398: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-22 15:08:16.170: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-23 02:58:45.199: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-23 10:48:08.777: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-23 15:10:44.866: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-23 20:57:35.510: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-24 02:58:23.821: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-24 06:52:27.236: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-24 09:57:55.351: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-24 10:08:01.041: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-24 14:29:01.035: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-24 20:15:41.914: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-25 02:59:18.820: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-25 11:18:26.625: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-25 15:36:13.530: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-25 21:58:19.483: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-26 02:58:14.770: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-26 11:41:16.611: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-26 16:05:59.776: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-26 21:24:31.308: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-28 02:58:52.140: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-28 11:30:39.676: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-28 18:34:09.933: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-28 22:12:51.987: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-29 11:33:45.194: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-29 14:51:56.092: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-29 17:51:56.352: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-29 22:27:39.877: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-30 02:58:35.442: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-30 11:47:45.462: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-30 15:13:28.206: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-30 21:10:21.107: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-31 02:58:12.834: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-31 10:34:41.406: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-31 16:07:49.477: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-07-31 23:07:58.081: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-01 02:58:04.499: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-01 12:29:19.583: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-01 19:53:13.396: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-02 01:07:33.146: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-02 02:58:03.462: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-02 10:31:55.578: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-02 15:07:41.784: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-02 20:58:22.200: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-03 02:59:41.185: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-03 09:42:33.715: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-03 14:18:16.939: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-03 15:01:16.420: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-04 02:59:58.872: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-04 11:30:54.766: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-04 16:07:49.105: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-04 20:49:58.676: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-05 02:58:04.479: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-05 08:41:23.290: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-05 11:53:36.453: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-05 16:38:43.246: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-12 03:03:26.713: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-12 08:50:05.565: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-12 14:27:50.082: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-12 15:06:27.512: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-13 03:03:53.603: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-13 08:28:47.585: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-13 15:24:54.374: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-13 18:25:45.391: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-18 03:03:42.800: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-18 09:23:49.222: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-18 13:59:00.434: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-18 18:08:44.846: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-19 02:58:00.006: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-19 09:01:09.555: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-19 12:19:59.551: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-19 17:30:33.657: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-20 03:03:35.937: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-20 03:14:57.314: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-20 08:36:56.893: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-20 12:06:11.625: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-21 02:59:46.907: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-21 09:14:25.200: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-21 13:10:35.557: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-21 18:50:55.888: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-22 03:02:21.468: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-22 13:43:55.816: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-22 21:21:11.023: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-23 02:58:56.818: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-23 09:04:34.453: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-23 13:56:56.875: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-23 19:25:45.718: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-24 02:59:14.674: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-24 07:38:02.642: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-24 12:42:46.544: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-24 18:11:33.225: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-25 02:59:01.647: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-25 09:05:57.487: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-25 12:11:09.867: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-25 16:57:51.125: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-26 02:59:18.043: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-26 06:49:05.055: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-26 10:23:02.063: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-26 16:06:59.114: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-27 02:58:22.963: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-27 08:33:16.304: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-27 11:45:56.497: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-27 14:49:44.704: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-29 02:59:55.116: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-29 12:22:14.807: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-29 18:58:08.614: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-29 22:49:40.170: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-30 02:57:58.536: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-30 09:08:35.675: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-30 12:54:14.416: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-30 19:24:25.060: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-31 02:59:09.997: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-31 06:58:09.528: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-31 12:33:03.569: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-08-31 16:05:12.597: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-01 02:59:09.497: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-01 07:12:52.173: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-01 11:05:15.918: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-01 14:59:14.407: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-02 02:58:01.175: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-02 08:24:36.750: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-02 14:06:11.663: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-02 17:16:53.384: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-03 02:58:12.443: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-03 06:47:46.485: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-03 10:36:34.268: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-03 14:58:21.083: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-04 03:02:22.534: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-04 09:08:59.316: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-04 12:57:32.976: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-04 16:40:05.378: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-05 02:59:51.267: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-05 11:42:03.191: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-05 15:23:30.131: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-05 19:26:29.508: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-06 02:59:09.538: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-06 08:39:08.768: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-06 15:02:34.345: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-06 21:55:54.683: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-07 02:58:07.392: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-07 06:39:51.568: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-07 14:26:53.518: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-07 21:48:25.803: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-08 02:59:10.672: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-08 09:08:23.187: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-08 11:21:00.022: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-08 15:40:03.797: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-08 19:08:16.652: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-08 23:02:40.796: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-09 02:59:16.544: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-09 06:30:07.539: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-09 10:18:30.085: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-09 15:01:47.679: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-10 02:59:20.300: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-10 06:50:03.015: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-10 11:12:13.478: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-10 16:50:16.041: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-12 02:57:58.884: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-12 03:08:07.406: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-12 12:07:19.233: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-12 17:47:06.267: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-13 02:58:59.235: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-13 09:02:04.836: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-13 14:16:42.742: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-13 19:04:33.658: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-14 05:38:14.997: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-14 10:15:41.801: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-14 14:15:45.195: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-14 19:23:08.708: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-15 02:58:17.984: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-15 06:47:48.503: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-15 11:23:33.363: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-15 15:55:29.333: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-16 02:59:19.319: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-16 07:59:00.460: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-16 11:32:16.795: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-16 17:51:54.911: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-17 02:59:22.105: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-17 06:38:51.369: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-17 12:06:09.555: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-17 17:41:36.615: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-18 02:59:04.023: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-18 08:01:23.009: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-18 11:31:53.031: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-18 14:39:47.714: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-19 02:59:12.504: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-19 06:27:26.263: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-19 12:13:10.568: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-19 19:27:12.835: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-20 02:59:13.649: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-20 09:28:39.287: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-20 17:31:08.480: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-20 23:38:35.708: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-21 02:58:05.977: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-21 07:11:40.044: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-21 11:24:14.970: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-21 16:00:56.742: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-22 02:58:59.192: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-22 06:47:37.881: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-22 10:50:06.072: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-22 14:43:39.696: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-23 02:58:24.504: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-23 07:17:15.918: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-23 11:13:53.544: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-23 16:14:30.533: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-24 02:58:19.655: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-24 06:32:02.735: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-24 10:58:00.404: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-24 15:04:49.826: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-25 03:06:31.209: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-25 09:11:16.521: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-25 13:06:14.116: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-25 17:03:54.769: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-26 02:58:09.364: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-26 09:07:45.415: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-26 15:07:15.525: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-26 22:03:19.316: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-27 02:59:01.367: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-27 09:32:36.705: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-27 16:30:35.983: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-27 21:50:55.168: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-28 02:58:51.666: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-28 06:30:07.810: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-28 13:01:40.786: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-28 17:10:46.537: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-29 03:06:25.370: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-29 10:35:19.946: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-29 15:58:19.028: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-29 19:57:52.954: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-30 03:06:08.525: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-30 09:43:41.446: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-30 15:12:07.973: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-09-30 19:39:13.200: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-01 03:02:18.305: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-01 09:22:52.478: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-01 14:58:40.337: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-01 19:08:05.341: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-02 02:58:18.244: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-02 08:15:05.888: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-02 11:15:06.089: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-02 16:01:34.088: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-03 03:04:33.162: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-03 12:54:15.208: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-03 17:52:45.799: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-03 22:54:14.158: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-04 03:07:21.503: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-04 10:20:45.506: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-04 15:02:40.002: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-04 19:34:59.166: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-05 02:59:01.690: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-05 06:33:01.537: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-05 13:23:03.152: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-05 17:26:34.488: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-06 03:06:16.331: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-06 11:28:36.543: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-06 15:37:36.434: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-06 20:00:45.408: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-07 02:59:55.046: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-07 07:04:01.980: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-07 11:41:41.719: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-07 16:38:26.208: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-08 03:03:07.488: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-08 08:08:32.094: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-08 12:36:06.043: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-08 17:29:48.699: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-09 02:58:42.733: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-09 10:19:48.999: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-09 13:42:32.981: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-09 18:02:50.330: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-10 02:59:02.173: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-10 09:31:33.100: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-10 14:48:07.958: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-10 18:41:23.818: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-11 02:58:37.811: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-11 08:57:13.462: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-11 13:47:38.725: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-11 19:20:12.639: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-12 10:28:45.522: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-12 10:38:52.205: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-12 15:07:14.495: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-12 22:35:57.804: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-13 02:59:07.813: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-13 06:48:59.450: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-13 10:59:28.961: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-13 15:46:14.883: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-14 02:58:55.024: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-14 06:51:34.367: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-14 13:01:38.525: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-14 14:59:04.176: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-16 03:03:03.861: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-16 09:30:39.073: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-16 12:43:07.906: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-16 15:52:27.374: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-17 02:58:05.653: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-17 09:34:43.420: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-17 16:01:16.289: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-18 00:03:45.627: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-18 02:58:44.153: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-18 11:12:04.053: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-18 17:31:24.244: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-18 22:57:53.134: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-19 03:03:24.086: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-19 09:52:02.258: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-19 17:55:17.412: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-19 22:14:41.676: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-20 02:57:41.373: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-20 06:56:15.900: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-20 13:09:39.149: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-20 16:22:52.120: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-21 02:57:52.545: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-21 06:52:41.999: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-21 10:17:48.047: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-21 15:29:45.459: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-21 18:43:03.516: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-21 23:20:41.189: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-22 02:58:41.330: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-22 06:41:04.673: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-22 11:26:43.769: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-22 15:05:38.260: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-23 02:58:30.935: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-23 03:08:37.144: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-23 08:30:28.176: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-23 11:30:28.449: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-24 02:58:40.976: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-24 08:27:59.610: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-24 15:08:05.477: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-24 19:46:58.003: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-25 02:58:17.191: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-25 11:19:20.560: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-25 16:03:59.308: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-25 20:07:28.144: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-26 02:58:58.492: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-26 07:22:45.677: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-26 10:56:57.729: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-26 15:28:48.325: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-27 02:58:14.336: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-27 06:36:16.722: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-27 10:22:10.712: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-27 14:24:14.890: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-28 02:57:43.217: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-28 08:32:10.408: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-28 11:47:05.788: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-28 15:58:37.807: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-29 02:58:06.018: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-29 06:52:06.435: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-29 11:07:21.878: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-29 16:55:49.557: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-31 02:59:30.269: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-31 13:17:27.588: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-10-31 16:31:12.149: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-01 01:14:00.421: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-01 03:03:06.361: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-01 12:19:23.308: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-01 16:16:04.620: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-01 21:57:37.523: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-02 02:58:43.534: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-02 05:58:48.287: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-02 08:58:48.536: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-02 12:43:29.326: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-03 02:58:51.528: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-03 10:18:46.515: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-03 15:00:29.842: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-03 19:50:02.549: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-04 02:58:56.544: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-04 06:52:35.089: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-04 10:51:56.071: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-04 17:55:48.912: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-05 02:59:06.934: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-05 07:08:24.704: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-05 10:59:35.012: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-05 16:21:02.569: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-06 02:58:40.774: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-06 08:00:35.305: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-06 11:21:03.465: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-06 14:31:54.929: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-07 02:59:14.652: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-07 10:35:08.440: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-07 16:08:54.902: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-07 21:31:59.338: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-08 00:50:47.792: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-08 02:57:59.976: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-08 08:25:19.199: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-08 13:59:27.262: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-08 18:42:39.182: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-09 02:57:56.203: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-09 07:49:03.336: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-09 11:56:56.495: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-09 14:58:03.215: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-10 02:57:53.621: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-10 07:10:30.536: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-10 10:25:06.527: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-10 15:10:10.207: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-11 02:58:05.952: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-11 06:54:14.327: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-11 13:06:39.835: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-11 17:55:05.304: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-12 02:58:44.874: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-12 03:08:50.886: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-12 07:23:35.124: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-12 16:33:12.820: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-13 02:59:25.206: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-13 09:25:42.530: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-13 13:54:55.803: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-13 17:52:00.895: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-14 02:58:39.987: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-14 09:13:13.396: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-14 18:30:06.495: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-14 23:36:31.251: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-16 02:58:07.725: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-16 06:17:16.568: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-16 10:35:23.509: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-16 15:32:18.364: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-17 02:59:34.756: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-17 03:26:15.431: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-17 09:06:53.751: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-17 12:53:18.935: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-18 02:57:59.004: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-18 07:32:46.005: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-18 11:24:42.018: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-18 16:59:51.441: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-19 03:03:24.584: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-19 09:25:19.768: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-19 12:31:11.092: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-19 16:07:09.036: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-20 02:58:03.579: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-20 08:31:50.851: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-20 17:08:42.592: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-21 03:07:02.049: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-21 12:45:36.209: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-22 02:50:14.839: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-22 02:59:06.810: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-22 13:32:00.978: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-22 18:35:41.983: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-22 23:19:34.526: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-23 02:58:56.255: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-23 07:13:14.151: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-23 10:51:15.753: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-23 14:59:01.523: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-24 02:58:19.800: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-24 07:08:14.470: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-24 11:25:14.901: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-24 15:45:17.352: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-25 02:57:49.736: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-25 08:28:00.759: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-25 12:01:40.687: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+    2026-11-25 16:38:33.185: PackageFeature_FoldablePackagePolicy_2026032601_false
+      Invalid!
+      line: 504
+
+  PolicyControl.sImmersiveStatusFilter=null
+  PolicyControl.sImmersiveNavigationFilter=null
+  ExtraDisplayPolicy=com.android.server.wm.CoverPolicy$CoverDisplayPolicy@4088a7f
+WINDOW MANAGER TRACE (dumpsys window trace)
+Status: Disabled
+Sessions logging 'on frame': 0
+Sessions logging 'on transaction': 0
+
+Deprecated legacy command. Use Perfetto commands instead.
+WINDOW MANAGER HIGH REFRESH RATE BLACKLIST (dumpsys window refresh)
+High Refresh Rate Denylist
+  Packages:
+INSTALLED PACKAGES HAVING APP-SPECIFIC CONFIGURATIONS
+Current user ID : 0
+
+    PackageName : com.arlosoft.macrodroid
+        NightMode : null
+        Locales : [pt_BR]
+
+    PackageName : com.Slack
+        NightMode : null
+        Locales : [pt_BR]
+
+    PackageName : br.com.intermedium
+        NightMode : null
+        Locales : [pt_BR]
+
+    PackageName : com.google.android.apps.maps
+        NightMode : 32
+        Locales : null
+
+    PackageName : com.burockgames.timeclocker
+        NightMode : null
+        Locales : [pt_BR]
+
+    PackageName : com.canva.editor
+        NightMode : null
+        Locales : [pt_BR]
+
+    PackageName : com.google.android.youtube
+        NightMode : 32
+        Locales : null
+WINDOW MANAGER CONSTANTS (dumpsys window constants):
+  system_gesture_exclusion_log_debounce_millis=1500
+  system_gesture_exclusion_limit_dp=200
+  system_gestures_excluded_by_pre_q_sticky_immersive=false
+  ignore_activity_orientation_request_screens=none
+
+SystemPerformanceHinter:
+  Active sessions (0):
+TrustedPresentationListenerController:
+  Active unique listeners (0):
+SensitiveContentPackages:
+  Packages that should block screen capture (0):
+ScreenRecordingCallbackController:
+  Registered callbacks:
+  Last invoked states:
+BackgroundActivityStartNotifier state:
+=====================================
+  mFullFeatureEnabled: true
+  mScreenOn: false
+  mScreenLocked: true
+Class State:
+  mLastNotifyTime: 0 (never)
+  mLastNotifyPackage: null
+  mIsSdhmsPackageLimitReached: false
+  mPackageMap size: 0
+
+Configuration:
+  SUSPICIOUS_TRIGGER_WINDOW_MINUTES: 5
+  SUSPICIOUS_TIMEOUT_HOURS: 1
+  MAX_DEFAULT_COUNT: 5
+  MAX_JUDGE_COUNT: 3
+
+Allowed Package Lists:
+  ALLOWED_PACKAGE_PREFIXES count: 4
+  ALLOWED_PACKAGE_INFIXES count: 1
+  ALLOWED_PACKAGE_NAMES count: 9
+
+Package Statistics:
+  DEFAULT: 0
+  SUSPICIOUS: 0
+  WAITING_JUDGE: 0
+  TIMEOUT: 0
+  MALICIOUS: 0
+  EXEMPTED: 0
+  Total: 0
+
+No packages in map
+  mScaVersion: 1.1
+  mExemptPackageBySCA size: 9
+  mExemptPackageBySCA packages:
+    com.enpsystem.drv.texi
+    br.com.zetabit.ios_standby
+    com.aintel.driver.bucheon
+    com.inavimobility.taxi.driver
+    com.mmguardian.childapp
+    com.aintel.driver.grgi
+    me.com.easytaxista
+    com.ibragunduz.applockpro
+    com.truecaller
+=====================================

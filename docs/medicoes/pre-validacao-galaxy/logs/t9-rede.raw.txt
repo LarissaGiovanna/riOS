@@ -1,0 +1,44 @@
+### T9 2026-11-27T23:00:25-03:00
+== 1) ping 1.1.1.1 (default: WiFi)
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=56 time=85.7 ms
+64 bytes from 1.1.1.1: icmp_seq=2 ttl=56 time=64.8 ms
+64 bytes from 1.1.1.1: icmp_seq=3 ttl=56 time=68.0 ms
+
+--- 1.1.1.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 64.880/72.874/85.735/9.188 ms
+== 2) ping por nome (DNS) google.com
+PING google.com (142.251.132.238) 56(84) bytes of data.
+64 bytes from gru14s46-in-f14.1e100.net (142.251.132.238): icmp_seq=1 ttl=110 time=272 ms
+64 bytes from gru14s46-in-f14.1e100.net (142.251.132.238): icmp_seq=2 ttl=110 time=75.8 ms
+
+--- google.com ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1000ms
+== 3) adb reverse (celular -> host)
+8899
+reverse_list:
+UsbFfs tcp:8899 tcp:8899
+
+-- device acessa 127.0.0.1:8899 (toybox wget):
+toybox: Unknown command wget (see "toybox --help")
+-- fallback nc:
+-- host recebeu:
+0
+-- apos remover reverse:
+toybox: Unknown command wget (see "toybox --help")
+== 4) adb forward (host -> celular)
+8901
+forward_list:
+RQCYA052H2X tcp:8901 tcp:8901
+
+-- host acessa 127.0.0.1:8901:
+T9-forward-ok
+== 5) tethering USB (opcional)
+usb_functions=mtp
+interfaces_host_antes=lo eno1 
+NOTA: rndis nao foi ativado para nao derrubar o link adb (risco igual ao adb_enabled).
+== estado final
+overlay=null scrcpy=0 wake=mWakefulness=Awake
+reverse=1 forward=1
+### FIM 2026-11-27T23:00:33-03:00

@@ -595,3 +595,163 @@ Guardar em `docs/fotos/` com estes nomes:
 - [x] Nenhum "n/d" sem justificativa
 
 A revisão do P4 é feita **via Pull Request no GitHub**, e não neste documento.
+
+---
+
+## 14. Pré-validação no Galaxy (bancada secundária Mint)
+
+> **Não é a bancada Void/1015BX.** Esta seção registra a *bancada secundária*: um host
+> Linux Mint 22.3 com X em `:0` (1360x768), usado para pré-validar o runtime contra o
+> Galaxy S24 **antes** de levar a imagem para o netbook 1015BX descrito nas seções 1–13.
+> Os números das seções anteriores continuam sendo os da bancada oficial. Nada aqui foi
+> coletado no Void nem no Eee PC.
+
+Coleta feita em **2026-11-25T22:21:15-03:00** (host com NTP ativo, fuso `America/Recife`).
+Dados estruturados em
+[`medicoes/pre-validacao-galaxy/device.json`](medicoes/pre-validacao-galaxy/device.json);
+saídas cruas em [`medicoes/pre-validacao-galaxy/raw-baseline.txt`](medicoes/pre-validacao-galaxy/raw-baseline.txt).
+
+**Host (bancada secundária)**
+
+```
+$ uname -a
+Linux larissa-linux-B450 7.0.0-43-generic #43~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Sat Oct 31 06:52:47 UTC 2 x86_64 GNU/Linux
+
+$ cat /etc/os-release | head -5
+NAME="Linux Mint"
+VERSION="22.3 (Zena)"
+ID=linuxmint
+ID_LIKE="ubuntu debian"
+PRETTY_NAME="Linux Mint 22.3"
+
+$ xrandr --current | head -2
+Screen 0: minimum 320 x 200, current 1360 x 768, maximum 16384 x 16384
+HDMI-A-0 connected primary 1360x768+0+0 (normal left inverted right x axis y axis) 344mm x 194mm
+```
+
+**Ferramentas**
+
+```
+$ adb version
+Android Debug Bridge version 1.0.41
+Version 34.0.4-debian
+Installed as /usr/lib/android-sdk/platform-tools/adb
+Running on Linux 7.0.0-43-generic (x86_64)
+
+$ scrcpy --version
+scrcpy 5.0 <https://github.com/Genymobile/scrcpy>
+
+Dependencies (compiled / linked):
+ - SDL: 3.4.18 / 3.4.18
+ - libavcodec: 63.1.102 / 63.1.102
+ - libavformat: 63.1.102 / 63.1.102
+ - libavutil: 61.1.102 / 61.1.102
+ - libavdevice: 63.1.102 / 63.1.102
+ - libusb: - / 1.0.30
+```
+
+> `adb` desta bancada é **34.0.4-debian**, não o 36.0.1 do §8 — versão diferente, mesmo
+> protocolo. O `scrcpy` 5.0 oficial foi instalado em `~/.local/bin/scrcpy`
+> (symlink para `~/.local/share/scrcpy-5.0/scrcpy`), a partir do tarball
+> `scrcpy-linux-x86_64-v5.0.tar.gz`.
+>
+> SHA-256 do tarball (gravado em `build/VERSIONS.lock`):
+> ```
+> f052ad9eb981879e8c5f066c5ef122b39b6c9853b383d6497219030e6549baed  scrcpy-linux-x86_64-v5.0.tar.gz
+> ```
+>
+> Flags exigidas confirmadas em `scrcpy --help` (saída completa em
+> `medicoes/pre-validacao-galaxy/scrcpy-5.0-help.txt`): `--new-display`,
+> `--render-driver`, `--max-fps`, `--video-bit-rate`, `--no-audio`,
+> `--turn-screen-off`, `--keep-active`, `--keyboard`, `--mouse`.
+
+**Aparelho**
+
+```
+$ adb devices -l
+List of devices attached
+RQCYA052H2X            device usb:3-1 product:e1sxxx model:SM_S921B device:e1s transport_id:1
+
+$ adb shell getprop ro.product.model
+SM-S921B
+$ adb shell getprop ro.product.device
+e1s
+$ adb shell getprop ro.build.version.release
+17
+$ adb shell getprop ro.build.version.sdk
+37
+$ adb shell getprop ro.build.version.oneui
+90000
+$ adb shell getprop ro.build.display.id
+CP2A.260605.016.S921BXXSIEZJ1
+```
+
+**Tela**
+
+```
+$ adb shell wm size
+Physical size: 1080x2340
+
+$ adb shell wm density
+Physical density: 480
+```
+
+**Bateria** (recorte de `dumpsys battery`)
+
+```
+  USB powered: true
+  AC powered: false
+  level: 83
+  scale: 100
+  status: 4
+  health: 2
+  voltage: 4119
+  temperature: 318
+```
+
+**Keyguard**
+
+```
+$ adb shell dumpsys window | grep -E 'isKeyguardShowing|mCurrentFocus'
+  mCurrentFocus=Window{c551721 u0 com.android.settings/com.android.settings.SubSettings}
+  isKeyguardShowing=false
+
+$ adb shell dumpsys trust | head -2
+Trust manager state:
+ User "CowgonClock" (id=0, flags=0x4c13) (current): trustState=UNTRUSTED, trustManaged=0, deviceLocked=0, ...
+```
+
+> Aparelho desbloqueado e interativo (`mWakefulness=Awake`) na coleta. O nome de usuário
+> do aparelho apareceu no `dumpsys trust` e foi mantido apenas no arquivo cru.
+
+**Teste de fumaça do runtime (sem root)**
+
+```
+$ RIOS_CONFIG="$PWD/etc/rios/config" \
+  RIOS_LOG_DIR="$PWD/docs/medicoes/pre-validacao-galaxy/logs" \
+  RIOS_STATE_DIR="/tmp/rios-state" runtime/rios-launch status
+riOS — status da sessão
+  Init...........: systemd
+  Daemon.........: parado
+  Estado.........: —
+  Aparelho.......: RQCYA052H2X (autorizado)
+  Android........: —
+  Resolução......: 1360x768
+  Método.........: —
+  scrcpy PID.....: —
+  Consumo........: —
+```
+
+```
+$ runtime/rios-session --check-config
+configuração válida: /media/larissa/Disco Local_SSD/backup disco e/cc/3-periodo/infra hard/dex-station/etc/rios/config
+```
+
+> Saídas gravadas em `medicoes/pre-validacao-galaxy/logs/`. A resolução `1360x768` é a do
+> monitor do host, lida via `xrandr` porque o daemon nunca rodou nesta bancada — o valor da
+> sessão só passa a vir do status depois de um `rios-launch start`. `Android: —` e
+> `Método: —` também são esperados com o daemon parado. O teste confirma apenas que a CLI
+> acha o aparelho autorizado e que o config é válido; **não** abre DeX.
+
+Todos os comandos `adb` desta seção foram serializados com
+`flock -w 1800 /tmp/rios-galaxy.lock`, porque o Galaxy é compartilhado com outros agentes.

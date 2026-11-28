@@ -1,0 +1,67 @@
+### UNLOCKED RAW 2026-11-25T22:25:14-03:00
+  mWakefulness=Awake
+mWakefulness=1
+    mKeyguardOccluded=false mPendingKeyguardOccluded=false
+  mSleeping=false mAllSleepTokens=[]
+    mShowingDream=false mDreamingLockscreen=false
+    mKeyguardOccluded=false mPendingKeyguardOccluded=false
+      showing=false
+      occluded=false
+      dreaming=false
+      deviceHasKeyguard=true
+      interactiveState=INTERACTIVE_STATE_AWAKE
+    mDexKeyguardOccluded=false mDexKeyguardOccludedChanged=false mPendingDexKeyguardOccluded=false
+### DAEMON --once UNLOCKED (start 2026-11-25T22:25:14-03:00)
+2026-11-25 22:25:14 [INFO] iniciando (init=systemd, config=/tmp/rios-t3-unlocked.config, pid=240037)
+2026-11-25 22:25:14 [INFO] método=auto resolução=auto dpi=160 fps=15 bitrate=4M
+2026-11-25 22:25:14 [INFO] estado=IDLE — aguardando celular
+2026-11-25 22:25:14 [INFO] tela de espera: Conecte o celular Samsung por USB
+2026-11-25 22:25:14 [INFO] estado=PREPARING — validando o aparelho e aplicando settings
+2026-11-25 22:25:15 [INFO] aparelho RQCYA052H2X — Android 17 (SDK 37)
+2026-11-25 22:25:15 [INFO] resolução da sessão: 1360x768 @ 160 DPI
+2026-11-25 22:25:15 [INFO] setting global aplicado: enable_freeform_support=1
+2026-11-25 22:25:15 [INFO] setting global aplicado: force_desktop_mode_on_external_displays=1
+2026-11-25 22:25:15 [INFO] setting global aplicado: enable_non_resizable_multi_window=1
+2026-11-25 22:25:15 [INFO] estado=RUNNING — método A (display virtual scrcpy --new-display)
+2026-11-25 22:25:15 [INFO] executando: scrcpy -s RQCYA052H2X --new-display=1360x768/160 --video-codec=h264 --video-bit-rate=4M --max-fps=15 --render-driver=software --turn-screen-off --keep-active --mouse=sdk --keyboard=sdk --no-audio
+### STATUS DURANTE (2026-11-25T22:25:40-03:00)
+STATE=RUNNING
+PID=240037
+INIT=systemd
+SERIAL=RQCYA052H2X
+ANDROID=17
+RESOLUTION=1360x768
+METHOD=A
+SCRCPY_PID=240186
+STARTED_AT=2026-11-25 22:25:14
+MESSAGE=Conecte o celular Samsung por USB
+UPDATED=2026-11-25 22:25:15
+### PROCESSOS
+    PID    PPID STAT     ELAPSED CMD
+ 240037  240003 S          00:26 bash runtime/rios-session --once
+240186 scrcpy -s RQCYA052H2X --new-display=1360x768/160 --video-codec=h264 --video-bit-rate=4M --max-fps=15 --render-driver=software --turn-screen-off --keep-active --mouse=sdk --keyboard=sdk --no-audio
+### ADB DEVICES DURANTE
+List of devices attached
+RQCYA052H2X            device usb:3-1 product:e1sxxx model:SM_S921B device:e1s transport_id:1
+
+### ENVIANDO TERM 2026-11-25T22:25:40-03:00
+2026-11-25 22:25:41 [INFO] cleanup: encerrando scrcpy e removendo overlay_display_devices
+2026-11-25 22:25:41 [INFO] cleanup concluído — voltando para IDLE
+2026-11-25 22:25:41 [INFO] daemon encerrado
+### DAEMON_EXIT=0 em 2026-11-25T22:25:41-03:00
+### STATUS FINAL
+STATE=IDLE
+PID=240037
+INIT=systemd
+SERIAL=
+ANDROID=
+RESOLUTION=1024x600
+METHOD=
+SCRCPY_PID=
+STARTED_AT=2026-11-25 22:25:14
+MESSAGE=Conecte o celular Samsung por USB
+UPDATED=2026-11-25 22:25:41
+### SCRCPY AINDA VIVO?
+nenhum
+### OVERLAY FINAL
+null

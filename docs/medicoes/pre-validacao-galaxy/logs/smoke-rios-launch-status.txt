@@ -1,0 +1,12 @@
+$ RIOS_CONFIG=/media/larissa/Disco Local_SSD/backup disco e/cc/3-periodo/infra hard/dex-station/etc/rios/config RIOS_LOG_DIR=/media/larissa/Disco Local_SSD/backup disco e/cc/3-periodo/infra hard/dex-station/docs/medicoes/pre-validacao-galaxy/logs RIOS_STATE_DIR=/tmp/rios-state runtime/rios-launch status
+riOS — status da sessão
+  Init...........: systemd
+  Daemon.........: parado
+  Estado.........: —
+  Aparelho.......: RQCYA052H2X (autorizado)
+  Android........: —
+  Resolução......: 1360x768
+  Método.........: —
+  scrcpy PID.....: —
+  Consumo........: —
+exit=0

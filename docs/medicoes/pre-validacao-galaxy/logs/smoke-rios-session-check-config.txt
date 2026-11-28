@@ -1,0 +1,3 @@
+$ runtime/rios-session --check-config
+configuração válida: /media/larissa/Disco Local_SSD/backup disco e/cc/3-periodo/infra hard/dex-station/etc/rios/config
+exit=0

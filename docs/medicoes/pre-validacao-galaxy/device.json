@@ -1,0 +1,67 @@
+{
+  "coleta": {
+    "data_hora_host": "2026-11-25T22:21:15-03:00",
+    "fuso_host": "America/Recife (-03)",
+    "host": "Linux Mint 22.3 (Zena), kernel 7.0.0-43-generic, X em :0, 1360x768",
+    "observacao": "Baseline da bancada secundaria (Mint). NAO e a bancada Void/1015BX."
+  },
+  "dispositivo": {
+    "serial": "RQCYA052H2X",
+    "state": "device",
+    "modelo": "SM-S921B",
+    "fabricante": "samsung",
+    "codename": "e1s",
+    "product_name": "e1sxxx",
+    "hardware": "s5e9945",
+    "abi": "arm64-v8a",
+    "android_release": "17",
+    "sdk": "37",
+    "one_ui": "90000",
+    "one_ui_legivel": "9.0",
+    "build_display_id": "CP2A.260605.016.S921BXXSIEZJ1",
+    "build_fingerprint": "samsung/e1sxxx/e1s:17/CP2A.260605.016/S921BXXSIEZJ1:user/release-keys",
+    "security_patch": "2026-10-05",
+    "data_hora_dispositivo": "2026-11-25T22:21:15-03:00",
+    "fuso_dispositivo": "America/Sao_Paulo"
+  },
+  "tela": {
+    "wm_size": "Physical size: 1080x2340",
+    "wm_density": "Physical density: 480"
+  },
+  "bateria": {
+    "level_percent": 83,
+    "status": 4,
+    "status_legivel": "FULL",
+    "health": 2,
+    "health_legivel": "GOOD",
+    "usb_powered": true,
+    "ac_powered": false,
+    "wireless_powered": false,
+    "voltage_mv": 4119,
+    "temperature_decicelsius": 318,
+    "charge_counter_uah": 3255320,
+    "technology": "Li-ion"
+  },
+  "keyguard": {
+    "isKeyguardShowing": false,
+    "deviceHasKeyguard": true,
+    "deviceLocked": false,
+    "strongAuthRequired": "0x0",
+    "wakefulness": "Awake",
+    "interactive_state": "INTERACTIVE_STATE_AWAKE",
+    "mCurrentFocus": "com.android.settings/com.android.settings.SubSettings",
+    "observacao": "Aparelho desbloqueado e interativo durante a coleta."
+  },
+  "ferramentas": {
+    "adb": {
+      "versao": "1.0.41 / 34.0.4-debian",
+      "caminho": "/usr/lib/android-sdk/platform-tools/adb"
+    },
+    "scrcpy": {
+      "versao": "5.0",
+      "caminho": "/home/larissa/.local/bin/scrcpy -> /home/larissa/.local/share/scrcpy-5.0/scrcpy",
+      "tarball": "scrcpy-linux-x86_64-v5.0.tar.gz",
+      "sha256": "f052ad9eb981879e8c5f066c5ef122b39b6c9853b383d6497219030e6549baed"
+    }
+  }
+}

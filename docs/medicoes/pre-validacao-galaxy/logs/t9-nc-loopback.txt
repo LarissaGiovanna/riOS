@@ -1,0 +1,7 @@
+A) loopback nc numa unica sessao adb:
+nc: bind: Address already in use
+B) reverse para python 0.0.0.0:8899:
+servidor host ok
+8899
+rules: UsbFfs tcp:8899 tcp:8899  
+http log: 127.0.0.1 - - [27/Nov/2026 23:04:53] "GET /t9.txt HTTP/1.1" 200 -

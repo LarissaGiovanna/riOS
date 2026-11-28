@@ -1,0 +1,29 @@
+### kill-server + devices fora do flock 2026-11-25T22:31:06-03:00
+rc=0
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+List of devices attached
+RQCYA052H2X            unauthorized usb:3-1 transport_id:1
+
+### DAEMON COM APARELHO NAO AUTORIZADO 2026-11-25T22:31:09-03:00
+2026-11-25 22:31:09 [INFO] iniciando (init=systemd, config=/media/larissa/Disco Local_SSD/backup disco e/cc/3-periodo/infra hard/dex-station/etc/rios/config, pid=246425)
+2026-11-25 22:31:09 [INFO] método=auto resolução=auto dpi=160 fps=15 bitrate=4M
+2026-11-25 22:31:09 [INFO] estado=IDLE — aguardando celular
+2026-11-25 22:31:09 [INFO] tela de espera: Conecte o celular Samsung por USB
+2026-11-25 22:31:09 [INFO] tela de espera: Autorize a depuração USB no celular
+2026-11-25 22:31:09 [INFO] daemon encerrado
+### EXIT=0 em 2026-11-25T22:31:09-03:00
+### STATUS:
+STATE=IDLE
+PID=246425
+INIT=systemd
+SERIAL=RQCYA052H2X
+ANDROID=
+RESOLUTION=1024x600
+METHOD=
+SCRCPY_PID=
+STARTED_AT=2026-11-25 22:31:09
+MESSAGE=Autorize a depuração USB no celular
+UPDATED=2026-11-25 22:31:09
+### WAIT-MESSAGE:
+Autorize a depuração USB no celular

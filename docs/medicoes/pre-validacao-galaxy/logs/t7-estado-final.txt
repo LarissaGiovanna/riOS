@@ -1,0 +1,5 @@
+DisplayDeviceInfo{"Tela integrada": uniqueId="local:4633128672291736003"
+--
+sem-scrcpy-server
+null
+mWakefulness=Awake

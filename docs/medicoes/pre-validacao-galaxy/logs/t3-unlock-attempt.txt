@@ -1,0 +1,54 @@
+### ANTES 2026-11-25T22:24:31-03:00
+  mWakefulness=Dozing
+mWakefulness=3
+    mKeyguardOccluded=false mPendingKeyguardOccluded=false
+    mShowingDream=false mDreamingLockscreen=true
+### ACAO: input keyevent 224 (WAKEUP)
+rc=0
+### ACAO: wm dismiss-keyguard
+rc=0
+### DEPOIS 2026-11-25T22:24:36-03:00
+  mWakefulness=Awake
+mWakefulness=1
+    mKeyguardOccluded=false mPendingKeyguardOccluded=false
+    mShowingDream=false mDreamingLockscreen=true
+### POLICY
+    mKeyguardOccluded=false mPendingKeyguardOccluded=false
+      showing=true
+      occluded=false
+      dreaming=false
+      deviceHasKeyguard=true
+      interactiveState=INTERACTIVE_STATE_AWAKE
+    mDexKeyguardOccluded=false mDexKeyguardOccludedChanged=false mPendingDexKeyguardOccluded=false
+### SWIPE (sem credencial) 2026-11-25T22:24:46-03:00
+rc=0
+    mKeyguardOccluded=false mPendingKeyguardOccluded=false
+    mShowingDream=false mDreamingLockscreen=false
+### SECURE/TRUST
+    mKeyguardOccluded=false mPendingKeyguardOccluded=false
+    KeyguardServiceDelegate
+      simSecure=false
+      deviceHasKeyguard=true
+    mDexKeyguardOccluded=false mDexKeyguardOccludedChanged=false mPendingDexKeyguardOccluded=false
+Trust manager state:
+ User "CowgonClock" (id=0, flags=0x4c13) (current): trustState=UNTRUSTED, trustManaged=0, deviceLocked=0, isActiveUnlockRunning=0, strongAuthRequired=0x0
+   Enabled agents:
+    com.google.android.gms/.auth.trustagent.GoogleTrustAgent
+     bound=1, connected=1, managingTrust=0, trusted=0
+    com.google.android.gms/.personalsafety.service.LockingTrustAgentService
+     bound=1, connected=1, managingTrust=0, trusted=0
+   Events:
+    #0  11-25 16:30:22.461 AgentConnected: agent=GoogleTrustAgent
+    #1  11-25 16:30:22.019 AgentConnected: agent=LockingTrustAgentService
+    #2  11-25 16:30:21.772 RevokeTrust: agent=LockingTrustAgentService
+    #3  11-25 16:30:21.768 RevokeTrust: agent=GoogleTrustAgent
+    #4  11-25 16:30:21.768 AgentDied: agent=LockingTrustAgentService
+    #5  11-25 16:30:21.768 AgentDied: agent=GoogleTrustAgent
+    #6  11-25 06:40:33.401 AgentConnected: agent=GoogleTrustAgent
+    #7  11-25 06:40:33.360 AgentConnected: agent=LockingTrustAgentService
+
+target service=10282/com.google.android.gms/.chimera.PersistentInternalBoundBrokerService@-2147483648
+connected=true
+### FOCUS
+  mCurrentFocus=Window{c551721 u0 com.android.settings/com.android.settings.SubSettings}
+  mFocusedApp=ActivityRecord{188915885 u0 com.android.settings/.SubSettings t6513}

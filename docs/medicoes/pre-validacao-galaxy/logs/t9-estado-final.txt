@@ -1,0 +1,11 @@
+overlay=null
+displays=1
+wake=mWakefulness=Awake
+keyguard=mDreamingLockscreen=false
+adb_enabled=1
+reverse=0 forward=0
+scrcpy=0
+devices:
+List of devices attached
+RQCYA052H2X	device
+

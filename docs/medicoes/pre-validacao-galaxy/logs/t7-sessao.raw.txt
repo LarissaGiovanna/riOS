@@ -1,0 +1,243 @@
+### T7 2026-11-27T22:53:01-03:00
+===== CENARIO b 22:53:01.746 cfg=/tmp/opencode/t7/config-b want=B
+  overlay_antes=null
+  transicoes (t relativo ao inicio):
+STATE=IDLE METHOD= 
+STATE=PREPARING METHOD= 
+STATE=FALLBACK_B METHOD=B 
+STATE=RUNNING METHOD=B 
+  durante: STATE=RUNNING METHOD=B 
+  overlay_durante=1024x600/160 displays=3
+  scrcpy_host=1
+0x07400033  0 larissa-linux-B450 SM-S921B
+  print=t7-b-overlay.png
+  pos-cleanup: overlay=null displays=1 scrcpy_host=0
+  --- log do daemon (b) ---
+   2026-11-27 22:53:01 [INFO] iniciando (init=systemd, config=/tmp/opencode/t7/config-b, pid=44247)
+   2026-11-27 22:53:01 [INFO] método=overlay resolução=1024x600 dpi=160 fps=15 bitrate=4M
+   2026-11-27 22:53:01 [INFO] estado=IDLE — aguardando celular
+   2026-11-27 22:53:01 [INFO] tela de espera: Conecte o celular Samsung por USB
+   2026-11-27 22:53:02 [INFO] estado=PREPARING — validando o aparelho e aplicando settings
+   2026-11-27 22:53:02 [INFO] aparelho RQCYA052H2X — Android 17 (SDK 37)
+   2026-11-27 22:53:02 [INFO] resolução da sessão: 1024x600 @ 160 DPI
+   2026-11-27 22:53:02 [INFO] setting global aplicado: enable_freeform_support=1
+   2026-11-27 22:53:02 [INFO] setting global aplicado: force_desktop_mode_on_external_displays=1
+   2026-11-27 22:53:02 [INFO] setting global aplicado: enable_non_resizable_multi_window=1
+   2026-11-27 22:53:02 [INFO] estado=FALLBACK_B — overlay_display_devices 1024x600/160
+   2026-11-27 22:53:02 [INFO] aplicando overlay_display_devices 1024x600/160
+   2026-11-27 22:53:02 [INFO] executando: scrcpy -s RQCYA052H2X --video-codec=h264 --video-bit-rate=4M --max-fps=15 --render-driver=software --turn-screen-off --keep-active --mouse=sdk --keyboard=sdk --no-audio
+   2026-11-27 22:53:17 [INFO] estado=RUNNING — fallback B ativo (overlay + espelho)
+   2026-11-27 22:53:24 [INFO] cleanup: encerrando scrcpy e removendo overlay_display_devices
+   2026-11-27 22:53:24 [INFO] cleanup concluído — voltando para IDLE
+   2026-11-27 22:53:24 [INFO] daemon encerrado
+===== CENARIO c 22:53:26.700 cfg=/tmp/opencode/t7/config-c want=C
+  overlay_antes=null
+  transicoes (t relativo ao inicio):
+STATE=IDLE METHOD= 
+STATE=PREPARING METHOD= 
+STATE=FALLBACK_C METHOD=C 
+STATE=RUNNING METHOD=C 
+  durante: STATE=RUNNING METHOD=C 
+  overlay_durante=null displays=2
+  scrcpy_host=1
+0x07400033  0 larissa-linux-B450 SM-S921B
+  print=t7-c-mirror.png
+  pos-cleanup: overlay=null displays=1 scrcpy_host=0
+  --- log do daemon (c) ---
+   2026-11-27 22:53:26 [INFO] iniciando (init=systemd, config=/tmp/opencode/t7/config-c, pid=45980)
+   2026-11-27 22:53:26 [INFO] método=mirror resolução=1024x600 dpi=160 fps=15 bitrate=4M
+   2026-11-27 22:53:26 [INFO] estado=IDLE — aguardando celular
+   2026-11-27 22:53:26 [INFO] tela de espera: Conecte o celular Samsung por USB
+   2026-11-27 22:53:26 [INFO] estado=PREPARING — validando o aparelho e aplicando settings
+   2026-11-27 22:53:27 [INFO] aparelho RQCYA052H2X — Android 17 (SDK 37)
+   2026-11-27 22:53:27 [INFO] resolução da sessão: 1024x600 @ 160 DPI
+   2026-11-27 22:53:27 [INFO] setting global aplicado: enable_freeform_support=1
+   2026-11-27 22:53:27 [INFO] setting global aplicado: force_desktop_mode_on_external_displays=1
+   2026-11-27 22:53:27 [INFO] setting global aplicado: enable_non_resizable_multi_window=1
+   2026-11-27 22:53:27 [INFO] estado=FALLBACK_C — espelho simples (sem --new-display)
+   2026-11-27 22:53:27 [INFO] executando: scrcpy -s RQCYA052H2X --video-codec=h264 --video-bit-rate=4M --max-fps=15 --render-driver=software --turn-screen-off --keep-active --mouse=sdk --keyboard=sdk --no-audio
+   2026-11-27 22:53:42 [INFO] estado=RUNNING — fallback C ativo (espelho simples)
+   2026-11-27 22:53:49 [INFO] cleanup: encerrando scrcpy e removendo overlay_display_devices
+   2026-11-27 22:53:49 [INFO] cleanup concluído — voltando para IDLE
+   2026-11-27 22:53:49 [INFO] daemon encerrado
+===== CENARIO a-stall 22:53:51.943 cfg=/tmp/opencode/t7/config-auto want=B
+  overlay_antes=null
+  transicoes (t relativo ao inicio):
+STATE=IDLE METHOD= 
+STATE=PREPARING METHOD= 
+STATE=RUNNING METHOD=A 
+STATE=IDLE METHOD= 
+STATE=PREPARING METHOD= 
+STATE=RUNNING METHOD=A 
+STATE=IDLE METHOD= 
+STATE=PREPARING METHOD= 
+STATE=RUNNING METHOD=A 
+STATE=IDLE METHOD= 
+STATE=PREPARING METHOD= 
+STATE=RUNNING METHOD=A 
+  durante: STATE=RUNNING METHOD=A 
+  overlay_durante=null displays=1
+  scrcpy_host=0
+  print=t7-a-falha-b.png
+  pos-cleanup: overlay=null displays=1 scrcpy_host=0
+  --- log do daemon (a-stall) ---
+   2026-11-27 22:53:52 [INFO] iniciando (init=systemd, config=/tmp/opencode/t7/config-auto, pid=47686)
+   2026-11-27 22:53:52 [INFO] método=auto resolução=1024x600 dpi=160 fps=15 bitrate=4M
+   2026-11-27 22:53:52 [INFO] estado=IDLE — aguardando celular
+   2026-11-27 22:53:52 [INFO] tela de espera: Conecte o celular Samsung por USB
+   2026-11-27 22:53:52 [INFO] estado=PREPARING — validando o aparelho e aplicando settings
+   2026-11-27 22:53:52 [INFO] aparelho RQCYA052H2X — Android 17 (SDK 37)
+   2026-11-27 22:53:52 [INFO] resolução da sessão: 1024x600 @ 160 DPI
+   2026-11-27 22:53:52 [INFO] setting global aplicado: enable_freeform_support=1
+   2026-11-27 22:53:52 [INFO] setting global aplicado: force_desktop_mode_on_external_displays=1
+   2026-11-27 22:53:52 [INFO] setting global aplicado: enable_non_resizable_multi_window=1
+   2026-11-27 22:53:52 [INFO] estado=RUNNING — método A (display virtual scrcpy --new-display)
+   2026-11-27 22:53:52 [INFO] executando: scrcpy -s RQCYA052H2X --new-display=1024x600/160 --video-codec=h264 --video-bit-rate=4M --max-fps=15 --render-driver=software --turn-screen-off --keep-active --mouse=sdk --keyboard=sdk --no-audio
+   2026-11-27 22:54:22 [INFO] scrcpy encerrou (PID 47904)
+   2026-11-27 22:54:23 [INFO] cleanup: encerrando scrcpy e removendo overlay_display_devices
+   2026-11-27 22:54:23 [INFO] cleanup concluído — voltando para IDLE
+   2026-11-27 22:54:23 [INFO] estado=IDLE — aguardando celular
+   2026-11-27 22:54:23 [INFO] tela de espera: Conecte o celular Samsung por USB
+   2026-11-27 22:54:23 [INFO] estado=PREPARING — validando o aparelho e aplicando settings
+   2026-11-27 22:54:23 [INFO] aparelho RQCYA052H2X — Android 17 (SDK 37)
+   2026-11-27 22:54:23 [INFO] resolução da sessão: 1024x600 @ 160 DPI
+   2026-11-27 22:54:23 [INFO] setting global aplicado: enable_freeform_support=1
+   2026-11-27 22:54:23 [INFO] setting global aplicado: force_desktop_mode_on_external_displays=1
+   2026-11-27 22:54:23 [INFO] setting global aplicado: enable_non_resizable_multi_window=1
+   2026-11-27 22:54:23 [INFO] estado=RUNNING — método A (display virtual scrcpy --new-display)
+   2026-11-27 22:54:23 [INFO] executando: scrcpy -s RQCYA052H2X --new-display=1024x600/160 --video-codec=h264 --video-bit-rate=4M --max-fps=15 --render-driver=software --turn-screen-off --keep-active --mouse=sdk --keyboard=sdk --no-audio
+   2026-11-27 22:54:53 [INFO] scrcpy encerrou (PID 50729)
+   2026-11-27 22:54:53 [INFO] cleanup: encerrando scrcpy e removendo overlay_display_devices
+   2026-11-27 22:54:53 [INFO] cleanup concluído — voltando para IDLE
+   2026-11-27 22:54:53 [INFO] estado=IDLE — aguardando celular
+   2026-11-27 22:54:53 [INFO] tela de espera: Conecte o celular Samsung por USB
+   2026-11-27 22:54:54 [INFO] estado=PREPARING — validando o aparelho e aplicando settings
+   2026-11-27 22:54:54 [INFO] aparelho RQCYA052H2X — Android 17 (SDK 37)
+   2026-11-27 22:54:54 [INFO] resolução da sessão: 1024x600 @ 160 DPI
+   2026-11-27 22:54:54 [INFO] setting global aplicado: enable_freeform_support=1
+   2026-11-27 22:54:54 [INFO] setting global aplicado: force_desktop_mode_on_external_displays=1
+   2026-11-27 22:54:54 [INFO] setting global aplicado: enable_non_resizable_multi_window=1
+   2026-11-27 22:54:54 [INFO] estado=RUNNING — método A (display virtual scrcpy --new-display)
+   2026-11-27 22:54:54 [INFO] executando: scrcpy -s RQCYA052H2X --new-display=1024x600/160 --video-codec=h264 --video-bit-rate=4M --max-fps=15 --render-driver=software --turn-screen-off --keep-active --mouse=sdk --keyboard=sdk --no-audio
+   2026-11-27 22:55:24 [INFO] scrcpy encerrou (PID 53629)
+   2026-11-27 22:55:24 [INFO] cleanup: encerrando scrcpy e removendo overlay_display_devices
+   2026-11-27 22:55:24 [INFO] cleanup concluído — voltando para IDLE
+   2026-11-27 22:55:24 [INFO] estado=IDLE — aguardando celular
+   2026-11-27 22:55:24 [INFO] tela de espera: Conecte o celular Samsung por USB
+   2026-11-27 22:55:25 [INFO] estado=PREPARING — validando o aparelho e aplicando settings
+   2026-11-27 22:55:25 [INFO] aparelho RQCYA052H2X — Android 17 (SDK 37)
+   2026-11-27 22:55:25 [INFO] resolução da sessão: 1024x600 @ 160 DPI
+   2026-11-27 22:55:25 [INFO] setting global aplicado: enable_freeform_support=1
+   2026-11-27 22:55:25 [INFO] setting global aplicado: force_desktop_mode_on_external_displays=1
+   2026-11-27 22:55:25 [INFO] setting global aplicado: enable_non_resizable_multi_window=1
+   2026-11-27 22:55:25 [INFO] estado=RUNNING — método A (display virtual scrcpy --new-display)
+   2026-11-27 22:55:25 [INFO] executando: scrcpy -s RQCYA052H2X --new-display=1024x600/160 --video-codec=h264 --video-bit-rate=4M --max-fps=15 --render-driver=software --turn-screen-off --keep-active --mouse=sdk --keyboard=sdk --no-audio
+   2026-11-27 22:55:32 [INFO] cleanup: encerrando scrcpy e removendo overlay_display_devices
+   2026-11-27 22:55:33 [INFO] cleanup concluído — voltando para IDLE
+   2026-11-27 22:55:33 [INFO] daemon encerrado
+===== CENARIO ab-fail 22:55:35.390 cfg=/tmp/opencode/t7/config-auto want=C
+  overlay_antes=null
+  transicoes (t relativo ao inicio):
+STATE=IDLE METHOD= 
+STATE=PREPARING METHOD= 
+STATE=FALLBACK_B METHOD=B 
+STATE=RUNNING METHOD=B 
+STATE=IDLE METHOD= 
+STATE=PREPARING METHOD= 
+STATE=FALLBACK_B METHOD=B 
+STATE=RUNNING METHOD=B 
+STATE=IDLE METHOD= 
+STATE=PREPARING METHOD= 
+STATE=RUNNING METHOD=A 
+STATE=FALLBACK_B METHOD=B 
+STATE=RUNNING METHOD=B 
+STATE=IDLE METHOD= 
+STATE=PREPARING METHOD= 
+STATE=FALLBACK_B METHOD=B 
+  durante: STATE=FALLBACK_B METHOD=B 
+  overlay_durante=1024x600/160 displays=2
+  scrcpy_host=0
+  print=t7-b-falha-c.png
+  pos-cleanup: overlay=null displays=1 scrcpy_host=0
+  --- log do daemon (ab-fail) ---
+   2026-11-27 22:55:35 [INFO] iniciando (init=systemd, config=/tmp/opencode/t7/config-auto, pid=56777)
+   2026-11-27 22:55:35 [INFO] método=auto resolução=1024x600 dpi=160 fps=15 bitrate=4M
+   2026-11-27 22:55:35 [INFO] estado=IDLE — aguardando celular
+   2026-11-27 22:55:35 [INFO] tela de espera: Conecte o celular Samsung por USB
+   2026-11-27 22:55:35 [INFO] estado=PREPARING — validando o aparelho e aplicando settings
+   2026-11-27 22:55:35 [INFO] aparelho RQCYA052H2X — Android 17 (SDK 37)
+   2026-11-27 22:55:35 [INFO] resolução da sessão: 1024x600 @ 160 DPI
+   2026-11-27 22:55:35 [INFO] setting global aplicado: enable_freeform_support=1
+   2026-11-27 22:55:36 [INFO] setting global aplicado: force_desktop_mode_on_external_displays=1
+   2026-11-27 22:55:36 [INFO] setting global aplicado: enable_non_resizable_multi_window=1
+   2026-11-27 22:55:36 [INFO] estado=RUNNING — método A (display virtual scrcpy --new-display)
+   2026-11-27 22:55:36 [INFO] executando: scrcpy -s RQCYA052H2X --new-display=1024x600/160 --video-codec=h264 --video-bit-rate=4M --max-fps=15 --render-driver=software --turn-screen-off --keep-active --mouse=sdk --keyboard=sdk --no-audio
+   2026-11-27 22:55:36 [WARN] método A não produziu imagem em 15s
+   2026-11-27 22:55:36 [WARN] método A falhou; caindo para o fallback B
+   2026-11-27 22:55:36 [INFO] estado=FALLBACK_B — overlay_display_devices 1024x600/160
+   2026-11-27 22:55:36 [INFO] aplicando overlay_display_devices 1024x600/160
+   2026-11-27 22:55:36 [INFO] executando: scrcpy -s RQCYA052H2X --video-codec=h264 --video-bit-rate=4M --max-fps=15 --render-driver=software --turn-screen-off --keep-active --mouse=sdk --keyboard=sdk --no-audio
+   2026-11-27 22:55:51 [INFO] estado=RUNNING — fallback B ativo (overlay + espelho)
+   2026-11-27 22:56:06 [INFO] scrcpy encerrou (PID 57061)
+   2026-11-27 22:56:06 [INFO] cleanup: encerrando scrcpy e removendo overlay_display_devices
+   2026-11-27 22:56:06 [INFO] cleanup concluído — voltando para IDLE
+   2026-11-27 22:56:06 [INFO] estado=IDLE — aguardando celular
+   2026-11-27 22:56:06 [INFO] tela de espera: Conecte o celular Samsung por USB
+   2026-11-27 22:56:06 [INFO] estado=PREPARING — validando o aparelho e aplicando settings
+   2026-11-27 22:56:07 [INFO] aparelho RQCYA052H2X — Android 17 (SDK 37)
+   2026-11-27 22:56:07 [INFO] resolução da sessão: 1024x600 @ 160 DPI
+   2026-11-27 22:56:07 [INFO] setting global aplicado: enable_freeform_support=1
+   2026-11-27 22:56:07 [INFO] setting global aplicado: force_desktop_mode_on_external_displays=1
+   2026-11-27 22:56:07 [INFO] setting global aplicado: enable_non_resizable_multi_window=1
+   2026-11-27 22:56:07 [INFO] estado=RUNNING — método A (display virtual scrcpy --new-display)
+   2026-11-27 22:56:07 [INFO] executando: scrcpy -s RQCYA052H2X --new-display=1024x600/160 --video-codec=h264 --video-bit-rate=4M --max-fps=15 --render-driver=software --turn-screen-off --keep-active --mouse=sdk --keyboard=sdk --no-audio
+   2026-11-27 22:56:07 [WARN] método A não produziu imagem em 15s
+   2026-11-27 22:56:07 [WARN] método A falhou; caindo para o fallback B
+   2026-11-27 22:56:07 [INFO] estado=FALLBACK_B — overlay_display_devices 1024x600/160
+   2026-11-27 22:56:07 [INFO] aplicando overlay_display_devices 1024x600/160
+   2026-11-27 22:56:07 [INFO] executando: scrcpy -s RQCYA052H2X --video-codec=h264 --video-bit-rate=4M --max-fps=15 --render-driver=software --turn-screen-off --keep-active --mouse=sdk --keyboard=sdk --no-audio
+   2026-11-27 22:56:22 [INFO] estado=RUNNING — fallback B ativo (overlay + espelho)
+   2026-11-27 22:56:37 [INFO] scrcpy encerrou (PID 60007)
+   2026-11-27 22:56:37 [INFO] cleanup: encerrando scrcpy e removendo overlay_display_devices
+   2026-11-27 22:56:38 [INFO] cleanup concluído — voltando para IDLE
+   2026-11-27 22:56:38 [INFO] estado=IDLE — aguardando celular
+   2026-11-27 22:56:38 [INFO] tela de espera: Conecte o celular Samsung por USB
+   2026-11-27 22:56:38 [INFO] estado=PREPARING — validando o aparelho e aplicando settings
+   2026-11-27 22:56:38 [INFO] aparelho RQCYA052H2X — Android 17 (SDK 37)
+   2026-11-27 22:56:38 [INFO] resolução da sessão: 1024x600 @ 160 DPI
+   2026-11-27 22:56:38 [INFO] setting global aplicado: enable_freeform_support=1
+   2026-11-27 22:56:38 [INFO] setting global aplicado: force_desktop_mode_on_external_displays=1
+   2026-11-27 22:56:38 [INFO] setting global aplicado: enable_non_resizable_multi_window=1
+   2026-11-27 22:56:38 [INFO] estado=RUNNING — método A (display virtual scrcpy --new-display)
+   2026-11-27 22:56:38 [INFO] executando: scrcpy -s RQCYA052H2X --new-display=1024x600/160 --video-codec=h264 --video-bit-rate=4M --max-fps=15 --render-driver=software --turn-screen-off --keep-active --mouse=sdk --keyboard=sdk --no-audio
+   2026-11-27 22:56:38 [WARN] método A não produziu imagem em 15s
+   2026-11-27 22:56:38 [WARN] método A falhou; caindo para o fallback B
+   2026-11-27 22:56:38 [INFO] estado=FALLBACK_B — overlay_display_devices 1024x600/160
+   2026-11-27 22:56:38 [INFO] aplicando overlay_display_devices 1024x600/160
+   2026-11-27 22:56:38 [INFO] executando: scrcpy -s RQCYA052H2X --video-codec=h264 --video-bit-rate=4M --max-fps=15 --render-driver=software --turn-screen-off --keep-active --mouse=sdk --keyboard=sdk --no-audio
+   2026-11-27 22:56:53 [INFO] estado=RUNNING — fallback B ativo (overlay + espelho)
+   2026-11-27 22:57:08 [INFO] scrcpy encerrou (PID 62936)
+   2026-11-27 22:57:08 [INFO] cleanup: encerrando scrcpy e removendo overlay_display_devices
+   2026-11-27 22:57:08 [INFO] cleanup concluído — voltando para IDLE
+   2026-11-27 22:57:08 [INFO] estado=IDLE — aguardando celular
+   2026-11-27 22:57:08 [INFO] tela de espera: Conecte o celular Samsung por USB
+   2026-11-27 22:57:09 [INFO] estado=PREPARING — validando o aparelho e aplicando settings
+   2026-11-27 22:57:09 [INFO] aparelho RQCYA052H2X — Android 17 (SDK 37)
+   2026-11-27 22:57:09 [INFO] resolução da sessão: 1024x600 @ 160 DPI
+   2026-11-27 22:57:09 [INFO] setting global aplicado: enable_freeform_support=1
+   2026-11-27 22:57:09 [INFO] setting global aplicado: force_desktop_mode_on_external_displays=1
+   2026-11-27 22:57:09 [INFO] setting global aplicado: enable_non_resizable_multi_window=1
+   2026-11-27 22:57:09 [INFO] estado=RUNNING — método A (display virtual scrcpy --new-display)
+   2026-11-27 22:57:09 [INFO] executando: scrcpy -s RQCYA052H2X --new-display=1024x600/160 --video-codec=h264 --video-bit-rate=4M --max-fps=15 --render-driver=software --turn-screen-off --keep-active --mouse=sdk --keyboard=sdk --no-audio
+   2026-11-27 22:57:09 [WARN] método A não produziu imagem em 15s
+   2026-11-27 22:57:09 [WARN] método A falhou; caindo para o fallback B
+   2026-11-27 22:57:09 [INFO] estado=FALLBACK_B — overlay_display_devices 1024x600/160
+   2026-11-27 22:57:09 [INFO] aplicando overlay_display_devices 1024x600/160
+   2026-11-27 22:57:09 [INFO] executando: scrcpy -s RQCYA052H2X --video-codec=h264 --video-bit-rate=4M --max-fps=15 --render-driver=software --turn-screen-off --keep-active --mouse=sdk --keyboard=sdk --no-audio
+   2026-11-27 22:57:15 [INFO] cleanup: encerrando scrcpy e removendo overlay_display_devices
+   2026-11-27 22:57:16 [INFO] cleanup concluído — voltando para IDLE
+   2026-11-27 22:57:16 [INFO] daemon encerrado
+### ESTADO FINAL 22:57:18.326
+overlay=null displays=1 scrcpy=0
+wake=mWakefulness=Awake
+### FIM 2026-11-27T22:57:18-03:00

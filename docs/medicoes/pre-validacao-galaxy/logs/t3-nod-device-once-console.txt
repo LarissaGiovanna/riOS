@@ -1,0 +1,21 @@
+### TESTE SEM APARELHO (socket adb inexistente) 2026-11-25T22:29:27-03:00
+2026-11-25 22:29:27 [INFO] iniciando (init=systemd, config=/media/larissa/Disco Local_SSD/backup disco e/cc/3-periodo/infra hard/dex-station/etc/rios/config, pid=242888)
+2026-11-25 22:29:28 [INFO] método=auto resolução=auto dpi=160 fps=15 bitrate=4M
+2026-11-25 22:29:28 [INFO] estado=IDLE — aguardando celular
+2026-11-25 22:29:28 [INFO] tela de espera: Conecte o celular Samsung por USB
+2026-11-25 22:29:28 [INFO] daemon encerrado
+### EXIT=0 em 2026-11-25T22:29:28-03:00
+### STATUS:
+STATE=IDLE
+PID=242888
+INIT=systemd
+SERIAL=
+ANDROID=
+RESOLUTION=1024x600
+METHOD=
+SCRCPY_PID=
+STARTED_AT=2026-11-25 22:29:27
+MESSAGE=Conecte o celular Samsung por USB
+UPDATED=2026-11-25 22:29:28
+### WAIT-MESSAGE:
+Conecte o celular Samsung por USB
