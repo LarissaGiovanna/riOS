@@ -65,7 +65,7 @@ economizar bateria. O DeX continua rodando.
 | **Conecte o celular Samsung por USB** | Nenhum aparelho autorizado foi encontrado | Conecte o cabo; verifique se ele é de dados |
 | **Autorize a depuração USB no celular** | O celular apareceu, mas a chave RSA não foi aceita | Desbloqueie e aceite o aviso no celular |
 | **Celular offline — reconecte o cabo USB** | O adb vê o aparelho, mas não consegue falar com ele | Troque o cabo/porta e reconecte |
-| **Desbloqueie o celular** | Aparelho autorizado, tela bloqueada | Desbloqueie o celular |
+| **Desbloqueie o celular** | Aparelho autorizado, tela bloqueada; o daemon já tentou acordar e arrastar | Se a mensagem persistir há PIN/padrão/senha: desbloqueie no aparelho (o adb não vence credencial forte) |
 | **Atualize o Android para a versão 15 ou superior** | O DeX em display virtual exige Android 15+ | Atualize o celular ou use outro aparelho |
 | **adb não encontrado — instale o pacote android-tools/adb** | O daemon não achou o `adb` no `PATH` | Instale o pacote (`xbps-install -S android-tools` no Void; `apt install adb` no Debian) |
 | **scrcpy não encontrado — instale o pacote scrcpy** | O daemon não achou o `scrcpy` no `PATH` | Instale o scrcpy 5.0 (mínimo 3.0) |

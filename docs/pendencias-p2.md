@@ -2,7 +2,7 @@
 
 Resumo curto das lacunas depois da revisão do daemon/CLI (ver
 [`revisao-p2.md`](revisao-p2.md)). A suíte passa com adb/scrcpy simulados
-(286 casos), inclusive na VM Debian 13, mas isso **não** equivale a validar no
+(307 casos), inclusive na VM Debian 13, mas isso **não** equivale a validar no
 aparelho real.
 
 ---
@@ -71,17 +71,20 @@ Roteiro detalhado em [`revisao-p2.md`](revisao-p2.md) §5 e matriz em
    Void/runit, caso esse caminho seja retomado.
 4. **Presets `PROFILE`.**
    O `PLAN.md` prevê perfis de resolução/FPS; o daemon ainda não os aplica.
-5. **Checagem de versão do scrcpy.**
-   O fallback A depende de `--new-display`; o `scrcpy` 5.0 da VM aceita as
-   flags, mas falta validar a versão mínima antes de tentar o método e avisar
-   cedo (o Mint original não exercitava o binário do alvo).
+5. ~~**Checagem de versão do scrcpy.**~~ **Resolvido no runtime.**
+   O `prepare_device` lê `scrcpy --version`: versão anterior a **3.0** (mínimo
+   de `--new-display`) gera aviso cedo e o método A é recusado com mensagem
+   clara, seguindo para B/C no modo `auto`; com `METHOD=new-display` a tela de
+   espera pede a instalação de 3.0+ (ideal **5.0**). Coberto em
+   `tests/test-fallback.sh` com `MOCK_SCRCPY_VERSION=2.4`. Falta apenas ver a
+   mensagem no netbook real.
 6. **Detecção de imagem preta.**
    O watchdog agora exige janela X11 ou textura no log do `scrcpy`, mas ainda
    não vê pixels (limitação L1). Se a bancada mostrar
    travamento com processo de pé, será preciso capturar a janela (`xdotool`).
 7. **Testes faltantes.**
-   Sem cobertura para preset `PROFILE`, checagem de versão do scrcpy e
-   recuperação de log corrompido.
+   Sem cobertura para preset `PROFILE` e recuperação de log corrompido. A
+   checagem de versão do scrcpy já tem caso em `tests/test-fallback.sh`.
 
 ---
 

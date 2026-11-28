@@ -46,7 +46,7 @@ tests/test-cli.sh           # start/status/logs/restart/stop/shell, resolução 
 tests/test-coleta-desempenho.sh # contrato do coletor (CSV, .meta.md e índice)
 ```
 
-A suíte completa tem **286 casos em 8 arquivos** e foi projetada para rodar sem
+A suíte completa tem **307 casos em 8 arquivos** e foi projetada para rodar sem
 root, celular ou rede. Ela foi executada no host original (Mint) e repetida na
 **VM Debian 13**; o detalhe da revisão e o roteiro de bancada estão em
 [`docs/revisao-p2.md`](../docs/revisao-p2.md). A falha apontada em 27/11/2026 em

@@ -72,7 +72,7 @@ qual stack foi medida.
 | Fase | Conteúdo | Estado |
 |---|---|---|
 | M0 | Plano de desenvolvimento | ✅ [`PLAN.md`](PLAN.md) |
-| M1 | Daemon do kiosk e serviço de sessão na bancada | 🔄 Em andamento — daemon/CLI, unidade systemd de usuário, instalador e empacotamento na imagem validados na VM Debian 13 (**286 casos**); serviço confirmado após reboot, com o ambiente gráfico e a CLI; falta a bancada com o Galaxy |
+| M1 | Daemon do kiosk e serviço de sessão na bancada | 🔄 Em andamento — daemon/CLI, unidade systemd de usuário, instalador e empacotamento na imagem validados na VM Debian 13 (**307 casos**); serviço confirmado após reboot, com o ambiente gráfico e a CLI; falta a bancada com o Galaxy |
 | M2 | Validação no aparelho real (DeX + teclado/trackpad) | ⬜ |
 | M3 | Build da imagem (`rios.img`) | ⬜ |
 | M4 | Live USB | ⬜ |
@@ -127,7 +127,7 @@ coleta de medições (`tests/test-coleta-desempenho.sh`), o serviço systemd
 (`tests/test-service.sh`: unidade, instalador, escopos da CLI e mocks de
 `systemctl`/`journalctl`/`sv`) e o empacotamento da imagem
 (`tests/test-build-image.sh`: árvore do runtime, autostart e atalho Alt+T).
-Os testes são **286 casos em 8 arquivos** e foram executados também na
+Os testes são **307 casos em 8 arquivos** e foram executados também na
 **VM Debian 13** (systemd/LXQt), com `scrcpy` 5.0 real; o que depende do Galaxy
 está em [`tests/PENDING-HARDWARE.md`](tests/PENDING-HARDWARE.md).
 

@@ -200,7 +200,9 @@ Em cada passo: anotar data, versão do One UI, versão do scrcpy, método, e ane
 - [x] A suíte e a CLI passam dentro da VM **Debian 13** (systemd/LXQt), não só
       no host Mint.
 - [x] `rios-session --check-config` aceita o template `etc/rios/config`.
-- [x] `--once` encerra em todos os estados (inclusive sem aparelho).
+- [x] `--once` encerra em todos os estados (inclusive sem aparelho), sem ficar
+      em `monitor_session` com a sessão aberta.
+- [x] Versão mínima do `scrcpy` (3.0) checada antes do método A, com aviso cedo.
 - [x] `--max-cycles N` encerra sem aparelho depois de N detecções.
 - [x] Fallbacks A, B e C são exercitados com sucesso e com falha.
 - [x] CLI cobre start/status/logs/restart/stop/shell e ruído do `adb`.
@@ -286,20 +288,37 @@ PLAN não foi alterado; a diferença fica registrada aqui e nos relatórios.
   `scripts/coleta-bancada.sh`; o mock ganhou o estado `MOCK_ADB_ONEUI9_LOCKED`.
 - **F2** — `wm dismiss-keyguard` retorna 0 e **não** dispensa o keyguard no
   One UI 9; o desbloqueio exigiu `input swipe`.
-  **Resolvido como documentação:** o daemon nunca chamou esse comando, então o
-  defeito afetava só roteiros de bancada. A sequência “acordar + swipe” está em
-  `docs/TROUBLESHOOTING.md` §4.
+  **Corrigido no fluxo de desbloqueio:** quando o aparelho está bloqueado, o
+  daemon acorda a tela (`input keyevent 224`), confirma o bloqueio, tenta
+  `wm dismiss-keyguard`, recheca, tenta `input keyevent 82`, recheca e por fim
+  `input swipe`; só libera a sessão quando o `dumpsys window` mostra o keyguard
+  dispensado. Com PIN/padrão nada disso basta e ele segue mostrando
+  “Desbloqueie o celular”. A tentativa acontece uma vez por aparelho, não a cada
+  poll, e aparelho já desbloqueado não recebe nenhum comando. A versão manual da
+  sequência continua em `docs/TROUBLESHOOTING.md` §4.
 - **F3** — `adb kill-server` derruba o aparelho para `unauthorized` por ~12 s
   (volta sozinho); o daemon reage bem, mas não se deve reiniciar o servidor no
   meio de uma sessão.
 - **F4** — `--once` com aparelho desbloqueado **não encerra** após abrir a
   sessão; só termina por sinal. O limite do `--once` cobre apenas a espera.
-  **Corrigido:** o daemon encerra ao fim do primeiro ciclo completo (a sessão é
-  monitorada até o `scrcpy` sair ou o cabo cair), sem voltar a esperar aparelho;
-  a ajuda foi reescrita e há caso novo no `tests/test-state-machine.sh`.
+  **Corrigido:** `monitor_session` confere a sessão uma vez e retorna no modo
+  `--once`; o `main_loop` então executa o `cleanup` (encerra o `scrcpy` e limpa
+  o overlay) e sai. É o “executa um único ciclo e encerra” da ajuda. Coberto em
+  `tests/test-state-machine.sh` com o `scrcpy` vivo por 30 s: se o `--once`
+  ainda monitorasse a sessão, o teste cairia no timeout.
 - **F5** — durante `RUNNING`, o `status` mantém `MESSAGE` obsoleto da tela
   inicial; é cosmético, mas o `rios-launch status` pode enganar.
   **Corrigido:** `set_state RUNNING` grava a mensagem “Sessão ativa”.
+
+**Checagem de versão do scrcpy (pendência §3, item 5 de
+[`pendencias-p2.md`](pendencias-p2.md)).** O daemon agora lê
+`scrcpy --version` no `prepare_device`. Versão anterior a **3.0** (mínimo para
+`--new-display`) gera aviso cedo no log e, no método A, é recusada com
+mensagem clara, seguindo para B/C no modo `auto`; com `METHOD=new-display` a
+tela de espera pede a instalação de 3.0+ (ideal **5.0**). Se a versão não puder
+ser determinada, o daemon mantém o comportamento anterior (assume suporte) para
+não bloquear instalações onde `scrcpy --version` falha. Coberto por
+`tests/test-fallback.sh` com `MOCK_SCRCPY_VERSION=2.4`.
 
 **Falso positivo do watchdog (T7).** No teste `a-stall`, um `scrcpy` que apenas
 dormia 30 s sem abrir janela ficou em `RUNNING/METHOD=A` todo o tempo; o

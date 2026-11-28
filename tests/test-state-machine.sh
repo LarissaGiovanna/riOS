@@ -80,10 +80,12 @@ CFG
 LOG="$TMP/log/rios-session.log"
 STATUS="$TMP/run/status"
 
+# Sem --once: este cenário acompanha uma sessão viva e desconecta o cabo.
+# O encerramento do --once é coberto no cenário 2.
 RIOS_CONFIG="$TMP/config" \
 RIOS_LOG_DIR="$TMP/log" \
 RIOS_STATE_DIR="$TMP/run" \
-  "$DAEMON" --once >"$TMP/daemon.out" 2>&1 &
+  "$DAEMON" >"$TMP/daemon.out" 2>&1 &
 PID=$!
 
 # Espera o daemon entrar em RUNNING (máximo ~10 s).
@@ -118,7 +120,11 @@ else
   bad "cleanup não executado após o unplug"
 fi
 
-# Espera o processo terminar (o --once encerra após o primeiro ciclo).
+# O daemon segue no loop depois do cleanup; encerra por sinal (o ciclo --once
+# não é o alvo aqui).
+if kill -0 "$PID" 2>/dev/null; then
+  kill -TERM "$PID" 2>/dev/null || true
+fi
 for _ in $(seq 1 100); do
   [[ -e "/proc/$PID" ]] || break
   [[ "$(awk '{print $3}' "/proc/$PID/stat" 2>/dev/null || true)" == "Z" ]] && break
@@ -147,6 +153,13 @@ check_contains "$TMP/adb.log" 'enable_freeform_support' "setting enable_freeform
 check_contains "$TMP/adb.log" 'force_desktop_mode_on_external_displays' "setting force_desktop_mode aplicado"
 check_contains "$TMP/adb.log" 'enable_non_resizable_multi_window' "setting enable_non_resizable aplicado"
 
+# Aparelho já desbloqueado: nenhuma tentativa de destravar deve ser feita.
+if grep -q -E 'dismiss-keyguard|input (swipe|keyevent 82)' "$TMP/adb.log" 2>/dev/null; then
+  bad "aparelho desbloqueado recebeu comandos de desbloqueio"
+else
+  ok "aparelho desbloqueado não recebe comandos de desbloqueio"
+fi
+
 # O overlay é limpo no prepare (o unplug deixa o aparelho sem transporte para
 # o cleanup falar com ele).
 OVERLAY_DELETES="$(grep -c 'settings delete global overlay_display_devices' "$TMP/adb.log" 2>/dev/null || true)"
@@ -166,9 +179,8 @@ fi
 
 # ---------------------------------------------------------------------------
 # Cenário 2 (achado F4): --once encerra ao fim de um ciclo completo, em vez de
-# voltar a esperar aparelho. Aqui o scrcpy sai sozinho (DURATION=1) e o celular
-# PERMANECE conectado — sem a correção o daemon ficaria vivo esperando o
-# próximo ciclo.
+# ficar em monitor_session. O scrcpy dura 30 s e o celular PERMANECE conectado;
+# se o --once ainda monitorasse a sessão, o daemon só sairia no timeout (20 s).
 # ---------------------------------------------------------------------------
 ONE_DIR="$TMP/once"
 mkdir -p "$ONE_DIR/log" "$ONE_DIR/run" "$ONE_DIR/adb"
@@ -193,15 +205,19 @@ MOCK_ADB_ANDROID=16 \
 MOCK_ADB_SDK=35 \
 MOCK_SCRCPY_LOG="$ONE_DIR/scrcpy.log" \
 MOCK_SCRCPY_COUNT_FILE="$ONE_DIR/scrcpy-count" \
-MOCK_SCRCPY_DURATION=1 \
+MOCK_SCRCPY_DURATION=30 \
 MOCK_SCRCPY_FAIL=0 \
-  timeout 30 "$DAEMON" --once >"$ONE_DIR/daemon.out" 2>&1 || ONCE_RC=$?
+  timeout 20 "$DAEMON" --once >"$ONE_DIR/daemon.out" 2>&1 || ONCE_RC=$?
 
 check_equals "0" "$ONCE_RC" "--once encerrou sozinho depois de um ciclo"
 check_contains "$ONE_DIR/log/rios-session.log" 'cleanup concluído' \
   "--once executou o cleanup antes de sair"
 check_contains "$ONE_DIR/log/rios-session.log" 'modo --once: ciclo concluído' \
   "--once registrou o motivo do encerramento"
+check_contains "$ONE_DIR/log/rios-session.log" '--once: ciclo concluído com a sessão aberta' \
+  "--once saiu do monitor_session após confirmar a sessão"
+check_contains "$ONE_DIR/scrcpy.log" 'TERM' \
+  "--once encerrou o scrcpy ainda vivo no cleanup"
 SCRCPY_RUNS="$(tr -dc '0-9' 2>/dev/null <"$ONE_DIR/scrcpy-count" || echo 0)"
 check_equals "1" "${SCRCPY_RUNS:-0}" "--once não reabriu a sessão"
 if [[ -r "$ONE_DIR/run/status" ]]; then

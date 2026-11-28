@@ -8,12 +8,20 @@
 #   MOCK_SCRCPY_FAIL_TIMES  faz falhar apenas as N primeiras execuções
 #   MOCK_SCRCPY_LOG         arquivo de log (padrão: ${TMPDIR:-/tmp}/mock-scrcpy.log)
 #   MOCK_SCRCPY_COUNT_FILE  contador de execuções (padrão: ao lado do log)
+#   MOCK_SCRCPY_VERSION     versão informada por `--version` (padrão: 5.0)
 # =============================================================================
 set -euo pipefail
 
 LOG_FILE="${MOCK_SCRCPY_LOG:-${TMPDIR:-/tmp}/mock-scrcpy.log}"
 COUNT_FILE="${MOCK_SCRCPY_COUNT_FILE:-$(dirname -- "$LOG_FILE")/mock-scrcpy-count}"
 mkdir -p "$(dirname -- "$LOG_FILE")" 2>/dev/null || true
+
+# O daemon consulta a versão antes de tentar o método A; responde na hora e
+# não conta como execução de sessão (nem entra no log de START/TERM).
+if [[ " $* " == *" --version "* || " $* " == *" -v "* ]]; then
+  printf 'scrcpy %s <https://github.com/Genymobile/scrcpy>\n' "${MOCK_SCRCPY_VERSION:-5.0}"
+  exit 0
+fi
 
 # Registra um evento (START/TERM/END/FAIL) para inspeção dos testes.
 log_event() {

@@ -62,6 +62,8 @@ setup_scenario() {
   export MOCK_SCRCPY_LOG="$SCENARIO_DIR/scrcpy.log"
   export MOCK_SCRCPY_COUNT_FILE="$SCENARIO_DIR/scrcpy-count"
   export MOCK_ADB_STATE_FILE="$SCENARIO_DIR/device-state"
+  # Cada cenário começa sem falhas/stalls herdados do anterior.
+  unset MOCK_SCRCPY_FAIL_TIMES MOCK_SCRCPY_STALL MOCK_SCRCPY_STALL_TIMES MOCK_SCRCPY_VERSION
   echo "device" >"$MOCK_ADB_STATE_FILE"
   cat >"$SCENARIO_DIR/config" <<'CFG'
 METHOD=auto
@@ -81,12 +83,14 @@ run_daemon_once() {
     timeout 40 "$DAEMON" --once >"$SCENARIO_DIR/daemon.out" 2>&1 || DAEMON_RC=$?
 }
 
-# Espera o status publicar STATE=RUNNING com o método esperado.
+# Espera o log registrar RUNNING com o método esperado.
+# Com --once o daemon encerra logo após confirmar a sessão (F4), então o
+# status pode já estar IDLE quando o teste olha: o log é a fonte estável.
 wait_for_running() {
   local expected="$1" _
   for _ in $(seq 1 100); do
-    if grep -q '^STATE=RUNNING$' "$STATUS" 2>/dev/null &&
-       grep -q "^METHOD=${expected}$" "$STATUS" 2>/dev/null; then
+    if grep -q 'estado=RUNNING' "$LOG" 2>/dev/null &&
+       grep -q "fallback ${expected} ativo" "$LOG" 2>/dev/null; then
       return 0
     fi
     sleep 0.1
@@ -162,20 +166,22 @@ run_fallback_success() {
     cat "$SCENARIO_DIR/daemon.out" >&2 || true
   fi
 
-  # Encerra o scrcpy com o aparelho ainda conectado: é o caminho em que o
-  # cleanup consegue remover o overlay_display_devices do celular.
+  # Com --once o daemon mesmo encerra o scrcpy no cleanup; se ainda estiver
+  # vivo (ex.: o teste olhou antes do cleanup), encerra para não deixar órfão.
   local scrcpy_pid
   scrcpy_pid="$(grep -m1 '^SCRCPY_PID=' "$STATUS" 2>/dev/null | cut -d= -f2- || true)"
   if [[ -n "$scrcpy_pid" ]] && kill -TERM "$scrcpy_pid" 2>/dev/null; then
     ok "$name: scrcpy encerrado com o aparelho conectado"
+  elif [[ -z "$scrcpy_pid" ]] || ! kill -0 "$scrcpy_pid" 2>/dev/null; then
+    ok "$name: scrcpy já encerrado pelo --once"
   else
     bad "$name: não foi possível encerrar o scrcpy (PID '${scrcpy_pid:-}')"
   fi
 
   if wait_for_cleanup; then
-    ok "$name: cleanup executado após o encerramento do scrcpy"
+    ok "$name: cleanup executado com o aparelho conectado"
   else
-    bad "$name: cleanup não executado após o encerramento do scrcpy"
+    bad "$name: cleanup não executado com o aparelho conectado"
   fi
 
   rc=0
@@ -222,6 +228,8 @@ fi
 scrcpy_pid="$(grep -m1 '^SCRCPY_PID=' "$STATUS" 2>/dev/null | cut -d= -f2- || true)"
 if [[ -n "$scrcpy_pid" ]] && kill -TERM "$scrcpy_pid" 2>/dev/null; then
   ok "a-stall: scrcpy B encerrado"
+elif [[ -z "$scrcpy_pid" ]] || ! kill -0 "$scrcpy_pid" 2>/dev/null; then
+  ok "a-stall: scrcpy B já encerrado pelo --once"
 else
   bad "a-stall: não foi possível encerrar o scrcpy B"
 fi
@@ -238,6 +246,41 @@ check_equals "0" "$rc" "a-stall: daemon encerrou com código 0"
 check_contains "$LOG" 'método A não produziu imagem' "a-stall: aviso de ausência de imagem emitido"
 check_contains "$STATUS" '^STATE=IDLE$' "a-stall: status final STATE=IDLE"
 check_contains "$STATUS" '^METHOD=$' "a-stall: método limpo no status final"
+
+# ---------------------------------------------------------------------------
+# Cenário 5 (achado da pendência de versão): com scrcpy 2.4 o daemon avisa cedo
+# e pula o método A (--new-display exige 3.0+), caindo para o fallback B.
+# ---------------------------------------------------------------------------
+setup_scenario scrcpy-old
+export MOCK_SCRCPY_FAIL=0
+unset MOCK_SCRCPY_FAIL_TIMES
+export MOCK_SCRCPY_VERSION=2.4
+
+run_daemon_once
+check_equals "0" "$DAEMON_RC" "scrcpy antigo: daemon encerrou com código 0"
+check_contains "$LOG" 'scrcpy 2.4' "scrcpy antigo: versão detectada"
+check_contains "$LOG" 'é anterior ao 3.0' "scrcpy antigo: aviso cedo emitido"
+check_contains "$LOG" 'método A exige scrcpy >= 3.0' \
+  "scrcpy antigo: método A recusado com mensagem clara"
+check_contains "$LOG" 'fallback B ativo' "scrcpy antigo: fallback B assumiu"
+
+EARLY_LINE="$(grep -n -m1 'é anterior ao 3.0' "$LOG" 2>/dev/null | cut -d: -f1 || true)"
+FALLBACK_LINE="$(grep -n -m1 'estado=FALLBACK_B' "$LOG" 2>/dev/null | cut -d: -f1 || true)"
+if [[ -n "$EARLY_LINE" && -n "$FALLBACK_LINE" ]] && (( EARLY_LINE < FALLBACK_LINE )); then
+  ok "scrcpy antigo: aviso aparece antes de tentar o fallback"
+else
+  bad "scrcpy antigo: ordem do aviso (aviso=$EARLY_LINE, fallback=$FALLBACK_LINE)"
+fi
+
+if grep -q -- '--new-display' "$SCENARIO_DIR/scrcpy.log" 2>/dev/null; then
+  bad "scrcpy antigo: método A foi executado mesmo sem suporte"
+else
+  ok "scrcpy antigo: nenhuma execução com --new-display"
+fi
+check_equals "1" "$(grep -c ' START ' "$SCENARIO_DIR/scrcpy.log" 2>/dev/null || true)" \
+  "scrcpy antigo: só o método vencedor iniciou o scrcpy"
+check_contains "$STATUS" '^STATE=IDLE$' "scrcpy antigo: status final STATE=IDLE"
+unset MOCK_SCRCPY_VERSION
 
 printf '\n%d ok, %d falha(s)\n' "$PASS" "$FAIL"
 (( FAIL == 0 ))
