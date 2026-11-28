@@ -120,6 +120,22 @@ METHOD=mirror
 
 Depois: `rios-launch restart`.
 
+### Desbloquear o celular por adb (One UI 9)
+
+O daemon **não** tenta desbloquear: ele publica “Desbloqueie o celular” e fica
+esperando. Em roteiros de bancada e automação, o `wm dismiss-keyguard` do One UI 9
+**retorna 0 sem dispensar o keyguard** (achado F2 do T3); a sequência que funciona
+é acordar a tela e arrastar:
+
+```sh
+adb shell input keyevent 224              # WAKEUP: acorda a tela
+adb shell input swipe 540 2000 540 700    # arrasta para cima (sem credencial)
+```
+
+Ajuste as coordenadas do `swipe` à resolução do aparelho. Isso só vale com
+`simSecure=false` (sem PIN/padrão/senha); com credencial forte não há desbloqueio
+por adb — o operador precisa digitar no aparelho.
+
 ---
 
 ## 5. scrcpy falha ou fecha

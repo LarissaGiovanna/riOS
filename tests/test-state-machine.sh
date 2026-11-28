@@ -164,5 +164,51 @@ else
   bad "status final ausente"
 fi
 
+# ---------------------------------------------------------------------------
+# Cenário 2 (achado F4): --once encerra ao fim de um ciclo completo, em vez de
+# voltar a esperar aparelho. Aqui o scrcpy sai sozinho (DURATION=1) e o celular
+# PERMANECE conectado — sem a correção o daemon ficaria vivo esperando o
+# próximo ciclo.
+# ---------------------------------------------------------------------------
+ONE_DIR="$TMP/once"
+mkdir -p "$ONE_DIR/log" "$ONE_DIR/run" "$ONE_DIR/adb"
+echo "device" >"$ONE_DIR/device-state"
+cat >"$ONE_DIR/config" <<'CFG'
+METHOD=auto
+RESOLUTION=1024x600
+DPI=160
+POLL_INTERVAL=1
+ADB_TIMEOUT=2
+BLACKOUT_TIMEOUT=1
+CFG
+
+ONCE_RC=0
+RIOS_CONFIG="$ONE_DIR/config" \
+RIOS_LOG_DIR="$ONE_DIR/log" \
+RIOS_STATE_DIR="$ONE_DIR/run" \
+MOCK_ADB_DIR="$ONE_DIR/adb" \
+MOCK_ADB_LOG="$ONE_DIR/adb.log" \
+MOCK_ADB_STATE_FILE="$ONE_DIR/device-state" \
+MOCK_ADB_ANDROID=16 \
+MOCK_ADB_SDK=35 \
+MOCK_SCRCPY_LOG="$ONE_DIR/scrcpy.log" \
+MOCK_SCRCPY_COUNT_FILE="$ONE_DIR/scrcpy-count" \
+MOCK_SCRCPY_DURATION=1 \
+MOCK_SCRCPY_FAIL=0 \
+  timeout 30 "$DAEMON" --once >"$ONE_DIR/daemon.out" 2>&1 || ONCE_RC=$?
+
+check_equals "0" "$ONCE_RC" "--once encerrou sozinho depois de um ciclo"
+check_contains "$ONE_DIR/log/rios-session.log" 'cleanup concluído' \
+  "--once executou o cleanup antes de sair"
+check_contains "$ONE_DIR/log/rios-session.log" 'modo --once: ciclo concluído' \
+  "--once registrou o motivo do encerramento"
+SCRCPY_RUNS="$(tr -dc '0-9' 2>/dev/null <"$ONE_DIR/scrcpy-count" || echo 0)"
+check_equals "1" "${SCRCPY_RUNS:-0}" "--once não reabriu a sessão"
+if [[ -r "$ONE_DIR/run/status" ]]; then
+  check_contains "$ONE_DIR/run/status" '^STATE=IDLE$' "status final IDLE no modo --once"
+else
+  bad "status final ausente no modo --once"
+fi
+
 printf '\n%d ok, %d falha(s)\n' "$PASS" "$FAIL"
 (( FAIL == 0 ))

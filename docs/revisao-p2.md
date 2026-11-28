@@ -286,11 +286,17 @@ PLAN não foi alterado; a diferença fica registrada aqui e nos relatórios.
   `scripts/coleta-bancada.sh`; o mock ganhou o estado `MOCK_ADB_ONEUI9_LOCKED`.
 - **F2** — `wm dismiss-keyguard` retorna 0 e **não** dispensa o keyguard no
   One UI 9; o desbloqueio exigiu `input swipe`.
+  **Resolvido como documentação:** o daemon nunca chamou esse comando, então o
+  defeito afetava só roteiros de bancada. A sequência “acordar + swipe” está em
+  `docs/TROUBLESHOOTING.md` §4.
 - **F3** — `adb kill-server` derruba o aparelho para `unauthorized` por ~12 s
   (volta sozinho); o daemon reage bem, mas não se deve reiniciar o servidor no
   meio de uma sessão.
 - **F4** — `--once` com aparelho desbloqueado **não encerra** após abrir a
   sessão; só termina por sinal. O limite do `--once` cobre apenas a espera.
+  **Corrigido:** o daemon encerra ao fim do primeiro ciclo completo (a sessão é
+  monitorada até o `scrcpy` sair ou o cabo cair), sem voltar a esperar aparelho;
+  a ajuda foi reescrita e há caso novo no `tests/test-state-machine.sh`.
 - **F5** — durante `RUNNING`, o `status` mantém `MESSAGE` obsoleto da tela
   inicial; é cosmético, mas o `rios-launch status` pode enganar.
   **Corrigido:** `set_state RUNNING` grava a mensagem “Sessão ativa”.

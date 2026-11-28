@@ -842,6 +842,13 @@ main_loop() {
       sleep "$POLL_INTERVAL"
     fi
     CYCLES=$(( CYCLES + 1 ))
+    # --once encerra depois do primeiro ciclo completo (a sessão é monitorada
+    # até o scrcpy sair ou o cabo ser removido). Antes o limite valia apenas
+    # para wait_for_device e o daemon voltava a esperar aparelho (achado F4).
+    if (( ONCE == 1 )); then
+      log INFO "modo --once: ciclo concluído, encerrando"
+      break
+    fi
   done
 }
 
@@ -861,7 +868,8 @@ Opções:
   -c, --config ARQUIVO   arquivo KEY=VALUE (padrão: /etc/rios/config)
       --log-dir DIR      diretório de logs (padrão: /var/log/rios)
       --state-dir DIR    diretório de estado (padrão: /run/rios)
-      --once             executa um único ciclo e encerra (mesmo sem aparelho)
+      --once             executa um ciclo completo e encerra: não espera um
+                         novo aparelho nem reabre a sessão depois do cleanup
       --max-cycles N     encerra após N ciclos — sessões ou esperas sem
                          aparelho (0 = infinito, padrão)
       --dump-config      imprime a configuração efetiva e encerra
