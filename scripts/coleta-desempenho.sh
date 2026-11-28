@@ -426,9 +426,17 @@ ler_celular() { # -> "nivel temperatura" ou vazio
     [ "$ADB_OK" -eq 1 ] || return 0
     _d="$(com_timeout 5 adb shell dumpsys battery 2>/dev/null | tr -d '\r')"
     [ -n "$_d" ] || return 0
-    printf '%s\n' "$_d" | awk -F': ' '
-        / level:/{gsub(/ /,"",$2); l=$2}
-        / temperature:/{gsub(/ /,"",$2); t=$2}
+    # Só a seção "Current Battery Service state" interessa. O dump do Android 17
+    # traz depois um histórico de "Sending ACTION_BATTERY_CHANGED: level:56,
+    # status:2, ..." — essas linhas casavam com o filtro antigo e enfiavam as
+    # vírgulas do histórico dentro de cel_pct, quebrando o CSV (achado da
+    # pré-validação no Galaxy S24). Por isso o casamento é ancorado no início da
+    # linha e cada campo é limpo até restar só o número.
+    printf '%s\n' "$_d" | awk '
+        /^[[:space:]]*level: *[0-9]/ {
+            v = $0; sub(/^[[:space:]]*level: */, "", v); sub(/[^0-9].*/, "", v); l = v }
+        /^[[:space:]]*temperature: *-?[0-9]/ {
+            v = $0; sub(/^[[:space:]]*temperature: */, "", v); sub(/[^0-9].*/, "", v); t = v }
         END{ if (l != "") { printf "%s", l; if (t != "") printf " %.1f", t/10 } }'
 }
 
