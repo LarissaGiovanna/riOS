@@ -371,7 +371,10 @@ cpu_pct() { # -> % de CPU desde a amostra anterior (vazio na primeira)
     ler_cpu
     _pct=""
     if [ -s "$TMP/cpu.now" ] && [ -s "$TMP/cpu.prev" ]; then
-        _pct="$(awk 'NR==FNR{b=$1;t=$2;next}{ if (t>$2 && b>=$1) printf "%d", (b-$1)*100/(t-$2) }' \
+        # A primeira linha de /proc/stat é "cpu  user nice system idle iowait
+        # irq softirq steal ..."; ler_cpu já converte para "ocupado total".
+        _pct="$(awk 'NR==FNR{bp=$1; tp=$2; next}
+                     ($2 > tp && $1 >= bp) { printf "%d", ($1-bp)*100/($2-tp) }' \
                 "$TMP/cpu.prev" "$TMP/cpu.now" 2>/dev/null)"
     fi
     [ -s "$TMP/cpu.now" ] && cp "$TMP/cpu.now" "$TMP/cpu.prev" 2>/dev/null

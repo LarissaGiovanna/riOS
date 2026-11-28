@@ -119,6 +119,15 @@ if [ -n "${CSV:-}" ] && [ -f "$CSV" ]; then
     bad "nenhuma amostra marcada como repouso"
   fi
 
+  # Regressão: cpu_pct precisa sair preenchido a partir da 2ª amostra. O awk
+  # anterior comparava o total de /proc/stat com ele mesmo e a coluna ficava
+  # sempre vazia — a série saía sem CPU nenhuma.
+  if awk -F, 'NR > 2 && $5 == "" { exit 1 }' "$CSV"; then
+    ok "cpu_pct preenchido a partir da 2ª amostra"
+  else
+    bad "cpu_pct vazio (cálculo de CPU quebrado)"
+  fi
+
   if grep -q ',aquecimento,' "$CSV"; then
     bad "--rapido deveria desligar a fase de aquecimento"
   else
