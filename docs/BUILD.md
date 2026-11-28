@@ -148,13 +148,31 @@ sudo ./build/build-rios.sh
 6. **Configuração via chroot**: executa [`build/post-install.sh`](../build/post-install.sh):
    - Instala kernel `linux-image-amd64`, LXQt, SDDM com autologin para `dex`.
    - Baixa e instala o `scrcpy` **5.0** e o Android Debug Bridge (`adb`).
+   - Instala o **runtime riOS** com [`scripts/install-runtime.sh`](../scripts/install-runtime.sh) (`--user dex --no-enable`): `rios-session` e `rios-launch` em `/usr/local/bin`, `wait-display.sh` em `/usr/local/lib/rios`, a tela de espera em `/usr/local/bin/rios-wait-screen/` e a configuração em `/etc/rios/config`.
+   - Cria o autostart do kiosk (`Exec=rios-session`), o atalho global **Alt+T** (xbindkeys a partir de `~dex/.xbindkeysrc`) e o `lxqt.conf` sem compositor, via [`build/install-kiosk.sh`](../build/install-kiosk.sh).
    - Habilita `systemd-zram-generator` (1 GB de swap comprimido em RAM).
    - Desativa serviços dispensáveis (`cups`, `avahi-daemon`, `modemmanager`, etc.).
    - Aplica os arquivos do diretório [`build/overlay/`](../build/overlay/).
+
+   A unidade de usuário é instalada mas **não habilitada** (`--no-enable`): quem inicia o `rios-session` na imagem é o autostart do LXQt. A unidade fica disponível para `systemctl --user`/`rios-launch`.
 7. **Bootloader GRUB UEFI**:
    - Instalação via `grub-install --target=x86_64-efi --removable --no-nvram --bootloader-id=rios`.
    - Gera `grub.cfg` com detecção do kernel instalado.
 8. **Finalização**: desmonta todos os sistemas de arquivos, fecha o dispositivo loop e gera o hash no arquivo `SHA256SUMS`.
+
+### 3.4 Conferir o empacotamento do runtime sem gerar a imagem
+
+O build tem um modo seguro (sem root, sem debootstrap) que monta apenas a árvore de runtime da imagem em um diretório e falha se o `Exec=rios-session` do autostart não resolver:
+
+```bash
+./build/build-rios.sh --stage-image /tmp/rios-imagem --stage-user "$(id -un)"
+```
+
+A suíte automatizada cobre esse caminho em [`tests/test-build-image.sh`](../tests/test-build-image.sh):
+
+```bash
+bash tests/run-tests.sh build-image
+```
 
 ---
 

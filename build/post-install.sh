@@ -80,6 +80,9 @@ PKGS=(
     "$KERNEL_PACKAGE"
     systemd-sysv
     lxqt
+    # qterminal fornece o x-terminal-emulator usado pelo atalho Alt+T
+    # (o metapacote lxqt só o recomenda, e usamos --no-install-recommends).
+    qterminal
     sddm
     "$ADB_PACKAGE"
     xdg-utils
@@ -171,36 +174,46 @@ Relogin=false
 EOF
 
 # ------------------------------------------------------------------------------
-# 7. Autostart do Kiosk (rios.desktop)
+# 7. Runtime do kiosk (rios-session, rios-launch, tela de espera e config)
 # ------------------------------------------------------------------------------
-log_info "Configurando autostart da sessão rios-session..."
-mkdir -p /home/dex/.config/autostart
-cat > /home/dex/.config/autostart/rios.desktop <<'EOF'
-[Desktop Entry]
-Type=Application
-Name=riOS Session
-Comment=Kiosk riOS DeX Client
-Exec=rios-session
-Terminal=false
-Hidden=false
-NoDisplay=false
-X-GNOME-Autostart-enabled=true
-EOF
+# O build-rios.sh copia o necessário para /tmp/rios; o instalador canônico é o
+# scripts/install-runtime.sh (mesmo usado fora da imagem). --no-enable porque o
+# autostart do LXQt já inicia o rios-session; a unidade de usuário fica instalada
+# para uso manual via rios-launch/systemctl --user.
+log_info "Instalando runtime riOS em /usr/local (rios-session, rios-launch, tela de espera)..."
+RIOS_SRC="/tmp/rios"
+if [ -x "${RIOS_SRC}/scripts/install-runtime.sh" ]; then
+    "${RIOS_SRC}/scripts/install-runtime.sh" --user dex --no-enable
+    log_succ "Runtime riOS instalado a partir de ${RIOS_SRC}."
+else
+    log_err "Instalador do runtime não encontrado em ${RIOS_SRC}/scripts/install-runtime.sh"
+    exit 1
+fi
+
+# A tela de espera procura o diretório ao lado do executável; confirme o layout
+# que o runtime espera (/usr/local/bin/rios-wait-screen).
+for caminho in \
+    /usr/local/bin/rios-session \
+    /usr/local/bin/rios-launch \
+    /usr/local/bin/rios-wait-screen/setup.sh \
+    /usr/local/lib/rios/wait-display.sh \
+    /etc/rios/config; do
+    if [ ! -e "$caminho" ]; then
+        log_err "Runtime incompleto na imagem: $caminho ausente"
+        exit 1
+    fi
+done
 
 # ------------------------------------------------------------------------------
-# 8. LXQt sem Compositor (economia de CPU/RAM na APU C-60)
+# 8. Autostart, atalho Alt+T e LXQt sem compositor (economia na APU C-60)
 # ------------------------------------------------------------------------------
-log_info "Configurando LXQt com compositor desativado..."
-mkdir -p /home/dex/.config/lxqt
-cat > /home/dex/.config/lxqt/lxqt.conf <<'EOF'
-[General]
-__userfile__=true
-
-[Compositor]
-enabled=false
-EOF
-
-chown -R dex:dex /home/dex
+log_info "Configurando autostart do kiosk, atalho Alt+T e LXQt..."
+if [ -x "${RIOS_SRC}/build/install-kiosk.sh" ]; then
+    "${RIOS_SRC}/build/install-kiosk.sh" --user dex
+else
+    log_err "install-kiosk.sh não encontrado em ${RIOS_SRC}/build/install-kiosk.sh"
+    exit 1
+fi
 
 # ------------------------------------------------------------------------------
 # 9. Configuração de ZRAM
